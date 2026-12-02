@@ -1,0 +1,11 @@
+# Python 3.12, CPU-only app and evaluation stack
+numpy
+pandas
+scipy
+tigramite
+scikit-learn
+networkx
+httpx
+streamlit
+plotly
+pytest
