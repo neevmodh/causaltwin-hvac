@@ -1,0 +1,44 @@
+name: Deploy decision lab
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/deploy-pages.yml
+      - website/**
+      - evidence/boptest/**
+      - evidence/README.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate the site from committed evidence
+        run: npm run build:data
+        working-directory: website
+      - name: Check JavaScript syntax
+        run: npm run check
+        working-directory: website
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
