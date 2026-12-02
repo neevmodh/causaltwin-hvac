@@ -1,0 +1,23 @@
+# Overlay for BOPTEST v0.9.0: the archived Docker Hub MinIO images
+# are no longer anonymously pullable. Keep the upstream release unchanged.
+services:
+  minio:
+    image: ghcr.io/projekt-manager-org/minio:RELEASE.2025-09-07T16-13-09Z
+  mc:
+    image: ghcr.io/projekt-manager-org/mc:RELEASE.2025-08-13T08-35-41Z
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        sleep 5;
+        /usr/bin/mc alias set myminio http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD};
+        /usr/bin/mc mb --ignore-existing myminio/boptest;
+        /usr/bin/mc anonymous set public myminio/boptest
+  web:
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+  worker:
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}

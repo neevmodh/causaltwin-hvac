@@ -1,0 +1,190 @@
+{
+  "source": "declared one-room synthetic heat-balance simulator",
+  "fit_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "calibration_seeds": [
+    106,
+    107
+  ],
+  "held_out_seeds": [
+    200,
+    201,
+    202
+  ],
+  "limit_c": 26.0,
+  "candidate_setpoints_c": [
+    26.0,
+    25.0,
+    24.0,
+    23.0
+  ],
+  "calibration_peak_margin_c": 0.00012225588631054052,
+  "peak_mae_c": 3.2314301188070736e-05,
+  "recommendation_success_count": 3,
+  "recommendation_count": 3,
+  "matched_rows": [
+    {
+      "seed": 200,
+      "setpoint_c": 26.0,
+      "predicted_peak_c": 27.047801811398656,
+      "measured_peak_c": 27.047803417121298,
+      "predicted_minutes_above": 1025,
+      "measured_minutes_above": 1030,
+      "predicted_kwh": 14.678911334729325,
+      "measured_kwh": 14.462003773369194,
+      "extra_measured_kwh_vs_26c": 0.0,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 200,
+      "setpoint_c": 25.0,
+      "predicted_peak_c": 26.12065349808426,
+      "measured_peak_c": 26.1206510992405,
+      "predicted_minutes_above": 320,
+      "measured_minutes_above": 320,
+      "predicted_kwh": 16.5660168816347,
+      "measured_kwh": 16.60621933278468,
+      "extra_measured_kwh_vs_26c": 2.1442155594154855,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 200,
+      "setpoint_c": 24.0,
+      "predicted_peak_c": 25.19350088948885,
+      "measured_peak_c": 25.193498781359708,
+      "predicted_minutes_above": 0,
+      "measured_minutes_above": 0,
+      "predicted_kwh": 18.64505801193698,
+      "measured_kwh": 18.7638923712495,
+      "extra_measured_kwh_vs_26c": 4.301888597880307,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 200,
+      "setpoint_c": 23.0,
+      "predicted_peak_c": 24.79481717962255,
+      "measured_peak_c": 24.794694913770144,
+      "predicted_minutes_above": 0,
+      "measured_minutes_above": 0,
+      "predicted_kwh": 20.73338346631218,
+      "measured_kwh": 20.817498220037763,
+      "extra_measured_kwh_vs_26c": 6.355494446668569,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 201,
+      "setpoint_c": 26.0,
+      "predicted_peak_c": 27.115647561023245,
+      "measured_peak_c": 27.115645752467113,
+      "predicted_minutes_above": 1105,
+      "measured_minutes_above": 1100,
+      "predicted_kwh": 16.36324621203185,
+      "measured_kwh": 16.396415681464376,
+      "extra_measured_kwh_vs_26c": 0.0,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 201,
+      "setpoint_c": 25.0,
+      "predicted_peak_c": 26.188495276125376,
+      "measured_peak_c": 26.18849343458632,
+      "predicted_minutes_above": 375,
+      "measured_minutes_above": 375,
+      "predicted_kwh": 18.434140401326808,
+      "measured_kwh": 18.556354946455066,
+      "extra_measured_kwh_vs_26c": 2.1599392649906903,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 201,
+      "setpoint_c": 24.0,
+      "predicted_peak_c": 25.261342422455854,
+      "measured_peak_c": 25.261341116705523,
+      "predicted_minutes_above": 0,
+      "measured_minutes_above": 0,
+      "predicted_kwh": 20.52858151710468,
+      "measured_kwh": 20.615976632963292,
+      "extra_measured_kwh_vs_26c": 4.2195609514989165,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 201,
+      "setpoint_c": 23.0,
+      "predicted_peak_c": 24.828861226164193,
+      "measured_peak_c": 24.828740974288944,
+      "predicted_minutes_above": 0,
+      "measured_minutes_above": 0,
+      "predicted_kwh": 22.61622182188252,
+      "measured_kwh": 22.66936064373397,
+      "extra_measured_kwh_vs_26c": 6.2729449622695945,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 202,
+      "setpoint_c": 26.0,
+      "predicted_peak_c": 26.96945740156183,
+      "measured_peak_c": 26.969463556399084,
+      "predicted_minutes_above": 935,
+      "measured_minutes_above": 935,
+      "predicted_kwh": 13.192361165613528,
+      "measured_kwh": 12.933370594246124,
+      "extra_measured_kwh_vs_26c": 0.0,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 202,
+      "setpoint_c": 25.0,
+      "predicted_peak_c": 26.042309088199048,
+      "measured_peak_c": 26.042311238518288,
+      "predicted_minutes_above": 190,
+      "measured_minutes_above": 190,
+      "predicted_kwh": 14.881139724392716,
+      "measured_kwh": 14.733775181817546,
+      "extra_measured_kwh_vs_26c": 1.8004045875714212,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 202,
+      "setpoint_c": 24.0,
+      "predicted_peak_c": 25.115160774884636,
+      "measured_peak_c": 25.115158920637494,
+      "predicted_minutes_above": 0,
+      "measured_minutes_above": 0,
+      "predicted_kwh": 16.82761549546417,
+      "measured_kwh": 16.965279280099033,
+      "extra_measured_kwh_vs_26c": 4.031908685852908,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    },
+    {
+      "seed": 202,
+      "setpoint_c": 23.0,
+      "predicted_peak_c": 24.76506482198026,
+      "measured_peak_c": 24.764940796038356,
+      "predicted_minutes_above": 0,
+      "measured_minutes_above": 0,
+      "predicted_kwh": 18.904565414750525,
+      "measured_kwh": 19.01907900137627,
+      "extra_measured_kwh_vs_26c": 6.085708407130145,
+      "recommended_setpoint_c": 24.0,
+      "measured_minimum_setpoint_c": 24.0
+    }
+  ],
+  "claim_limit": "Synthetic simulator only; three independent held-out weather seeds; no real-building or BOPTEST outcome claimed."
+}

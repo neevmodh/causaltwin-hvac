@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071018">
+  <meta name="description" content="CausalTwin is an evidence-backed HVAC decision lab. Explore a frozen recommendation and measured BOPTEST outcomes across two weather cases.">
+  <title>CausalTwin — HVAC decisions you can audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header shell">
+    <a class="brand" href="#top" aria-label="CausalTwin home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Causal<span class="brand-light">Twin</span></span></a>
+    <nav aria-label="Main navigation"><a href="#lab">Decision lab</a><a href="#validation">Validation</a><a href="#method">Method</a></nav>
+    <a class="header-cta" href="#lab">Explore the model</a>
+  </header>
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> SNH 2026 · AI TRACK · WORKING DEMO</p>
+        <h1>Make the change.<br><em>Show the cause.</em></h1>
+        <p class="hero-lede">An AI assisted HVAC decision lab that tests the smallest fixed thermostat change that meets a room temperature limit, then shows the measured comfort and electricity tradeoff.</p>
+        <div class="hero-actions"><a class="button primary" href="#lab">Open decision lab</a><a class="text-link" href="#validation">See the validation <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-disclosure">One-room BOPTEST emulator · two matched 14-day weather cases · 5-minute samples</p>
+      </div>
+      <div class="hero-panel" aria-label="Verified recommendation summary">
+        <div class="panel-top"><span class="panel-label">FROZEN RECOMMENDATION</span><span class="panel-status"><span></span> VALIDATED</span></div>
+        <div class="thermostat"><span class="thermo-before">26<span>°C</span></span><span class="thermo-line" aria-hidden="true"></span><span class="thermo-after">25<span>°C</span></span></div>
+        <p class="panel-caption">The smallest tested reduction that kept the room at or below <strong>26°C</strong> in both weather cases.</p>
+        <div class="panel-metrics"><div><strong>0 min</strong><span>above limit in chosen arms</span></div><div><strong>+8.67 kWh</strong><span>typical-day electricity cost</span></div></div>
+        <div class="panel-foot"><span>Measured after the choice was frozen</span><span>↘</span></div>
+      </div>
+    </section>
+    <section class="proof-strip shell" aria-label="Evidence highlights">
+      <div><strong>2</strong><span>weather cases</span></div><div><strong>40,320</strong><span>emulator readings</span></div><div><strong>4</strong><span>tested setpoints per case</span></div><div><strong>0.132°C</strong><span>held-out peak error</span></div>
+    </section>
+    <section class="lab-section" id="lab">
+      <div class="shell">
+        <div class="section-intro"><div><p class="eyebrow">INTERACTIVE DECISION LAB</p><h2>See the decision, then stress it.</h2><p>Switch weather cases, inspect the complete tested grid, and explore how tighter limits or an energy budget would change the answer.</p></div><div class="case-switch" role="group" aria-label="Weather case"><button type="button" data-case="peak">Peak cooling day</button><button type="button" data-case="typical" class="active">Typical cooling day</button></div></div>
+        <div class="lab-grid">
+          <div class="lab-main">
+            <div class="card decision-card">
+              <div class="card-heading"><div><p class="kicker">FROZEN MODEL DECISION</p><h3 id="decisionTitle">25°C setpoint</h3><p id="decisionSub"></p></div><span id="decisionBadge" class="badge">PREDECLARED</span></div>
+              <div class="prediction-line"><div><span>Predicted peak</span><strong id="predictedPeak">—</strong></div><span class="prediction-rule"></span><div><span>Measured peak</span><strong id="measuredPeak">—</strong></div><span class="prediction-rule"></span><div><span>Measured extra electricity</span><strong id="extraEnergy">—</strong></div></div>
+              <p id="decisionNote" class="annotation"></p>
+            </div>
+            <div class="card chart-card"><div class="card-heading chart-heading"><div><p class="kicker">MEASURED ROOM TEMPERATURE</p><h3>Inside the 14-day run</h3></div><div class="legend"><span><i class="legend-choice"></i> Selected setpoint</span><span><i class="legend-baseline"></i> 26°C baseline</span><span><i class="legend-limit"></i> Limit</span></div></div><div class="chart-wrap"><svg id="chart" role="img" aria-label="Room temperature for selected day and setpoint" viewBox="0 0 840 270" preserveAspectRatio="none"></svg><div id="chartTip" class="chart-tip" hidden></div></div><div class="chart-controls"><label for="daySlider">Day <strong id="dayValue">8</strong> of 14</label><input type="range" id="daySlider" min="1" max="14" value="8"><span>Drag to inspect each day</span></div></div>
+            <div class="card grid-card"><div class="card-heading"><div><p class="kicker">MEASURED INTERVENTIONS</p><h3>The complete tested grid</h3></div><span class="subtle">Click a row to replay it</span></div><div class="table-wrap"><table><thead><tr><th>Fixed setpoint</th><th>Peak room temp</th><th>Minutes &gt; 26°C</th><th>Cooling + fan</th><th>Extra vs 26°C</th><th>Status</th></tr></thead><tbody id="gridBody"></tbody></table></div><p class="table-note">All rows replay separate matched emulator runs. “Qualifies” uses the original 26°C project limit.</p></div>
+          </div>
+          <aside class="lab-side"><div class="card explore-card"><p class="kicker">RETROSPECTIVE EXPLORER</p><h3>Change the constraints</h3><p>Re-rank only the four measured setpoints. This exploration does not change the frozen recommendation.</p><label class="field-label" for="limitSlider">Room temperature limit <strong id="limitValue">26.0°C</strong></label><input type="range" id="limitSlider" min="24" max="27" step="0.1" value="26"><div class="range-ends"><span>24°C</span><span>27°C</span></div><label class="field-label" for="budgetSlider">Extra electricity budget <strong id="budgetValue">No cap</strong></label><input type="range" id="budgetSlider" min="0" max="50" step="1" value="50"><div class="range-ends"><span>0 kWh</span><span>50+ kWh</span></div><div class="explorer-result"><span>MEASURED-GRID ANSWER</span><strong id="explorerChoice">—</strong><p id="explorerReason"></p></div><button id="resetControls" class="reset-button" type="button">Reset constraints</button></div><div class="card principle-card"><span class="principle-icon">◎</span><h3>A choice with a boundary</h3><p>The model recommends only among tested fixed setpoints. If no measured arm satisfies both constraints, the explorer says so. The site does not imply continuous control or real-building deployment.</p></div></aside>
+        </div>
+      </div>
+    </section>
+    <section class="validation-section shell" id="validation"><div class="section-intro"><div><p class="eyebrow">VALIDATION</p><h2>Prediction first. Reveal second.</h2><p>The typical weather case was reserved for a predeclared transfer check. The new 26°C baseline was measured, the decision and predictions were written to disk, and only then were the candidate arms collected.</p></div></div><div class="validation-grid"><div class="validation-step"><span>01 / FREEZE</span><h3>Train on peak weather</h3><p>Fit an episode-level dose response from measured peak cooling runs. Freeze a 0.218°C peak warning margin and the grid selection rule.</p></div><div class="validation-step"><span>02 / DECIDE</span><h3>Choose before reveal</h3><p>Given the typical-weather 26°C baseline, predict 25°C peak at 25.528°C and choose it before candidate outcomes are inspected.</p></div><div class="validation-step"><span>03 / VERIFY</span><h3>Measure the result</h3><p>The 25°C arm peaks at 25.397°C: 0.132°C below the frozen prediction, with zero minutes above the limit.</p></div></div><div class="validation-bottom"><div><strong>+8.67 kWh</strong><span>measured extra cooling + fan electricity in typical weather</span></div><div><strong>+2.50 kWh</strong><span>frozen electricity prediction error for the chosen arm</span></div><div><strong>1 case</strong><span>predeclared transfer; no statistical coverage claim</span></div></div></section>
+    <section class="method-section" id="method"><div class="shell method-grid"><div><p class="eyebrow">HOW IT WORKS</p><h2>Every claim has a trail.</h2><p class="method-lede">CausalTwin combines candidate time-series structure, a measured intervention grid, and a frozen weather-transfer rule. We separate observational graph hypotheses from intervention-backed effects.</p><a class="button secondary" href="evidence/README.md" download>Download evidence guide</a></div><div class="method-list"><div><span>DISCOVER</span><h3>Candidate causal graph</h3><p>PCMCI/ParCorr analyzes lagged relationships. Two graph versions reveal which links persist. These edges are hypotheses, not proof of causation.</p></div><div><span>INTERVENE</span><h3>Matched emulator arms</h3><p>BOPTEST BESTEST Air runs fixed 26, 25, 24, and 23°C overrides under matched scenario, seed, clock, and sample interval.</p></div><div><span>DECIDE</span><h3>Conservative tested-grid rule</h3><p>The frozen model predicts peak room temperature and chooses the smallest tested change whose predicted peak plus warning margin meets 26°C.</p></div></div></div></section>
+    <section class="evidence-section shell"><div class="evidence-banner"><div><p class="eyebrow">OPEN EVIDENCE</p><h2>Inspect the receipts.</h2><p>Download the frozen protocol, pre-reveal decision, validation metrics, and run manifests. The source repo also contains notebooks and raw emulator traces.</p></div><div class="evidence-links"><a href="evidence/prospective_protocol.json" download>Frozen protocol <span>JSON</span></a><a href="evidence/prospective_decision.json" download>Pre-reveal decision <span>JSON</span></a><a href="evidence/typical_validation.json" download>Transfer validation <span>JSON</span></a><a href="evidence/typical_run_manifest.json" download>Run manifest <span>JSON</span></a></div></div></section>
+  </main><footer class="shell footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Causal<span class="brand-light">Twin</span></span></a><p>Research prototype · BOPTEST emulator evidence · SNH 2026 AI track</p><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

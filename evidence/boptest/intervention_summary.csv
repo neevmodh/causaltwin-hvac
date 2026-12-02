@@ -1,0 +1,6 @@
+setpoint_c,reduction_from_reference_c,peak_room_c,minutes_above_limit,cooling_fan_electricity_kwh,qualifies,extra_electricity_kwh_vs_reference,control_type
+,,29.358626116422442,2510.0,106.50701622849826,False,12.493124160072085,native embedded controller
+26.0,0.0,26.348009860006073,4350.0,94.01389206842617,False,0.0,fixed setpoint override
+25.0,1.0,25.56708887324396,0.0,104.46053898641534,True,10.44664691798917,fixed setpoint override
+24.0,2.0,24.83779122099145,0.0,116.35131431588832,True,22.337422247462143,fixed setpoint override
+23.0,3.0,24.300576990359104,0.0,139.250069156733,True,45.23617708830682,fixed setpoint override

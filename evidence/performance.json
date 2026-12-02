@@ -1,0 +1,18 @@
+{
+  "measured_utc": "2026-12-02T11:56:20.041447+00:00",
+  "machine_architecture": "arm64",
+  "python_version": "3.12.16",
+  "gpu_used": false,
+  "timings": {
+    "synthetic_twin_fit_seconds_single_run": 1.884,
+    "synthetic_candidate_graph_seconds_single_run": 0.051,
+    "boptest_pcmci_two_graph_versions_seconds_single_run": 2.603,
+    "boptest_one_step_ridge_fit_and_score_seconds_single_run": 0.016,
+    "typical_weather_decision_median_ms_30_trials_including_csv_load": 1.46,
+    "typical_weather_decision_p95_ms_30_trials_including_csv_load": 1.7
+  },
+  "measurement_notes": "Local wall-clock timings from 2 December 2026. Single-run training values include notebook-cell Python work but exclude imports in earlier cells. Decision trials read four columns from the 26 C reference CSV and apply the frozen grid rule; emulator generation is excluded. Machine-specific and not a throughput benchmark.",
+  "llm_token_usage": "Not applicable: no LLM is used for inference.",
+  "embeddings_vector_db": "Not applicable.",
+  "fine_tuning": "None."
+}

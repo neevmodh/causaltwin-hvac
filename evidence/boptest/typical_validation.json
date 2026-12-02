@@ -1,0 +1,60 @@
+{
+  "protocol_created_utc": "2026-12-02T11:37:57.986470+00:00",
+  "decision_created_utc": "2026-12-02T11:44:31.774417+00:00",
+  "collection_completed_utc": "2026-12-02T11:45:46.466074+00:00",
+  "scenario": "typical_cool_day",
+  "seed": 2027,
+  "chosen_setpoint_c": 25.0,
+  "measured_grid_minimum_setpoint_c": 25.0,
+  "chosen_qualifies": true,
+  "choice_is_measured_grid_minimum": true,
+  "chosen_peak_error_c": 0.13165689487306054,
+  "chosen_electricity_error_kwh": 2.4970203111037534,
+  "rows": [
+    {
+      "setpoint_c": 26.0,
+      "reduction_c": 0.0,
+      "frozen_predicted_peak_c": 26.28332533181907,
+      "frozen_peak_upper_c": 26.28332533181907,
+      "measured_peak_c": 26.28332533181907,
+      "measured_minutes_above_26c": 4335.0,
+      "frozen_predicted_kwh": 39.88096798283713,
+      "measured_kwh": 39.88096798283713,
+      "measured_extra_kwh_vs_26c": 0.0
+    },
+    {
+      "setpoint_c": 25.0,
+      "reduction_c": 1.0,
+      "frozen_predicted_peak_c": 25.52821601231176,
+      "frozen_peak_upper_c": 25.746111101186727,
+      "measured_peak_c": 25.3965591174387,
+      "measured_minutes_above_26c": 0.0,
+      "frozen_predicted_kwh": 51.0496791065682,
+      "measured_kwh": 48.552658795464446,
+      "measured_extra_kwh_vs_26c": 8.671690812627318
+    },
+    {
+      "setpoint_c": 24.0,
+      "reduction_c": 2.0,
+      "frozen_predicted_peak_c": 24.773106692804447,
+      "frozen_peak_upper_c": 24.991001781679415,
+      "measured_peak_c": 24.55665142828485,
+      "measured_minutes_above_26c": 0.0,
+      "frozen_predicted_kwh": 62.21839023029927,
+      "measured_kwh": 58.38198064565796,
+      "measured_extra_kwh_vs_26c": 18.501012662820834
+    },
+    {
+      "setpoint_c": 23.0,
+      "reduction_c": 3.0,
+      "frozen_predicted_peak_c": 24.017997373297135,
+      "frozen_peak_upper_c": 24.235892462172103,
+      "measured_peak_c": 23.996363520896352,
+      "measured_minutes_above_26c": 0.0,
+      "frozen_predicted_kwh": 73.38710135403034,
+      "measured_kwh": 83.34646647236586,
+      "measured_extra_kwh_vs_26c": 43.465498489528734
+    }
+  ],
+  "interpretation_limit": "One predeclared weather transfer case; no real-building validation or statistical coverage guarantee."
+}

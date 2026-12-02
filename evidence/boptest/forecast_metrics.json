@@ -1,0 +1,14 @@
+{
+  "train_episodes": [
+    "candidate_23C",
+    "candidate_24C",
+    "reference_26C"
+  ],
+  "held_out_episodes": [
+    "candidate_25C"
+  ],
+  "mae_c": 0.03837862165142174,
+  "rmse_c": 0.09351861530803131,
+  "rows_train": 12093,
+  "rows_held_out": 4031
+}
