@@ -99,5 +99,18 @@ document.querySelectorAll('[data-case]').forEach(button => button.addEventListen
 $('daySlider').addEventListener('input', event => { state.day = +event.target.value; updateChart(); });
 $('limitSlider').addEventListener('input', event => { state.limit = +event.target.value; updateExplorer(); });
 $('budgetSlider').addEventListener('input', event => { state.budget = +event.target.value; updateExplorer(); });
-$('resetControls').addEventListener('click', () => { state.limit = 26; state.budget = 50; $('limitSlider').value = 26; $('budgetSlider').value = 50; updateExplorer(); });
+function applyConstraints(limit, budget) {
+  state.limit = limit;
+  state.budget = budget;
+  $('limitSlider').value = limit;
+  $('budgetSlider').value = budget;
+  updateExplorer();
+}
+
+$('explorerChoice').setAttribute('role', 'status');
+$('applyExample').addEventListener('click', () => {
+  applyConstraints(26, 10);
+  $('limitSlider').focus();
+});
+$('resetControls').addEventListener('click', () => applyConstraints(26, 50));
 render();

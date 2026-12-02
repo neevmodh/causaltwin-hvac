@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071018">
+  <meta name="theme-color" content="#091421">
   <meta name="description" content="CausalTwin is an evidence-backed HVAC decision lab. Explore a frozen recommendation and measured BOPTEST outcomes across two weather cases.">
   <title>CausalTwin — HVAC decisions you can audit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +22,8 @@
   <main id="top">
     <section class="hero shell">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> SNH 2026 · AI TRACK · WORKING DEMO</p>
-        <h1>Make the change.<br><em>Show the cause.</em></h1>
+        <p class="eyebrow"><span class="live-dot"></span> SNH 2026 · AI TRACK · EVIDENCE IN THE OPEN</p>
+        <h1>Find the smallest <em>cooling change.</em></h1>
         <p class="hero-lede">An AI assisted HVAC decision lab that tests the smallest fixed thermostat change that meets a room temperature limit, then shows the measured comfort and electricity tradeoff.</p>
         <div class="hero-actions"><a class="button primary" href="#lab">Open decision lab</a><a class="text-link" href="#validation">See the validation <span aria-hidden="true">↗</span></a></div>
         <p class="hero-disclosure">One-room BOPTEST emulator · two matched 14-day weather cases · 5-minute samples</p>
@@ -41,6 +41,14 @@
     </section>
     <section class="lab-section" id="lab">
       <div class="shell">
+        <div class="worked-example">
+          <div>
+            <p class="kicker">TRY AN EXAMPLE</p>
+            <h3>Can 10 kWh cover the extra cooling?</h3>
+            <p>Apply the same budget to both weather cases and compare the measured answers at a 26°C room limit.</p>
+          </div>
+          <button class="button secondary" id="applyExample" type="button">Apply 10 kWh cap</button>
+        </div>
         <div class="section-intro"><div><p class="eyebrow">INTERACTIVE DECISION LAB</p><h2>See the decision, then stress it.</h2><p>Switch weather cases, inspect the complete tested grid, and explore how tighter limits or an energy budget would change the answer.</p></div><div class="case-switch" role="group" aria-label="Weather case"><button type="button" data-case="peak">Peak cooling day</button><button type="button" data-case="typical" class="active">Typical cooling day</button></div></div>
         <div class="lab-grid">
           <div class="lab-main">
@@ -59,6 +67,6 @@
     <section class="validation-section shell" id="validation"><div class="section-intro"><div><p class="eyebrow">VALIDATION</p><h2>Prediction first. Reveal second.</h2><p>The typical weather case was reserved for a predeclared transfer check. The new 26°C baseline was measured, the decision and predictions were written to disk, and only then were the candidate arms collected.</p></div></div><div class="validation-grid"><div class="validation-step"><span>01 / FREEZE</span><h3>Train on peak weather</h3><p>Fit an episode-level dose response from measured peak cooling runs. Freeze a 0.218°C peak warning margin and the grid selection rule.</p></div><div class="validation-step"><span>02 / DECIDE</span><h3>Choose before reveal</h3><p>Given the typical-weather 26°C baseline, predict 25°C peak at 25.528°C and choose it before candidate outcomes are inspected.</p></div><div class="validation-step"><span>03 / VERIFY</span><h3>Measure the result</h3><p>The 25°C arm peaks at 25.397°C: 0.132°C below the frozen prediction, with zero minutes above the limit.</p></div></div><div class="validation-bottom"><div><strong>+8.67 kWh</strong><span>measured extra cooling + fan electricity in typical weather</span></div><div><strong>+2.50 kWh</strong><span>frozen electricity prediction error for the chosen arm</span></div><div><strong>1 case</strong><span>predeclared transfer; no statistical coverage claim</span></div></div></section>
     <section class="method-section" id="method"><div class="shell method-grid"><div><p class="eyebrow">HOW IT WORKS</p><h2>Every claim has a trail.</h2><p class="method-lede">CausalTwin combines candidate time-series structure, a measured intervention grid, and a frozen weather-transfer rule. We separate observational graph hypotheses from intervention-backed effects.</p><a class="button secondary" href="evidence/README.md" download>Download evidence guide</a></div><div class="method-list"><div><span>DISCOVER</span><h3>Candidate causal graph</h3><p>PCMCI/ParCorr analyzes lagged relationships. Two graph versions reveal which links persist. These edges are hypotheses, not proof of causation.</p></div><div><span>INTERVENE</span><h3>Matched emulator arms</h3><p>BOPTEST BESTEST Air runs fixed 26, 25, 24, and 23°C overrides under matched scenario, seed, clock, and sample interval.</p></div><div><span>DECIDE</span><h3>Conservative tested-grid rule</h3><p>The frozen model predicts peak room temperature and chooses the smallest tested change whose predicted peak plus warning margin meets 26°C.</p></div></div></div></section>
     <section class="evidence-section shell"><div class="evidence-banner"><div><p class="eyebrow">OPEN EVIDENCE</p><h2>Inspect the receipts.</h2><p>Download the frozen protocol, pre-reveal decision, validation metrics, and run manifests. The source repo also contains notebooks and raw emulator traces.</p></div><div class="evidence-links"><a href="evidence/prospective_protocol.json" download>Frozen protocol <span>JSON</span></a><a href="evidence/prospective_decision.json" download>Pre-reveal decision <span>JSON</span></a><a href="evidence/typical_validation.json" download>Transfer validation <span>JSON</span></a><a href="evidence/typical_run_manifest.json" download>Run manifest <span>JSON</span></a></div></div></section>
-  </main><footer class="shell footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Causal<span class="brand-light">Twin</span></span></a><p>Research prototype · BOPTEST emulator evidence · SNH 2026 AI track</p><a href="#top">Back to top ↑</a></footer>
+  </main><footer class="shell footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Causal<span class="brand-light">Twin</span></span></a><p>Research prototype · BOPTEST emulator evidence · SNH 2026 AI track</p><a href="https://github.com/neevmodh/causaltwin-hvac#architecture-from-measurements-to-a-decision">Source and architecture</a></footer>
 </body>
 </html>

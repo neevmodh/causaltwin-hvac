@@ -2,64 +2,140 @@
 
 **SNH 2026 · AI Track · AI-01**
 
-CausalTwin is an auditable decision-support prototype for a simulated one-room HVAC system. It combines time-series causal discovery with matched simulator interventions to recommend the **smallest tested cooling setpoint change** that meets a room-temperature limit, then reports the measured electricity tradeoff.
+> **A practical question:** when a room exceeds its temperature limit, what is the smallest tested HVAC setpoint change that brings it back within bounds, and how much extra electricity does that use?
 
-> **Try the public decision lab:** [causaltwin-hvac-snh-2026.github.io/causaltwin-hvac](https://causaltwin-hvac-snh-2026.github.io/causaltwin-hvac/)
->
-> Explore both weather cases, replay measured temperature traces, adjust the exploratory temperature and electricity constraints, and download the frozen protocol and validation files. The explorer re-ranks measured actions retrospectively; it does not make a new model prediction.
+CausalTwin is an evidence-first decision-support prototype for one simulated room. It combines lagged time-series analysis with controlled emulator runs, makes a bounded recommendation from a fixed setpoint grid, and keeps predictions beside the measured outcomes so a judge can inspect how the answer was reached.
 
-## The result
+**Explore the decision lab** to replay both weather cases, compare the tested thermostat settings, and download the experiment records. [Open the demo](https://neevmodh.github.io/causaltwin-hvac/)
 
-Across two matched 14-day cases in the BOPTEST v0.9.0 BESTEST Air emulator, the tested fixed setpoint grid was **26, 25, 24, and 23 °C**. The project limit is **26 °C**. The smallest tested change that met the limit was **25 °C** in both cases.
+[Results](#what-the-emulator-showed) · [Architecture](#architecture-from-measurements-to-a-decision) · [Worked example](#worked-example) · [Technology stack](#technology-stack) · [Local setup](#run-the-website-locally)
 
-| Weather case | 26 °C reference peak | 25 °C measured peak | Time above limit at 25 °C | Extra cooling + fan electricity |
+## What the emulator showed
+
+The experiment used BOPTEST v0.9.0 BESTEST Air, two matched 14-day scenarios, 300-second samples, and fixed cooling setpoints of 26, 25, 24, and 23 °C. The declared temperature limit is 26 °C. In both cases, **25 °C was the smallest tested setpoint change that met the limit**.
+
+| Weather case | 26 °C reference peak | 25 °C measured peak | Minutes above 26 °C at 25 °C | Extra cooling + fan electricity |
 |---|---:|---:|---:|---:|
-| Peak cooling day · seed 2026 | 26.348 °C | 25.567 °C | 0 min | +10.447 kWh |
-| Typical cooling day · seed 2027 | 26.283 °C | 25.397 °C | 0 min | +8.672 kWh |
+| Peak cooling day · seed 2026 | 26.348 °C | 25.567 °C | 0 | +10.447 kWh |
+| Typical cooling day · seed 2027 | 26.283 °C | 25.397 °C | 0 | +8.672 kWh |
 
-The second case was a **predeclared weather-transfer check**. Before its candidate runs were collected, the frozen model predicted a 25.528 °C peak for the 25 °C setpoint and selected it using a 0.218 °C warning margin. The measured peak was 25.397 °C, an absolute prediction error of 0.132 °C. This is one transfer case and does not establish statistical coverage or real-building performance.
+The typical-weather run was a **predeclared transfer check**. The rule was frozen before candidate outcomes were collected. From the new 26 °C reference it predicted a 25.528 °C peak at 25 °C and selected that setting with a 0.218 °C warning margin. The measured peak was 25.397 °C, an absolute error of 0.132 °C. This is one transfer case, not a statistical coverage guarantee.
 
-**Interpretation:** in this emulator, reducing the fixed cooling setpoint by 1 °C eliminated time above the 26 °C limit in the measured cases. The measured cooling and fan electricity increased. The comparison baseline is a fixed 26 °C override, not the emulator's native controller schedule.
+The comparator is a fixed 26 °C override, not BOPTEST's native controller schedule. These results describe a simulator, not a real building. The increased cooling and fan electricity is part of the decision: lower temperatures came with higher energy use.
 
-## Why it is auditable
+## Architecture: from measurements to a decision
 
-- **Matched interventions:** each setpoint arm uses the same emulator case, weather scenario, seed, sampling interval, and episode clock.
-- **Frozen transfer decision:** the protocol, warning margin, baseline, and chosen action were recorded before revealing the typical-weather candidate outcomes.
-- **Complete records:** raw traces, manifests, summary metrics, candidate graph versions, and validation files are committed under [`evidence/`](evidence/README.md).
-- **Clear claim boundaries:** BOPTEST measurements, synthetic thermal-model results, and observational causal-graph hypotheses are labeled separately.
-- **Small tested action:** the result is selected from the four measured setpoints. We do not claim continuous control or deployment in an occupied building.
-
-## System overview
-
-```text
-BOPTEST matched runs ──> measured traces ──> candidate lagged graph
-                                  │                    │
-                                  ├──> intervention grid
-                                  │                    │
-                                  └──> frozen transfer rule ──> measured check
-                                                               │
-                                                               └──> decision lab
+```mermaid
+flowchart LR
+    A[ BOPTEST BESTEST Air ] -->| matched 5-minute episodes | B[ Raw traces + SHA-256 manifests ]
+    B --> C[ Align, validate, and derive signals ]
+    C --> D[ PCMCI / ParCorr candidate lagged graph ]
+    C --> E[ Matched peak-weather interventions ]
+    E --> F[ Bounded episode-level dose response ]
+    F --> G[ Frozen transfer rule + warning margin ]
+    H[ New 26°C reference only ] --> G
+    G --> I[ Select smallest qualifying tested setpoint ]
+    I --> J[ Reveal candidate arms and score the decision ]
+    B --> K[ Static website data builder ]
+    J --> K
+    D --> L[ Offline evidence demo ]
+    K --> M[ Decision lab: replay, constraints, evidence ]
+    classDef input fill:#164e63,color:#fff,stroke:#22d3ee
+    classDef model fill:#4c1d95,color:#fff,stroke:#a78bfa
+    classDef output fill:#14532d,color:#fff,stroke:#86efac
+    class A,B,H input
+    class D,F,G,I model
+    class J,L,M output
 ```
 
-PCMCI with ParCorr proposes lagged relationships from the observed time series. Those links are **candidate hypotheses**, not causal proof by themselves. Intervention-backed evidence comes from changing the fixed cooling setpoint in the emulator and measuring each resulting episode. A bounded dose-response rule estimates the peak temperature and energy tradeoff over the tested setpoint grid. The synthetic twin is a separate, disclosed thermal simulator used to demonstrate recursive what-if rollouts; it is not blended with the BOPTEST results.
+### 1. Collect matched episodes
 
-## Repository guide
+The experiment notebook talks to BOPTEST over HTTP, selects the BESTEST Air case, and records temperature, cooling and fan power, weather, timestamps, controller overrides, scenario, seed, and setpoint for each episode. Fixed-setpoint arms share the same scenario, seed, clock, and five-minute interval. This makes their differences interpretable as emulator intervention outcomes under the tested setup. Each committed CSV has a SHA-256 hash in its run manifest.
 
-| Path | Contents |
+### 2. Discover candidate time relationships
+
+The causal-analysis notebook cleans and aligns the time series, then applies **Tigramite PCMCI with ParCorr** to selected continuous variables. It stores multiple graph versions so stable and newly appearing links can be compared. A graph edge is an observational, lagged association: it can be influenced by feedback, schedules, weather, and omitted variables. Intervention evidence comes from the matched BOPTEST runs, not from treating graph arrows as causal proof.
+
+### 3. Estimate a bounded response
+
+For the measured BOPTEST recommendation, the counterfactual notebook uses episode-level peak temperature and electricity changes across tested setpoints. It predicts the withheld 25 °C peak-weather arm before reading that arm's result. The separate transfer notebook freezes the learned slope, uncertainty warning margin, and selection rule before the typical-weather candidate runs are revealed. The model only makes claims over this small, tested action grid.
+
+The one-step Ridge forecast is a diagnostic score, not a multi-day what-if trajectory. A separately labeled synthetic notebook demonstrates a learned recursive thermal twin using a disclosed synthetic heat-balance simulator and held-out seeds. Synthetic metrics are kept distinct from BOPTEST evidence.
+
+### 4. Make and check a conservative choice
+
+The frozen rule measures the new case's 26 °C reference, predicts candidate grid outcomes, adds the warning margin to the temperature estimate, and selects the highest setpoint (smallest change) whose upper estimate meets the 26 °C limit. It abstains if none qualifies. After the decision is written, the candidate runs are revealed and the predicted peak, measured peak, violation minutes, and electricity tradeoff are compared.
+
+### 5. Present the evidence
+
+The public-repository website is static HTML, CSS, and JavaScript. Its data-builder script converts committed experiment CSVs into a compact, downsampled chart bundle and copies the protocol and validation JSON files beside the page. The 14-day metrics come from the full-resolution data. In the browser, the visitor can switch weather cases, inspect individual measured setpoints, scrub through each day, and retrospectively re-rank the measured grid under different limits and energy budgets. That explorer is explicitly labeled as measured replay, not a new model prediction. `evidence/demo.html` is a second, offline-ready presentation generated by a notebook.
+
+## Worked example
+
+Can a 1 °C thermostat change keep the room under the 26 °C limit in typical weather?
+
+```mermaid
+sequenceDiagram
+    participant B as BOPTEST
+    participant R as Frozen rule
+    participant E as Evidence files
+    B->>R: Measure the 26 °C reference peak (26.283 °C)
+    R->>R: Predict 25.528 °C and add a 0.218 °C margin
+    R->>E: Record the 25 °C choice before candidate results
+    B->>E: Record the measured peak (25.397 °C)
+```
+
+The reference exceeded the limit. The next setting, 25 °C, had a margin-adjusted estimate of **25.746 °C**, which passed the rule. Its measured run recorded **zero minutes above 26 °C** and used **8.672 kWh** more cooling and fan electricity than the reference. [Frozen decision](evidence/boptest/prospective_decision.json) · [Measured validation](evidence/boptest/typical_validation.json)
+
+### Try a 10 kWh budget
+
+Choose **Typical cooling day** in the decision lab and apply **10 kWh cap**. At a 26 °C room limit, the measured 25 °C setpoint qualifies. Switch to **Peak cooling day** with the same cap. The 25 °C run used an extra 10.447 kWh and the colder settings used more, so the explorer reports no supported action.
+
+```mermaid
+flowchart TD
+    A["Set temperature limit and electricity budget"] --> B["Read measured outcomes for all four setpoints"]
+    B --> C{"Any setpoint meets both constraints?"}
+    C -->|Yes| D["Show the highest qualifying setpoint"]
+    C -->|No| E["Report no supported action"]
+```
+
+## Technology stack
+
+| Layer | Technology | Role |
+|---|---|---|
+| Building emulator | BOPTEST v0.9.0 · BESTEST Air | Repeatable virtual HVAC episodes and fixed-setpoint interventions |
+| Runtime | Python 3.12 · CPU | Experiment collection and analysis; no GPU or hosted inference required |
+| Data and numerics | NumPy · pandas · SciPy | Arrays, time alignment, summaries, and statistical routines |
+| Causal discovery | Tigramite · PCMCI · ParCorr | Candidate lagged conditional-independence relationships |
+| Prediction | scikit-learn · Ridge and Lasso | One-step diagnostic, response and synthetic model fits |
+| Graph and figures | NetworkX · Plotly | Notebook graph handling and analysis visualizations |
+| Emulator connection | HTTPX | BOPTEST API calls from explained Jupyter notebooks |
+| Local emulator services | Docker Compose · MinIO | Runs the BOPTEST web and worker services with local object storage |
+| Research workflow | JupyterLab · ipykernel | Reproducible, narrated project analysis notebooks |
+| Python environment | uv · pinned requirements | Installs the project environment from resolved dependencies |
+| Interactive website | HTML · CSS · vanilla JavaScript · SVG | Responsive static decision lab, charts, controls, and evidence downloads |
+| Site data generation | Node.js 20+ · npm scripts | Build browser data from committed raw evidence without third-party runtime libraries |
+| Public website delivery | GitHub Actions · GitHub Pages | Rebuild and publish the static site when website or evidence files change |
+| Private review deployment | OpenAI Sites | Owner-private preview deployment used during development |
+
+The resolved Python package versions are in [`requirements.txt`](requirements.txt); direct dependencies are listed in [`requirements.in`](requirements.in). The website uses no frontend framework or install-time npm dependencies.
+
+## Repository map
+
+| Path | What is there |
 |---|---|
-| [`website/`](website/README.md) | Responsive static decision lab and instructions to regenerate its data |
-| [`notebooks/`](notebooks/) | Explained setup, experiments, causal analysis, intervention evaluation, synthetic twin, transfer validation, and offline demo notebooks |
-| [`evidence/boptest/`](evidence/boptest/) | Matched 5-minute raw traces, manifests, graph versions, predictions, and measured results |
-| [`evidence/demo.html`](evidence/demo.html) | Standalone offline demo generated from committed evidence |
-| [`docs/requirements.md`](docs/requirements.md) | Challenge requirements and demo goals |
-| [`docs/architecture.md`](docs/architecture.md) | Data flow and modeling choices |
-| [`docs/data-and-setup.md`](docs/data-and-setup.md) | Runtime, dataset fields, and reproducibility notes |
-| [`docs/validation.md`](docs/validation.md) | Matched-run, minimum-action, and electricity accounting |
-| [`docs/submission.md`](docs/submission.md) | Demo sequence and submission deliverables |
+| [`website/dist/`](website/dist/) | Static site files that can be hosted directly |
+| [`website/scripts/build-data.mjs`](website/scripts/build-data.mjs) | Converts the committed BOPTEST evidence into browser-ready data and downloads |
+| [`notebooks/`](notebooks/) | Setup, BOPTEST experiments, causal analysis, evaluation, synthetic twin, transfer check, and demo generation |
+| [`evidence/boptest/`](evidence/boptest/) | Raw traces, SHA-256 manifests, candidate graph versions, predictions, and measured checks |
+| [`evidence/demo.html`](evidence/demo.html) | Standalone interactive evidence demo for offline presentation |
+| [`evidence/synthetic_evaluation.json`](evidence/synthetic_evaluation.json) | Synthetic twin results, separate from emulator measurements |
+| [`docs/`](docs/) | Requirements, architecture, data setup, validation, and submission notes |
+| [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) | Public static site deployment workflow |
 
-## Run the public website locally
+## Run the website locally
 
-The website is buildless HTML, CSS, and JavaScript. Node.js 20 or newer is needed only to regenerate the data bundle; the web server itself can be any static HTTP server.
+Use Node.js 22 to regenerate the browser data, matching GitHub Actions. Serving the built files needs only a static HTTP server.
 
 ```sh
 cd website
@@ -68,42 +144,41 @@ npm run check
 python3 -m http.server 4173 --directory dist
 ```
 
-Then open <http://localhost:4173/>. The build script reads the committed CSV and JSON evidence in `../evidence/boptest/`, samples the temperature traces for browser display, and copies audit files into `website/dist/evidence/`. Summary values remain computed from the full 5-minute runs.
-
-GitHub Actions regenerates and deploys the public site from `main` when website or evidence files change. The workflow is in [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+Open <http://localhost:4173/>. The builder samples chart points at 30-minute spacing for display while retaining full five-minute episode data in `evidence/boptest/`. Run it again after updating the source evidence. GitHub Actions runs the builder and syntax check before publishing from `main`.
 
 ## Reproduce the analysis
 
-The project analysis and experiment code lives in explained Jupyter notebooks. Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
 
 ```sh
 uv venv --python 3.12
 uv pip sync requirements.txt
 ```
 
-Open `notebooks/` in JupyterLab and run the notebooks in order:
+Run the explained notebooks in order:
 
-1. [`00_project_setup.ipynb`](notebooks/00_project_setup.ipynb) — check the Python packages, project settings, and local BOPTEST availability.
-2. [`01_boptest_experiments.ipynb`](notebooks/01_boptest_experiments.ipynb) — collect the matched BESTEST Air traces. Emulator execution is disabled by default.
-3. [`02_causal_discovery_and_forecasting.ipynb`](notebooks/02_causal_discovery_and_forecasting.ipynb) — prepare signals, discover candidate lagged links, and score a held-out one-step forecast.
-4. [`03_intervention_evaluation.ipynb`](notebooks/03_intervention_evaluation.ipynb) — compare measured room temperature and electricity across the tested setpoints.
-5. [`04_reproducible_causal_twin.ipynb`](notebooks/04_reproducible_causal_twin.ipynb) — run the separately labeled synthetic thermal twin and its held-out checks.
-6. [`05_boptest_counterfactual_validation.ipynb`](notebooks/05_boptest_counterfactual_validation.ipynb) — predict the withheld 25 °C arm from the peak-weather intervention runs.
-7. [`06_boptest_weather_transfer.ipynb`](notebooks/06_boptest_weather_transfer.ipynb) — check the frozen selection rule against the predeclared second weather case.
-8. [`07_judge_demo.ipynb`](notebooks/07_judge_demo.ipynb) — regenerate the offline interactive evidence page.
+1. [`00_project_setup.ipynb`](notebooks/00_project_setup.ipynb) — environment, project configuration, and BOPTEST availability.
+2. [`01_boptest_experiments.ipynb`](notebooks/01_boptest_experiments.ipynb) — matched BESTEST Air runs; emulator execution is disabled by default.
+3. [`02_causal_discovery_and_forecasting.ipynb`](notebooks/02_causal_discovery_and_forecasting.ipynb) — signal preparation, graph discovery, and held-out one-step diagnostic.
+4. [`03_intervention_evaluation.ipynb`](notebooks/03_intervention_evaluation.ipynb) — measured setpoint, temperature, violation, and electricity comparisons.
+5. [`04_reproducible_causal_twin.ipynb`](notebooks/04_reproducible_causal_twin.ipynb) — separate synthetic simulator and held-out recursive what-if checks.
+6. [`05_boptest_counterfactual_validation.ipynb`](notebooks/05_boptest_counterfactual_validation.ipynb) — withheld-arm peak-weather counterfactual check.
+7. [`06_boptest_weather_transfer.ipynb`](notebooks/06_boptest_weather_transfer.ipynb) — predeclared frozen-rule weather-transfer evaluation.
+8. [`07_judge_demo.ipynb`](notebooks/07_judge_demo.ipynb) — regenerate the offline evidence demo.
 
-New BOPTEST traces are written under `.local/data/`, which is ignored by Git. Notebooks 02 and 03 can use the committed evidence when the emulator is unavailable. Read [Data and setup](docs/data-and-setup.md) before starting the simulator.
+New emulator output goes to `.local/data/`, which is Git-ignored. Notebooks 02 and 03 can replay committed evidence without a running emulator. See [`docs/data-and-setup.md`](docs/data-and-setup.md) before launching BOPTEST.
 
-## Limits and next work
+## Scope and next validation steps
 
-- Results cover one emulator model, two weather scenarios, two seeds, one 14-day episode per arm, and the tested fixed setpoint grid.
-- The second case is one prospective transfer check, not a confidence interval, coverage guarantee, or population-level reliability estimate.
-- PCMCI edges reflect conditional time-series associations and may be affected by hidden variables, model structure, and operating schedules.
-- Electricity is the BOPTEST cooling plus fan energy reported for these episodes; it is not a whole-building energy or cost estimate.
-- Validate against more weather seeds, more building models, occupancy and humidity constraints, actuator dynamics, and ultimately a safely monitored real building before operational use.
+- Evidence covers one emulator model, two weather scenarios, two seeds, one 14-day episode per arm, and four fixed setpoints.
+- The transfer evaluation is one predeclared case; it is not a confidence interval, reliability guarantee, or population estimate.
+- PCMCI links are candidate observational relationships and may reflect feedback, schedules, or omitted variables.
+- Cooling-plus-fan electricity is not a whole-building energy, carbon, or cost estimate.
+- Before operational use, evaluate more seeds and building models, add occupancy and humidity constraints and actuator dynamics, and validate under supervised real-building safety controls.
 
 ## References
 
 - [SNH 2026 AI track](https://snh.hiringspectov.com/tracks/ai/)
-- [BOPTEST project and BESTEST Air case](https://github.com/ibpsa/project1-boptest)
-- [CausalTwin source repository](https://github.com/neevmodh/causaltwin-hvac)
+- [BOPTEST and BESTEST Air](https://github.com/ibpsa/project1-boptest)
+- [Tigramite causal discovery](https://github.com/jakobrunge/tigramite)
+- [Public source repository](https://github.com/neevmodh/causaltwin-hvac)
