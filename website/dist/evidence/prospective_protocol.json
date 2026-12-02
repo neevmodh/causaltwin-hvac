@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-02T11:37:57.986470+00:00",
+  "status": "frozen before typical_cool_day collection",
+  "training_case": "BOPTEST bestest_air peak_cool_day seed 2026",
+  "evaluation_case": "BOPTEST bestest_air typical_cool_day seed 2027",
+  "step_seconds": 300,
+  "limit_c": 26.0,
+  "reference_setpoint_c": 26.0,
+  "grid_c": [
+    26.0,
+    25.0,
+    24.0,
+    23.0
+  ],
+  "peak_change_per_degree_reduction_c": -0.7551093195073122,
+  "electricity_change_per_degree_reduction_kwh": 11.168711123731072,
+  "peak_warning_margin_c": 0.21789508887496822,
+  "decision_rule": "Measure only the new fixed 26 C reference, predict each lower setpoint from the frozen slopes; choose first grid value whose predicted peak plus margin is <=26 C, or 26 C if reference already qualifies, or abstain if none qualifies. Reveal other arms afterward to check the actual grid minimum.",
+  "limitations": "One training weather scenario and one calibration residual; no statistical coverage or real-building claim."
+}

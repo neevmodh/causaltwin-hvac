@@ -1,0 +1,9 @@
+{
+  "name": "causaltwin-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "check": "node --check dist/app.js && node --check scripts/build-data.mjs"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "testcase": "bestest_air",
+  "scenario": "peak_cool_day",
+  "seed": 2026,
+  "project_temperature_limit_c": 26.0,
+  "reference_setpoint_c": 26.0,
+  "candidate_grid_c": [
+    23.0,
+    24.0,
+    25.0,
+    26.0
+  ],
+  "recommendation": {
+    "setpoint_c": 25.0,
+    "reduction_from_reference_c": 1.0,
+    "peak_room_c": 25.56708887324396,
+    "minutes_above_limit": 0.0,
+    "cooling_fan_electricity_kwh": 104.46053898641534,
+    "qualifies": true,
+    "extra_electricity_kwh_vs_reference": 10.44664691798917,
+    "control_type": "fixed setpoint override"
+  },
+  "arms": [
+    {
+      "setpoint_c": null,
+      "reduction_from_reference_c": null,
+      "peak_room_c": 29.358626116422442,
+      "minutes_above_limit": 2510.0,
+      "cooling_fan_electricity_kwh": 106.50701622849826,
+      "qualifies": false,
+      "extra_electricity_kwh_vs_reference": 12.493124160072085,
+      "control_type": "native embedded controller"
+    },
+    {
+      "setpoint_c": 26.0,
+      "reduction_from_reference_c": 0.0,
+      "peak_room_c": 26.348009860006073,
+      "minutes_above_limit": 4350.0,
+      "cooling_fan_electricity_kwh": 94.01389206842617,
+      "qualifies": false,
+      "extra_electricity_kwh_vs_reference": 0.0,
+      "control_type": "fixed setpoint override"
+    },
+    {
+      "setpoint_c": 25.0,
+      "reduction_from_reference_c": 1.0,
+      "peak_room_c": 25.56708887324396,
+      "minutes_above_limit": 0.0,
+      "cooling_fan_electricity_kwh": 104.46053898641534,
+      "qualifies": true,
+      "extra_electricity_kwh_vs_reference": 10.44664691798917,
+      "control_type": "fixed setpoint override"
+    },
+    {
+      "setpoint_c": 24.0,
+      "reduction_from_reference_c": 2.0,
+      "peak_room_c": 24.83779122099145,
+      "minutes_above_limit": 0.0,
+      "cooling_fan_electricity_kwh": 116.35131431588832,
+      "qualifies": true,
+      "extra_electricity_kwh_vs_reference": 22.337422247462143,
+      "control_type": "fixed setpoint override"
+    },
+    {
+      "setpoint_c": 23.0,
+      "reduction_from_reference_c": 3.0,
+      "peak_room_c": 24.300576990359104,
+      "minutes_above_limit": 0.0,
+      "cooling_fan_electricity_kwh": 139.250069156733,
+      "qualifies": true,
+      "extra_electricity_kwh_vs_reference": 45.23617708830682,
+      "control_type": "fixed setpoint override"
+    }
+  ],
+  "interpretation_limit": "Measured only for this BOPTEST case, scenario, seed, sampling interval, and tested setpoint grid."
+}

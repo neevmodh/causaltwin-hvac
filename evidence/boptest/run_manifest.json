@@ -1,0 +1,46 @@
+{
+  "source": "BOPTEST BESTEST Air REST API",
+  "scenario": "peak_cool_day",
+  "seed": 2026,
+  "step_seconds": 300,
+  "temperature_input_unit": "K from BOPTEST; converted to C in analysis",
+  "electrical_power_unit": "W",
+  "arms": [
+    {
+      "arm": "native_controller",
+      "setpoint_c": null,
+      "rows": 4032,
+      "file": "evidence/boptest/native_controller.csv",
+      "sha256": "64332f2220c350cb02d74b10cfcac6691cfb80cdabc912893b6adca070bb1a9c"
+    },
+    {
+      "arm": "reference_26C",
+      "setpoint_c": 26.0,
+      "rows": 4032,
+      "file": "evidence/boptest/reference_26C.csv",
+      "sha256": "91fc9d1e463539b5bad87fa9fb148126657c310121a343f914a0b7f5a3f949f5"
+    },
+    {
+      "arm": "candidate_25C",
+      "setpoint_c": 25.0,
+      "rows": 4032,
+      "file": "evidence/boptest/candidate_25C.csv",
+      "sha256": "ecebd3c650e49380b98f9ec1ca000aae0940e0efb1abe58d25bd73e89f6ffe1b"
+    },
+    {
+      "arm": "candidate_24C",
+      "setpoint_c": 24.0,
+      "rows": 4032,
+      "file": "evidence/boptest/candidate_24C.csv",
+      "sha256": "3a32d189c41a52dc531d4861dc430f8e76218392acc8dcb5450abc917ef764e7"
+    },
+    {
+      "arm": "candidate_23C",
+      "setpoint_c": 23.0,
+      "rows": 4032,
+      "file": "evidence/boptest/candidate_23C.csv",
+      "sha256": "cd04d06bf4f55037b287da7c0be37b91ec9752159d8e6add7c6a565f4e300034"
+    }
+  ],
+  "created_utc": "2026-12-02T11:32:45.336919+00:00"
+}

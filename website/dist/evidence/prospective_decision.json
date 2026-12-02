@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-02T11:44:31.774417+00:00",
+  "baseline_file_sha256": "b421d162f73040198b6ae122aac33d652f24867110985661716c75f5245826b2",
+  "baseline_peak_c": 26.28332533181907,
+  "baseline_electricity_kwh": 39.88096798283713,
+  "predictions": [
+    {
+      "setpoint_c": 26.0,
+      "predicted_peak_c": 26.28332533181907,
+      "peak_upper_c": 26.28332533181907,
+      "predicted_electricity_kwh": 39.88096798283713
+    },
+    {
+      "setpoint_c": 25.0,
+      "predicted_peak_c": 25.52821601231176,
+      "peak_upper_c": 25.746111101186727,
+      "predicted_electricity_kwh": 51.0496791065682
+    },
+    {
+      "setpoint_c": 24.0,
+      "predicted_peak_c": 24.773106692804447,
+      "peak_upper_c": 24.991001781679415,
+      "predicted_electricity_kwh": 62.21839023029927
+    },
+    {
+      "setpoint_c": 23.0,
+      "predicted_peak_c": 24.017997373297135,
+      "peak_upper_c": 24.235892462172103,
+      "predicted_electricity_kwh": 73.38710135403034
+    }
+  ],
+  "chosen_setpoint_c": 25.0,
+  "decision_status": "frozen before candidate metrics were read"
+}

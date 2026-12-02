@@ -9,3 +9,5 @@ httpx
 streamlit
 plotly
 pytest
+jupyterlab
+ipykernel

@@ -1,0 +1,98 @@
+[
+  {
+    "version": 1,
+    "source": "thermostat_error_c",
+    "target": "cooling_w",
+    "standardized_weight": 0.3144335911777583
+  },
+  {
+    "version": 1,
+    "source": "outdoor_c",
+    "target": "cooling_w",
+    "standardized_weight": 0.5756457034448295
+  },
+  {
+    "version": 1,
+    "source": "gain_w",
+    "target": "cooling_w",
+    "standardized_weight": 0.13673875061562243
+  },
+  {
+    "version": 1,
+    "source": "cooling_w",
+    "target": "fan_w",
+    "standardized_weight": 0.975836555625933
+  },
+  {
+    "version": 1,
+    "source": "room_c",
+    "target": "delta_room_c",
+    "standardized_weight": -0.8458570765729214
+  },
+  {
+    "version": 1,
+    "source": "outdoor_c",
+    "target": "delta_room_c",
+    "standardized_weight": 3.807967916332796
+  },
+  {
+    "version": 1,
+    "source": "gain_w",
+    "target": "delta_room_c",
+    "standardized_weight": 1.0194465524630059
+  },
+  {
+    "version": 1,
+    "source": "cooling_w",
+    "target": "delta_room_c",
+    "standardized_weight": -4.311756735559386
+  },
+  {
+    "version": 2,
+    "source": "thermostat_error_c",
+    "target": "cooling_w",
+    "standardized_weight": 0.3567764645158092
+  },
+  {
+    "version": 2,
+    "source": "outdoor_c",
+    "target": "cooling_w",
+    "standardized_weight": 0.5383337792580002
+  },
+  {
+    "version": 2,
+    "source": "gain_w",
+    "target": "cooling_w",
+    "standardized_weight": 0.1316538124921516
+  },
+  {
+    "version": 2,
+    "source": "cooling_w",
+    "target": "fan_w",
+    "standardized_weight": 0.9754655358286959
+  },
+  {
+    "version": 2,
+    "source": "room_c",
+    "target": "delta_room_c",
+    "standardized_weight": -0.8420105832447033
+  },
+  {
+    "version": 2,
+    "source": "outdoor_c",
+    "target": "delta_room_c",
+    "standardized_weight": 3.789036261077692
+  },
+  {
+    "version": 2,
+    "source": "gain_w",
+    "target": "delta_room_c",
+    "standardized_weight": 1.0384801623558635
+  },
+  {
+    "version": 2,
+    "source": "cooling_w",
+    "target": "delta_room_c",
+    "standardized_weight": -4.321616778317421
+  }
+]

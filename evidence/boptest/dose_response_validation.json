@@ -1,0 +1,37 @@
+{
+  "source": "BOPTEST v0.9.0 BESTEST Air locally generated replays",
+  "scenario": "peak_cool_day",
+  "seed": 2026,
+  "step_seconds": 300,
+  "project_limit_c": 26.0,
+  "grid_setpoints_c": [
+    26.0,
+    25.0,
+    24.0,
+    23.0
+  ],
+  "model_training_setpoints_c": [
+    26.0,
+    24.0
+  ],
+  "calibration_setpoint_c": 23.0,
+  "withheld_setpoint_c": 25.0,
+  "peak_warning_margin_c": 0.21789508887496822,
+  "energy_warning_margin_kwh": 11.730043717113602,
+  "predicted_25c": {
+    "peak_room_c": 25.59290054049876,
+    "cooling_fan_kwh": 105.18260319215725
+  },
+  "measured_25c": {
+    "peak_room_c": 25.56708887324396,
+    "minutes_above_26c": 0.0,
+    "cooling_fan_kwh": 104.46053898641534
+  },
+  "signed_peak_error_c": 0.025811667254799886,
+  "signed_electricity_error_kwh": 0.7220642057419013,
+  "recommended_setpoint_c": 25.0,
+  "measured_grid_minimum_setpoint_c": 25.0,
+  "measured_extra_electricity_kwh_vs_26c": 10.44664691798917,
+  "supported": true,
+  "interpretation_limit": "One matched BOPTEST scenario and seed. The margin is one extrapolation residual, not a coverage guarantee."
+}
