@@ -29,3 +29,9 @@ Summary: 3 acted, 2 safe; bound covers measured peak in 4 of 7 twin arms; mean a
 
 ## Limits
 One simulated room, one emulator. Sample sizes are small (4 verification scenarios). The twin over-predicts extra energy. Nothing here is evidence about real buildings.
+
+## After the court: margin and post-hoc rerun (notebooks 15 and 16)
+
+* The shipped 0.345 C margin covered 82.6% of days on the original held-out episodes and 85.9% on the eight new-weather windows, against the 90% target. Recalibrating on the original plus new-weather calibration residuals does not help (pooled margin 0.288 C, coverage 82.7%), because the new-weather residuals are biased the same way as the test ones (measured peaks run about 0.1 C hotter than predicted). The margin that would have given 90% on the held-out episodes is 0.571 C (0.421 C on the new-weather windows alone).
+* With 0.571 C the search picks different actions on three of the four court cases. We executed those picks on the court's own seeds (post-hoc, not pre-registered, because they were chosen after the court result was known): peak day 24.5 C / 15 h: 25.59 C, +12.9 kWh, safe (shipped pick: 26.10 C, +8.2 kWh, violated); typical day 25.0 C / 17 h from 07:00: 25.40 C, +6.8 kWh, safe (shipped: 25.84 C, +5.0 kWh); tight limit 23.5 C all day: 24.50 C, +28.4 kWh, safe (shipped: 24.84 C, +18.1 kWh). The price of 90% coverage is 1.7 to 7.8 kWh more electricity per case. On the typical day the wider pick costs the same +6.8 kWh as the blunt all-day fix.
+* One weather seed per case, so this shows the wider margin is plausible, not validated. The shipped twin, its frozen predictions and the court table are unchanged.
