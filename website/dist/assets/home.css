@@ -13,9 +13,9 @@
 .window::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,var(--espresso) 48% 52%,transparent 52%),linear-gradient(transparent 48%,var(--espresso) 48% 52%,transparent 52%)}
 .sun{position:absolute;right:-18px;top:-18px;width:60px;height:60px;border-radius:50%;background:var(--mustard);box-shadow:0 0 40px 14px rgba(242,183,5,.7);animation:pulse 3.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 56px 22px rgba(242,183,5,.85)}}
-.thermo{position:absolute;right:30px;top:60px;width:92px;padding:.55rem;background:var(--espresso);color:var(--cream);border-radius:12px;text-align:center;font-family:var(--font-mono);transform:translateZ(6px)}
+.thermo{position:absolute;right:22px;top:56px;width:118px;padding:.55rem;background:var(--espresso);color:var(--cream);border-radius:12px;text-align:center;font-family:var(--font-mono);transform:translateZ(6px)}
 .thermo b{display:block;font-size:1.9rem;font-family:var(--font-display);color:var(--butter)}
-.thermo span{font-size:.62rem;letter-spacing:.1em;opacity:.7}
+.thermo span{font-size:.56rem;letter-spacing:.06em;opacity:.75;white-space:nowrap}
 .heat{position:absolute;bottom:20px;left:40px;right:40px;height:80px;background:radial-gradient(ellipse at 50% 100%,rgba(196,85,58,.55),transparent 70%);filter:blur(6px);animation:pulse 4s ease-in-out infinite}
 .cube{position:absolute;width:56px;height:56px;transform-style:preserve-3d;left:150px;top:200px;transform:translateZ(60px) rotateX(-20deg) rotateY(30deg);animation:spin 9s linear infinite}
 @keyframes spin{to{transform:translateZ(60px) rotateX(-20deg) rotateY(390deg)}}
