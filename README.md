@@ -1,37 +1,101 @@
-# CausalTwin HVAC
+<p align="center"><img src="docs/img/banner.svg" alt="CausalTwin banner" width="100%"></p>
 
-**SNH 2026 · AI Track · AI-01**
+<p align="center">
+<a href="https://neevmodh.github.io/causaltwin-hvac/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-open-F2B705?style=for-the-badge&labelColor=241610"></a>
+<img alt="Track" src="https://img.shields.io/badge/SNH%202026-AI--01%20CausalTwin-C4553A?style=for-the-badge&labelColor=241610">
+<img alt="Emulator" src="https://img.shields.io/badge/BOPTEST-v0.9.0-5F7F8F?style=for-the-badge&labelColor=241610">
+<img alt="Notebooks" src="https://img.shields.io/badge/code-Jupyter%20notebooks-7D8B5E?style=for-the-badge&labelColor=241610">
+</p>
 
-> **A practical question:** when a room exceeds its temperature limit, what is the smallest tested HVAC setpoint change that brings it back within bounds, and how much extra electricity does that use?
+> **A room runs hot. What is the cheapest safe fix?**
+> CausalTwin learns what each setpoint action *causes* in a simulated room, searches every daily setpoint window for the cheapest action that stays under the limit, and then gets graded by BOPTEST, an emulator it did not write. Decisions are **frozen and committed first**, executed second. Wins, misses and abstentions are all on the record.
 
-CausalTwin is an evidence-first decision-support prototype for one simulated room. It combines lagged time-series analysis with controlled emulator runs, makes a bounded recommendation from a fixed setpoint grid, and keeps predictions beside the measured outcomes so a judge can inspect how the answer was reached.
+<p align="center"><img src="docs/img/scoreboard.svg" alt="Key numbers" width="100%"></p>
 
-**The site now has six pages** (home, twin lab, causal graph, BOPTEST court, method, evidence) in a warm brown, yellow and cream design with 3D and scroll animation. The original v1 study is kept at `v1.html`.
+## See it
 
-**Explore the decision lab** to replay both weather cases, compare the tested thermostat settings, and download the experiment records. [Open the demo](https://neevmodh.github.io/causaltwin-hvac/)
-
-[Results](#what-the-emulator-showed) · [Architecture](#architecture-from-measurements-to-a-decision) · [Worked example](#worked-example) · [Technology stack](#technology-stack) · [Local setup](#run-the-website-locally)
-
-## v2: a twin that is graded by an emulator it did not write
-
-v2 adds a **learned causal twin** and a **pre-registered, blind verification** against BOPTEST. Every number below is a measurement or a model prediction, labelled as such, and traces to a committed file under `evidence/boptest/v2/`.
-
-**What it does.** For any daily setpoint window (setpoint, start hour, length; 26 °C otherwise) the twin predicts the hourly peak room temperature and the cooling-plus-fan electricity, adds a conformal safety margin (0.35 °C), and searches 16 setpoints x 17 start hours x 24 lengths for the cheapest action whose safe bound meets the limit. It abstains when nothing qualifies.
-
-**How it was built** (notebooks 08 to 10): 99 BOPTEST episodes of randomized setpoint schedules and window probes, PCMCI+ over hourly data with 30 episode-bootstrap resamples, a monotone-constrained gradient-boosted response ensemble, a drift detector, and a frozen-then-verified court.
-
-| Question | Measured result |
+| Home | Twin lab |
 |---|---|
-| Does the closed loop confound naive estimates? | Yes. Cooling effect per kW: naive regression -0.10, instrumental variable -0.54 (95% CI -0.68 to -0.44). On the native controller, day-level cooling energy and peak temperature correlate at +0.96. |
-| Held-out v1 arms (26/25/24/23 C, never trained on) | Peak error 0.14 C MAE, energy error 13.4%, effect sign accuracy 8/8 |
-| Correlation-only twin | Effect sign accuracy 0 of 4, peak-effect RMSE 2.87 C. The twin: 4 of 4 and 0.22 C. |
-| Fan-fault detection (CUSUM on fan energy) | 11 of 11 detected, median delay 2 days, but **4 of 12 healthy test episodes also alarmed**. The total-energy signal detected only 2 of 11. |
-| Re-learning after the fault | Peak error on held-out fault episodes 0.30 C with the re-learned model vs 0.53 C healthy. |
-| **BOPTEST Court** (19 fresh runs, decisions frozen first) | Acted on 3 scenarios, **2 were safe**, 1 missed the limit by 0.10 C (35 minutes). Abstained under the fan fault; every tried action was in fact unsafe. 3 of 3 "nearest cheaper action" calls were confirmed unsafe. |
+| <img src="docs/img/shot-home.jpg" alt="Home page with the 3D room"> | <img src="docs/img/shot-lab.jpg" alt="Twin lab with sliders and chart"> |
 
-**Losses we report.** On the peak-cooling day the twin's pick (25 C for 14 h from 08:00) peaked at 26.10 C against a 26.00 C limit, while the blunt 25 C all-day setting was safe at similar energy. The twin over-predicts extra electricity (13.0 predicted vs 8.2 measured). The v1 dose-response beats the twin on the four constant-setpoint effect checks (peak RMSE 0.19 vs 0.22 C, energy RMSE 8.5 vs 19.2 kWh). Day-level interval coverage is 80 to 84% against a 90% target, and the leave-one-weather-out energy error is large (69 to 188%). The twin's value is the closed-loop correction, the full action space, abstention, and a checkable protocol, not a claim of beating every baseline. Only on the typical day did the twin save energy over the blunt fix (+5.0 vs +6.8 kWh, 27%).
+<p align="center"><img src="docs/img/shot-court.jpg" alt="BOPTEST court table with gauges" width="92%"></p>
 
-Full tables: [docs/validation.md](docs/validation.md). The pre-registration is `evidence/boptest/v2/court_protocol.json`, committed in git before any verification run.
+**Six pages, one story:** [Home](https://neevmodh.github.io/causaltwin-hvac/) · [Story](https://neevmodh.github.io/causaltwin-hvac/story.html) · [Twin lab](https://neevmodh.github.io/causaltwin-hvac/lab.html) · [Causal graph](https://neevmodh.github.io/causaltwin-hvac/graph.html) · [Court](https://neevmodh.github.io/causaltwin-hvac/court.html) · [Method](https://neevmodh.github.io/causaltwin-hvac/method.html) · [Evidence](https://neevmodh.github.io/causaltwin-hvac/evidence.html). The original v1 study is kept at [v1.html](https://neevmodh.github.io/causaltwin-hvac/v1.html).
+
+## How it works
+
+<p align="center"><img src="docs/img/pipeline.svg" alt="Six-step pipeline" width="100%"></p>
+
+```mermaid
+flowchart LR
+    A[BOPTEST experiments<br/>randomized setpoints, window probes, fan faults]:::y --> B[Closed-loop check<br/>IV vs naive regression]:::r
+    A --> C[PCMCI+ causal graph<br/>healthy and faulty plant]:::g
+    A --> D[Response ensemble<br/>monotone, conformal margin]:::b
+    C --> E[Minimum-intervention search<br/>16 x 17 x 24 actions]:::p
+    D --> E
+    B --> E
+    E --> F{Safe action exists?}:::p
+    F -- yes --> G[Recommend cheapest safe action]:::y
+    F -- no --> H[Abstain]:::r
+    G --> I[Freeze: hash + git commit]:::r
+    H --> I
+    I --> J[Verify in 19 fresh BOPTEST runs]:::b
+    classDef y fill:#ffd86b,stroke:#241610,color:#241610
+    classDef r fill:#f0b4a4,stroke:#241610,color:#241610
+    classDef g fill:#cfe0a8,stroke:#241610,color:#241610
+    classDef b fill:#bfd4de,stroke:#241610,color:#241610
+    classDef p fill:#f7eed9,stroke:#241610,color:#241610
+```
+
+1. **Experiments, not dashboards.** 99 BOPTEST episodes with randomized setpoints and daily-window probes break the thermostat's feedback loop. On the native controller, daily cooling energy and peak temperature correlate at **+0.96**: more cooling, hotter room.
+2. **Closed-loop correction.** A naive regression says one extra kW of cooling changes the next step by **-0.10 K**; the instrumental-variable estimate is **-0.54 K** (95% CI -0.68 to -0.44).
+3. **Causal graph.** PCMCI+ over hourly data with 30 episode-bootstrap resamples, kept for the healthy and the faulty plant.
+4. **Safe search.** A monotone-constrained ensemble predicts the hourly peak and electricity for every setpoint, start hour and length, adds a conformal margin (0.35 C), and picks the cheapest action whose safe bound meets the limit, or abstains.
+5. **Freeze, then verify.** Predictions are hashed and committed before the verification runs, so the emulator has the last word.
+
+### The graph rewires after a fan fault
+
+<p align="center"><img src="docs/img/graph-rewire.svg" alt="Causal graph before and after the fan fault" width="100%"></p>
+
+### The court: frozen decisions against measured peaks
+
+<p align="center"><img src="docs/img/court.svg" alt="Measured peaks by scenario and arm" width="100%"></p>
+
+| Scenario | Twin decision | Measured peak | Verdict |
+|---|---|---:|---|
+| Peak day, 26 C limit | 25.00 C, 14 h from 08:00 | 26.10 C | missed by 0.10 C (35 min) |
+| Typical day, 26 C limit | 25.25 C, 15 h from 08:00 | 25.84 C | safe, +5.0 kWh vs +6.8 kWh for the blunt fix |
+| Peak day, 25 C limit | 24.00 C all day | 24.84 C | safe |
+| Peak day + fan fault | abstain | best tried 26.68 C | abstention confirmed |
+
+## What did not work
+
+We report the misses: the peak-day pick was over the limit while the blunt 25 C all-day fix was safe at similar energy; the twin over-predicts extra electricity (13.0 predicted vs 8.2 measured); the v1 dose-response beats it on constant-setpoint effect sizes; day-level coverage is 80 to 84% against a 90% target; the fan-fault detector caught 11 of 11 faults but also alarmed on 4 of 12 healthy runs. Full tables: [docs/validation.md](docs/validation.md).
+
+## Run it
+
+```bash
+# site (static, no build step needed for the pages)
+cd website && python3 -m http.server 8765 -d dist     # open http://localhost:8765
+npm run check                                          # syntax + browser-vs-frozen parity check
+
+# notebooks (all Python lives in notebooks/)
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/jupyter lab notebooks/
+```
+
+| Folder | What is in it |
+|---|---|
+| `notebooks/` | 00-07 the v1 study; 08, 08b, 08c experiments; 09 engine; 10 court |
+| `evidence/boptest/` | raw emulator traces with SHA-256 manifests (v1 and `v2/`) |
+| `website/dist/` | the six-page static site and its data |
+| `docs/` | validation write-up, deck, video script, architecture notes |
+
+## Credits and disclosures
+
+BOPTEST (BSD) from IBPSA; Tigramite (GPL-3) for PCMCI+; ideas from ThermoForce (arXiv 2607.03942), MINT (2002.06278) and InsightBuild (2507.08235). No language model runs in the site. Development was AI-assisted with Claude Code and every commit credits it with a `Co-Authored-By` trailer; every reported number comes from a committed notebook.
+
+---
 
 ## v1 baseline study: what the emulator showed
 

@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 400'>
+<rect width='1280' height='400' fill='#f7eed9'/><rect x='0' y='0' width='1280' height='14' fill='#f2b705'/><rect x='0' y='386' width='1280' height='14' fill='#241610'/>
+<circle cx='1090' cy='120' r='70' fill='#f2b705' stroke='#241610' stroke-width='4'/><rect x='930' y='210' width='120' height='120' rx='18' fill='#c4553a' stroke='#241610' stroke-width='4' transform='rotate(10 990 270)'/><rect x='1100' y='250' width='130' height='56' rx='28' fill='#cfe0a8' stroke='#241610' stroke-width='4'/>
+<g transform='translate(90 70)'><rect width='64' height='64' rx='16' fill='#f2b705' stroke='#241610' stroke-width='4'/><rect x='14' y='14' width='8' height='36' fill='#241610'/><rect x='26' y='26' width='24' height='8' fill='#241610'/></g>
+<text x='90' y='215' font-family='Georgia,serif' font-size='92' font-weight='700' fill='#241610'>CausalTwin</text>
+<text x='94' y='268' font-family='Georgia,serif' font-size='34' font-style='italic' fill='#c4553a'>a twin graded by an emulator it did not write</text>
+<text x='94' y='322' font-family='Menlo,monospace' font-size='20' fill='#5c4636'>SNH 2026 · AI-01 · frozen first, then executed in BOPTEST</text></svg>
