@@ -185,9 +185,9 @@
  },
  "timings_s": {
   "graph_v1_with_bootstrap_s": 142.8,
-  "graph_v2_with_bootstrap_s": 19.9,
-  "response_ensemble_fit_s": 21.7,
-  "search_two_scenarios_s": 67.4
+  "graph_v2_with_bootstrap_s": 19.8,
+  "response_ensemble_fit_s": 10.9,
+  "search_two_scenarios_s": 64.6
  },
  "margin_C": 0.34532009804726016
 }
