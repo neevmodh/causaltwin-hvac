@@ -1,16 +1,20 @@
-# Challenge requirements
+# Track AI-01 CausalTwin: requirements and where each is met
 
-CausalTwin ingests HVAC time-series readings and events, learns and updates a graph of candidate causal relationships, simulates a change, and recommends the smallest tested intervention supported by the evidence.
+**The brief.** Ingest HVAC time-series readings and events, learn and update a graph of causal relationships, simulate a change, and recommend the smallest effective intervention, with confidence and an explanation. Judged on Technical 25, Innovation 20, Impact 20, UX 15, Scalability 10, Demo 10.
 
-| Required output | Current evidence |
-|---|---|
-| Working causal engine | Ten matched BOPTEST replays with room, weather, cooling/fan electricity, and applied setpoint control fields |
-| Dynamic causal graph | PCMCI graph versions over two training batches, with per-edge lag and persistence; candidate links are labeled as hypotheses |
-| What-if simulator | Bounded BOPTEST dose-response prediction of peak temperature and electricity; separate disclosed synthetic trajectory twin with unseen-weather tests |
-| Intervention recommender | Fixed-grid minimum tested against every smaller action in two BOPTEST weather cases; zero-action and abstention policy branches checked in the notebook |
-| Confidence and explanation | One-residual warning margin, signed prediction errors, source hashes, model limits, and reason the action qualified |
-| Data-backed demo | Offline interactive page with predicted and measured outcomes, raw CSV links, and a frozen second-weather decision |
+| Required output | v2 implementation | Evidence |
+|---|---|---|
+| Working causal engine | Notebook 09: hourly features, instrumental-variable closed-loop check, PCMCI+ graph, monotone response ensemble | `evidence/boptest/v2/engine_results.json`, 99 hashed episodes |
+| Dynamic causal graph | PCMCI+ with 30 episode-bootstrap resamples, version 1 (healthy) and version 2 (after the fan fault); edge strength and stability | `graph_versions_v2.json`, [graph page](../website/dist/graph.html) |
+| Events | Setpoint changes, fan fault, and window starts logged as events and used as exogenous graph nodes | `events_all.csv` |
+| What-if simulator | Predicts hourly peak temperature and cooling-plus-fan electricity for any daily setpoint window (setpoint, start hour, length) | `twin_model.json`, [lab page](../website/dist/lab.html) |
+| Minimum effective intervention | Search over 16 setpoints x 17 start hours x 24 lengths; cheapest action whose safe bound meets the limit; abstains if none | `court_decisions.json`, notebook 09 |
+| Confidence | Conformal margin 0.35 C from 176 calibration days; reported coverage 80 to 84% against a 90% target | `engine_results.json` |
+| Explanation | Template over the twin's own numbers: baseline peak, chosen action, safe bound, and the nearest cheaper action that is unsafe | lab page |
+| Drift and re-learning | CUSUM on fan energy (11 of 11 faults, median 2 days, 4 of 12 healthy alarms); fault-aware refit cuts peak error from 0.53 to 0.30 C | `engine_results.json` |
+| Independent verification | Pre-registered court: decisions committed first, then 19 fresh BOPTEST runs | `court_protocol.json`, `court_results.json` |
+| Data-backed demo | Seven-page static site with predictions beside measurements, an evidence explorer that re-verifies hashes in the browser | [evidence page](../website/dist/evidence.html) |
 
-The current scope is one virtual office, one cooling setpoint, and the full 14-day scenario window. The 26 °C room limit and candidate grid were declared before the runs. The limit is a project test criterion, not a building-code threshold.
+Scope: one virtual office (BOPTEST bestest_air), one cooling setpoint, 14-day scenarios. The 26 C limit is a project test criterion, not a building-code threshold.
 
 [Official brief](https://snh.hiringspectov.com/tracks/ai/) · [Judging rubric](https://snh.hiringspectov.com/rules/)
