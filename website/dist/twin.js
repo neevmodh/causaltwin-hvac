@@ -16,7 +16,7 @@ const model = await fetch('twin_model.json').then(r => { if (!r.ok) throw new Er
 const court = await fetch('evidence/v2/court.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
 
 const SCN_LABEL = { peak: 'Peak cooling day', typical: 'Typical cooling day', peak_fault: 'Peak day + fan fault' };
-const state = { scn: 'peak', limit: 26.0, sp: 25.0, h0: 11, dur: 6 };
+const state = { scn: 'peak', limit: 26.0, sp: 25.0, h0: 8, dur: 14 };
 const indexCache = {};
 
 function table(scn) { return model.scenarios[scn]; }

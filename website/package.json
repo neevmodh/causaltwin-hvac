@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
-    "check": "node --check dist/app.js && node --check scripts/build-data.mjs"
+    "check": "node --check dist/app.js && node --check dist/twin.js && node --check dist/assets/shell.js && node --check dist/assets/motion.js && node --check dist/assets/effects.js && node --check dist/assets/tilt.js && node --check dist/assets/home.js && node --check scripts/build-data.mjs"
   }
 }

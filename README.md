@@ -6,6 +6,8 @@
 
 CausalTwin is an evidence-first decision-support prototype for one simulated room. It combines lagged time-series analysis with controlled emulator runs, makes a bounded recommendation from a fixed setpoint grid, and keeps predictions beside the measured outcomes so a judge can inspect how the answer was reached.
 
+**The site now has six pages** (home, twin lab, causal graph, BOPTEST court, method, evidence) in a warm brown, yellow and cream design with 3D and scroll animation. The original v1 study is kept at `v1.html`.
+
 **Explore the decision lab** to replay both weather cases, compare the tested thermostat settings, and download the experiment records. [Open the demo](https://neevmodh.github.io/causaltwin-hvac/)
 
 [Results](#what-the-emulator-showed) · [Architecture](#architecture-from-measurements-to-a-decision) · [Worked example](#worked-example) · [Technology stack](#technology-stack) · [Local setup](#run-the-website-locally)
