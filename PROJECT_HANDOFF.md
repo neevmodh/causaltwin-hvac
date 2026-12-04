@@ -18,8 +18,8 @@ Notebooks 00-19, evidence under `evidence/boptest/v2/`, nine-page site, deck (`d
 One room, one control knob (no second knob beat the setpoint in notebook 19); BOPTEST ignores the seed so courts test unseen actions, not unseen weather (docs/errata.md); v2.1 margin chosen after the court-1 miss; stuck-fan rule misses a stuck supply temperature; one weather group at 82% coverage.
 
 ## Your steps (only you can do these)
-1. Replace {{NAME}}, {{PID}} and {{REG}} in `docs/deck/deck.html` (slides 1 and 12), regenerate the PDF:
-   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=docs/deck/CausalTwin_deck.pdf file://$PWD/docs/deck/deck.html`
+1. Add the organizer-assigned Project ID on slide 1 (in PowerPoint, or in `docs/deck/build_deck.ipynb` then re-run it), then export the PDF:
+   `cd docs/deck && soffice --headless --convert-to pdf CausalTwin_deck.pptx`
 2. Upload the PDF to Google Drive, share "anyone with the link".
 3. Record the video (at most 4:30) from `docs/deck/video-script.md`.
 4. Submit on the portal with the repo URL, live URL, Drive link and video.
