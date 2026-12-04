@@ -18,7 +18,7 @@ Notebooks 00-19, evidence under `evidence/boptest/v2/`, nine-page site, deck (`d
 One room, one control knob (no second knob beat the setpoint in notebook 19); BOPTEST ignores the seed so courts test unseen actions, not unseen weather (docs/errata.md); v2.1 margin chosen after the court-1 miss; stuck-fan rule misses a stuck supply temperature; one weather group at 82% coverage.
 
 ## Your steps (only you can do these)
-1. Add the organizer-assigned Project ID on slide 1 (in PowerPoint, or in `docs/deck/build_deck.ipynb` then re-run it), then export the PDF:
+1. Project ID A-01 and registration SNH-2ELSUREN are on slide 1. After any edit, export the PDF:
    `cd docs/deck && soffice --headless --convert-to pdf CausalTwin_deck.pptx`
 2. Upload the PDF to Google Drive, share "anyone with the link".
 3. Record the video (at most 4:30) from `docs/deck/video-script.md`.
