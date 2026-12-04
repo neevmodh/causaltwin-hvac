@@ -2,6 +2,7 @@
 
 <p align="center">
 <a href="https://neevmodh.github.io/causaltwin-hvac/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-open-F2B705?style=for-the-badge&labelColor=241610"></a>
+<a href="https://youtu.be/1CKbW0VLgV0"><img alt="Demo video" src="https://img.shields.io/badge/demo%20video-3%3A28-C4553A?style=for-the-badge&logo=youtube&labelColor=241610"></a>
 <img alt="Track" src="https://img.shields.io/badge/SNH%202026-AI--01%20CausalTwin-C4553A?style=for-the-badge&labelColor=241610">
 <img alt="Emulator" src="https://img.shields.io/badge/BOPTEST-v0.9.0-5F7F8F?style=for-the-badge&labelColor=241610">
 <img alt="Notebooks" src="https://img.shields.io/badge/code-Jupyter%20notebooks-7D8B5E?style=for-the-badge&labelColor=241610">
@@ -12,6 +13,38 @@
 > CausalTwin learns what each setpoint action *causes* in a simulated room, searches every daily setpoint window for the cheapest action that stays under the limit, and then gets graded by BOPTEST, an emulator it did not write. Decisions are **frozen and committed first**, executed second. Wins, misses and abstentions are all on the record. The scope is one simulated room with one control knob (the cooling setpoint); see [limits](#what-did-not-work).
 
 <p align="center"><img src="docs/img/scoreboard.svg" alt="Key numbers" width="100%"></p>
+
+## SNH'26 submission
+
+| Field | Value |
+|---|---|
+| Registration ID | `SNH-2ELSUREN` |
+| Project ID | `SNH-AI-01` |
+| Full name | Modh Neev Paraskumar |
+| Institution | Nirma University |
+| Track | AI · Challenge AI-01 CausalTwin (solo entry) |
+| Presentation | [`docs/deck/CausalTwin_deck.pdf`](docs/deck/CausalTwin_deck.pdf) (editable [`.pptx`](docs/deck/CausalTwin_deck.pptx)) |
+| Source code | [github.com/neevmodh/causaltwin-hvac](https://github.com/neevmodh/causaltwin-hvac) |
+| Live prototype | [neevmodh.github.io/causaltwin-hvac](https://neevmodh.github.io/causaltwin-hvac/) |
+| Demo video (3:28) | [youtu.be/1CKbW0VLgV0](https://youtu.be/1CKbW0VLgV0) |
+
+**Problem statement.** Monitoring AI can predict that a system is likely to fail, but not *why*, or which action would prevent it. In buildings, this gap is made worse by a feedback loop. The thermostat cools *because* the room is hot, so cooling and room temperature rise together (r = +0.96 over 15 days of native operation). A correlation-based model therefore learns the wrong lesson and gets the direction of the cooling effect wrong. Operators need to know the cheapest safe fix, what it costs, and how sure the system is.
+
+**Proposed solution.** CausalTwin is a causal digital twin of a cooled room. Each step below adds to the one before.
+
+1. **Measure the real effect.** It runs randomized setpoint experiments in BOPTEST, a physics emulator it did not write, to break the feedback loop.
+   - An instrumental-variable estimate puts the real cooling effect at −0.536, 5.2× the naive −0.103.
+   - It gets the direction of the effect right in 4 of 4 cases. The correlation model gets 0 of 4.
+2. **Learn the cause graph.** PCMCI+ learns a graph of what causes what, over time.
+3. **Search for the smallest fix.** A monotone response ensemble with conformal uncertainty searches 4,352 setpoint windows per day type. It picks the cheapest action that keeps the room under the limit with high confidence, or it abstains.
+   - On the hottest day it picks 24.5 °C for 16 h. This cuts the chance of overheating from 95% to 2%.
+4. **Catch faults and re-learn.** A drift monitor catches fan faults (11 of 11, with 0 of 32 false alarms) and re-learns the graph.
+5. **Freeze first, then test.** Every decision is committed to git before BOPTEST executes it.
+   - In the second court, the twin was safe on 3 of 3 cases and correctly abstained during a fan fault.
+
+Losses and limits are reported in [What did not work](#what-did-not-work).
+
+**Technologies used.** Python 3.12 (Jupyter notebooks), BOPTEST v0.9.0 (Docker), Tigramite PCMCI+, scikit-learn, NumPy, pandas, SciPy, NetworkX, HTTPX, vanilla HTML/CSS/JavaScript and SVG, Node.js build scripts, GitHub Actions and GitHub Pages. It runs on a laptop CPU, with no GPU and no LLM.
 
 ## See it
 
