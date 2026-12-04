@@ -1,0 +1,10 @@
+/* page transition curtain and pointer spotlight */
+.curtain{position:fixed;inset:0;z-index:200;background:var(--espresso);transform:translateY(100%);pointer-events:none;display:grid;place-items:center}
+.curtain::after{content:"";width:46px;height:46px;border:4px solid var(--butter);border-top-color:transparent;border-radius:50%;animation:spinr .7s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.curtain.up{animation:curtainUp .55s var(--ease) forwards}
+.curtain.out{transform:translateY(0);animation:curtainOut .6s var(--ease) .05s forwards}
+@keyframes curtainUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes curtainOut{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+.spot{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(242,183,5,.28),transparent 65%);transition:opacity .3s;opacity:0;mix-blend-mode:multiply}
+.spot.on{opacity:1}
