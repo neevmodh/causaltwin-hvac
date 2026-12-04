@@ -19,7 +19,7 @@
 | Field | Value |
 |---|---|
 | Registration ID | `SNH-2ELSUREN` |
-| Project ID | `A-01` |
+| Project ID | `SNH-AI-01` |
 | Full name | Modh Neev Paraskumar |
 | Institution | Nirma University |
 | Track | AI · Challenge AI-01 CausalTwin (solo entry) |

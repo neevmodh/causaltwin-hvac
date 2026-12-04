@@ -3,7 +3,7 @@
 **Demo flow (matches the story page).** Hot afternoon, correlation trap (+0.96 vs corrected -0.54), twin search over every action, fan fault and abstention, then the court table with the 0.10 C miss shown openly.
 
 Prepare:
-- Registration ID SNH-2ELSUREN and Project ID A-01 are on slide 1 (`docs/deck/CausalTwin_deck.pptx`)
+- Registration ID SNH-2ELSUREN and Project ID SNH-AI-01 are on slide 1 (`docs/deck/CausalTwin_deck.pptx`)
 - Deck as PDF in Drive, shared "anyone with the link": `docs/deck/CausalTwin_deck.pdf`
 - Repository: https://github.com/neevmodh/causaltwin-hvac (public)
 - Demo: https://neevmodh.github.io/causaltwin-hvac/
