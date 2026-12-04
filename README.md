@@ -43,7 +43,7 @@ flowchart LR
     F -- no --> H[Abstain]:::r
     G --> I[Freeze: hash + git commit]:::r
     H --> I
-    I --> J[Verify in 19 fresh BOPTEST runs]:::b
+    I --> J[Verify in 19 runs of unseen actions]:::b
     classDef y fill:#ffd86b,stroke:#241610,color:#241610
     classDef r fill:#f0b4a4,stroke:#241610,color:#241610
     classDef g fill:#cfe0a8,stroke:#241610,color:#241610
@@ -74,12 +74,14 @@ flowchart LR
 
 ## Added after the court
 
+> **Erratum.** BOPTEST ignores its `seed` parameter in these runs, so every run of a scenario replays identical weather. The court tests actions the twin never saw, not unseen weather; see [docs/errata.md](docs/errata.md). Unseen weather is tested only in notebooks 13 and 14.
+
 | Addition | What it is | Measured |
 |---|---|---|
 | **Failure probability** (notebook 11) | Empirical CDF of 176 calibration residuals gives the chance a day exceeds the limit; the lab shows it before and after an action | Held-out calibration error 0.026 (Brier skill 0.69). Multiplying daily probabilities over a run is overconfident (error 0.135), so the hottest day is used. |
-| **Streaming monitor** (notebook 12) | Day-by-day CUSUM with constant-size state; on the first alarm the twin switches to graph v2 and a fault-aware model. Replay on the graph page. | 11/11 faults found, median delay 2 days; peak error after the fault 0.53 to 0.31 C on 4 held-out runs; 4/12 false alarms, which cost a healthy plant 0.32 to 0.46 C |
+| **Streaming monitor** (notebooks 12, 17) | Day-by-day replay on the graph page. A stuck-fan signature (supply airflow pinned flat) switches the twin to graph v2 and a fault-aware model; the CUSUM only warns. | Stuck-fan trigger: 11/11 faults, median delay 1 day, 0 of 32 unseen healthy runs flagged; peak error after the fault 0.53 to 0.32 C. The CUSUM still warns on 4/12 healthy runs. The rule is specific to a stuck fan. |
 | **Weather transfer** (notebooks 13, 14) | 40 new BOPTEST episodes in eight unseen summer windows | Shipped twin: peak error 0.18 C, energy error 23%, effect signs 8/8, but it over-predicts the electricity cost of lowering the setpoint (13.6 kWh effect error). A refit with more weather cuts that to 8.0 kWh but worsens peak error to 0.21 C. |
-| **Margin check** (notebooks 15, 16) | The 90%-coverage margin is 0.57 C, not 0.35. Re-chosen picks were executed on the court seeds, post-hoc | All three stayed under their limits (peak day 26.10 to 25.59 C for +12.9 kWh); one seed each, not pre-registered |
+| **Twin v2.1** (notebooks 17, 18) | Safety margin that must hold in every weather group (0.65 C), electricity cost scale 0.46, stuck-fan detector. Court 2: decisions frozen and committed, then run. | Leave-one-weather-group-out coverage: group rule at least 90% in 11 of 12 groups (min 82%), pooled rule in 6 of 12 (min 73%). Cost error on unseen windows 13.6 to 2.8 kWh. Court 2: v2.1 safe 3 of 3, abstention confirmed (v2.0 pick 2 of 3). Same weather as court 1, and v2.1 costs more electricity than v2.0; the blunt 25 C fix was cheaper on the peak day. |
 | **Evidence explorer** | 158 traces and 9 result files; opens the real trace, re-hashes it in the browser, compares runs, and shows the git timeline of the pre-registration | 0 hash mismatches; `npm run check` re-hashes everything in CI |
 
 ## What did not work
@@ -270,11 +272,12 @@ Run the explained notebooks in order:
 8. [`07_judge_demo.ipynb`](notebooks/07_judge_demo.ipynb) — regenerate the offline evidence demo.
 9. [`08_event_experiments.ipynb`](notebooks/08_event_experiments.ipynb), [`08b`](notebooks/08b_window_probes.ipynb), [`08c`](notebooks/08c_extended_window_probes.ipynb) — v2 randomized excitation, window probes and fan-fault episodes (need a running BOPTEST).
 10. [`09_causal_twin_engine.ipynb`](notebooks/09_causal_twin_engine.ipynb) — the v2 engine: closed-loop check, PCMCI+, response ensemble, conformal margin, drift, search.
-11. [`10_boptest_court.ipynb`](notebooks/10_boptest_court.ipynb) — freeze decisions, then verify in 19 fresh runs.
+11. [`10_boptest_court.ipynb`](notebooks/10_boptest_court.ipynb) — freeze decisions, then verify in 19 runs of actions the twin never saw.
 12. [`11_failure_probability.ipynb`](notebooks/11_failure_probability.ipynb) — calibrated chance of exceeding the limit.
 13. [`12_streaming_monitor.ipynb`](notebooks/12_streaming_monitor.ipynb) — online drift monitor and model switch.
 14. [`15_margin_recalibration.ipynb`](notebooks/15_margin_recalibration.ipynb), [`16_posthoc_wider_margin.ipynb`](notebooks/16_posthoc_wider_margin.ipynb) — the margin needed for 90% coverage and a post-hoc BOPTEST rerun of the picks it implies.
-15. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
+15. [`17_twin_v21_calibration.ipynb`](notebooks/17_twin_v21_calibration.ipynb), [`18_court2_v21.ipynb`](notebooks/18_court2_v21.ipynb) — twin v2.1 calibration (margin, cost scale, stuck-fan detector) and its pre-registered court.
+16. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
 
 New emulator output goes to `.local/data/`, which is Git-ignored. Notebooks 02 and 03 can replay committed evidence without a running emulator. See [`docs/data-and-setup.md`](docs/data-and-setup.md) before launching BOPTEST.
 
