@@ -1,0 +1,60 @@
+{
+ "status": "post-hoc, NOT pre-registered; picks derived in notebook 15 after the court result was known",
+ "same_seeds_and_scoring_as_court": true,
+ "margin_used_C": 0.571,
+ "results": [
+  {
+   "case": "peak",
+   "limit_C": 26.0,
+   "shipped_pick_peak_C": 26.1,
+   "shipped_pick_extra_kwh": 8.2,
+   "shipped_verdict": "violates",
+   "wider_pick_peak_C": 25.59,
+   "wider_pick_extra_kwh": 12.9,
+   "wider_pick_minutes_over": 0.0,
+   "wider_verdict": "safe"
+  },
+  {
+   "case": "typical",
+   "limit_C": 26.0,
+   "shipped_pick_peak_C": 25.84,
+   "shipped_pick_extra_kwh": 5.0,
+   "shipped_verdict": "safe",
+   "wider_pick_peak_C": 25.4,
+   "wider_pick_extra_kwh": 6.8,
+   "wider_pick_minutes_over": 0.0,
+   "wider_verdict": "safe"
+  },
+  {
+   "case": "peak_tight",
+   "limit_C": 25.0,
+   "shipped_pick_peak_C": 24.84,
+   "shipped_pick_extra_kwh": 18.1,
+   "shipped_verdict": "safe",
+   "wider_pick_peak_C": 24.5,
+   "wider_pick_extra_kwh": 28.4,
+   "wider_pick_minutes_over": 0.0,
+   "wider_verdict": "safe"
+  }
+ ],
+ "files": [
+  {
+   "episode_id": "peak__widermargin",
+   "rows": 4032,
+   "file": "evidence/boptest/v2/posthoc/peak__widermargin.csv.gz",
+   "sha256": "6c36a76d3bb9cf333635aeac997db997b6e836e07af5fb45052045cde520498f"
+  },
+  {
+   "episode_id": "typical__widermargin",
+   "rows": 4032,
+   "file": "evidence/boptest/v2/posthoc/typical__widermargin.csv.gz",
+   "sha256": "df139036cb3c2fc301819da6af435bc9430fa47e0ed8fbafdf5289e411f82444"
+  },
+  {
+   "episode_id": "peak_tight__widermargin",
+   "rows": 4032,
+   "file": "evidence/boptest/v2/posthoc/peak_tight__widermargin.csv.gz",
+   "sha256": "540f1f893afc679311947e009cac4654ef4e013996d8869f14fe58c8567bbeec"
+  }
+ ]
+}
