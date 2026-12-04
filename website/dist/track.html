@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2b705">
+<meta name="description" content="What track AI-01 CausalTwin asks for, how this project answers each requirement, and where it falls short.">
+<title>The track · CausalTwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/twin-ui.css"><link rel="stylesheet" href="assets/track.css"><link rel="stylesheet" href="assets/effects.css"><link rel="stylesheet" href="assets/tilt.css"><link rel="stylesheet" href="assets/a11y.css">
+<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="assets/effects.js"></script><script type="module" src="assets/track.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<section class="page-hero shell"><p class="eyebrow" data-reveal>SNH 2026 · AI track · AI-01</p><h1 data-reveal>What the track asks. What we built.</h1><p class="lede" data-reveal>Track AI-01 <strong>CausalTwin</strong> asks for a system that ingests HVAC time series and events, learns a causal graph that updates, simulates a change, and recommends the smallest effective intervention, with confidence and an explanation. This page maps every requirement to the evidence, including where we fall short.</p></section>
+<section class="shell"><div class="brief">
+<div class="card" data-reveal="left"><p class="kicker">The challenge in one line</p><h3>Given a room that runs hot, what is the smallest change that fixes it, and how sure are you?</h3><p>"Smallest" is measured as least extra cooling-plus-fan electricity, subject to the room staying under its limit. Correlation from a closed-loop thermostat can point the wrong way, so cause and effect have to be separated first.</p></div>
+<div class="card" data-reveal="right"><p class="kicker">How we are judged</p><p><b>Technical 25 · Innovation 20 · Impact 20 · UX 15 · Scalability 10 · Demo 10</b></p><div class="cover"><div class="ring" id="ring" data-label="0/9"></div><p style="flex:1;min-width:180px;margin:0" id="ringText"></p></div></div>
+</div></section>
+<section class="shell section"><p class="eyebrow">Required outputs</p><h2>Nine requirements. Click one.</h2><div class="req-list" id="reqList"></div></section>
+<section class="shell section"><p class="eyebrow">Against the rubric</p><h2>How each criterion is answered.</h2><div class="rubric" id="rubric"></div></section>
+</main></body></html>
