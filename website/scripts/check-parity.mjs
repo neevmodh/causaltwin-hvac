@@ -24,4 +24,15 @@ for (const row of calib.court_actions) {
   const got = Math.round(pExceed(row.predicted_peak_C, row.limit_C) * 1000) / 1000, ok = Math.abs(got - row.P_fail_action) < 0.0006;
   console.log(`${ok ? 'OK  ' : 'FAIL'} P(fail) ${row.scenario}/${row.arm}: notebook=${row.P_fail_action} browser=${got}`); if (!ok) bad++;
 }
+// lab margin switch: with the wide margin the browser must pick what notebook 15 derived
+const mr = JSON.parse(readFileSync(new URL('../dist/evidence/v2/margin_recalibration.json', import.meta.url), 'utf8'));
+const wide = mr.margin_needed_for_exactly_90pct_on_test.original_test;
+for (const [name, [scn, limit]] of Object.entries(cases)) {
+  const t = model.scenarios[scn]; let best = null;
+  const baseOk = t.baseline.peak_pred + wide <= limit;
+  if (!baseOk) for (const a of t.actions) if (a[3] + wide <= limit && (!best || a[5] < best[5] || (a[5] === best[5] && a[2] < best[2]))) best = a;
+  const got = baseOk ? 'none-needed' : best ? `${best[0]} C / ${best[2]} h @ ${String(best[1]).padStart(2, '0')}:00, +${best[5]} kWh` : 'abstain';
+  const want = mr.recommendations_predicted_not_executed.find(r => r.case === name).margin_for_90pct_decision, ok = got.replace(/(\d)\.0 /g, '$1 ').replace(/^(\d+) C/, '$1 C') === want.replace(/(\d)\.0 /g, '$1 ');
+  console.log(`${ok ? 'OK  ' : 'FAIL'} wide margin ${name}: notebook15="${want}" browser="${got}"`); if (!ok) bad++;
+}
 process.exit(bad ? 1 : 0);

@@ -249,6 +249,15 @@ function drawCourt() {
 const scnAvail = Object.keys(model.scenarios);
 document.querySelectorAll('[data-scn]').forEach(b => { b.hidden = !scnAvail.includes(b.dataset.scn); });
 document.querySelectorAll('[data-gv]').forEach(b => b.addEventListener('click', () => { graphVersion = Number(b.dataset.gv); drawGraph(); }));
+const SHIPPED_MARGIN = model.margin_C, WIDE_MARGIN = 0.571;   // 0.571: margin that gives 90% coverage on the original held-out episodes (notebook 15)
+function applyMargin(m) {
+  for (const t of Object.values(model.scenarios)) {
+    t.baseline.peak_upper = Math.round((t.baseline.peak_pred + m) * 1000) / 1000;
+    for (const a of t.actions) a[4] = Math.round((a[3] + m) * 1000) / 1000;
+  }
+  model.margin_C = m; $('twMargin').textContent = `${fmt(m, 2)}°C`;
+}
+$('twMarginSel').addEventListener('change', e => { applyMargin(e.target.value === 'wide' ? WIDE_MARGIN : SHIPPED_MARGIN); render(); });
 $('twMargin').textContent = `${fmt(model.margin_C, 2)}°C`;
 bind(); render(); drawGraph(); drawConfound(); drawCourt();
 document.body.classList.remove('loading');
