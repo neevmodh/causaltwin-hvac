@@ -93,6 +93,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Credits and disclosures
 
+This project is released under the [MIT License](LICENSE). Third-party components keep their own licenses.
+
 BOPTEST (BSD) from IBPSA; Tigramite (GPL-3) for PCMCI+; ideas from ThermoForce (arXiv 2607.03942), MINT (2002.06278) and InsightBuild (2507.08235). No language model runs in the site. Development was AI-assisted with Claude Code and every commit credits it with a `Co-Authored-By` trailer; every reported number comes from a committed notebook.
 
 ---
