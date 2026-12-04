@@ -20,7 +20,7 @@
 
 <p align="center"><img src="docs/img/shot-court.jpg" alt="BOPTEST court table with gauges" width="92%"></p>
 
-**Six pages, one story:** [Home](https://neevmodh.github.io/causaltwin-hvac/) · [Story](https://neevmodh.github.io/causaltwin-hvac/story.html) · [Twin lab](https://neevmodh.github.io/causaltwin-hvac/lab.html) · [Causal graph](https://neevmodh.github.io/causaltwin-hvac/graph.html) · [Court](https://neevmodh.github.io/causaltwin-hvac/court.html) · [Method](https://neevmodh.github.io/causaltwin-hvac/method.html) · [Evidence](https://neevmodh.github.io/causaltwin-hvac/evidence.html). The original v1 study is kept at [v1.html](https://neevmodh.github.io/causaltwin-hvac/v1.html).
+**Nine pages:** [Home](https://neevmodh.github.io/causaltwin-hvac/) · [Story](https://neevmodh.github.io/causaltwin-hvac/story.html) · [Track](https://neevmodh.github.io/causaltwin-hvac/track.html) · [Twin lab](https://neevmodh.github.io/causaltwin-hvac/lab.html) · [Causal graph + streaming monitor](https://neevmodh.github.io/causaltwin-hvac/graph.html) · [Court](https://neevmodh.github.io/causaltwin-hvac/court.html) · [Method](https://neevmodh.github.io/causaltwin-hvac/method.html) · [Evidence explorer](https://neevmodh.github.io/causaltwin-hvac/evidence.html) · [v1 study](https://neevmodh.github.io/causaltwin-hvac/v1.html)
 
 ## Track AI-01 mapping
 
@@ -71,6 +71,15 @@ flowchart LR
 | Typical day, 26 C limit | 25.25 C, 15 h from 08:00 | 25.84 C | safe, +5.0 kWh vs +6.8 kWh for the blunt fix |
 | Peak day, 25 C limit | 24.00 C all day | 24.84 C | safe |
 | Peak day + fan fault | abstain | best tried 26.68 C | abstention confirmed |
+
+## Added after the court
+
+| Addition | What it is | Measured |
+|---|---|---|
+| **Failure probability** (notebook 11) | Empirical CDF of 176 calibration residuals gives the chance a day exceeds the limit; the lab shows it before and after an action | Held-out calibration error 0.026 (Brier skill 0.69). Multiplying daily probabilities over a run is overconfident (error 0.135), so the hottest day is used. |
+| **Streaming monitor** (notebook 12) | Day-by-day CUSUM with constant-size state; on the first alarm the twin switches to graph v2 and a fault-aware model. Replay on the graph page. | 11/11 faults found, median delay 2 days; peak error after the fault 0.53 to 0.31 C on 4 held-out runs; 4/12 false alarms, which cost a healthy plant 0.32 to 0.46 C |
+| **Weather transfer** (notebooks 13, 14) | 40 new BOPTEST episodes in eight unseen summer windows | Shipped twin: peak error 0.18 C, energy error 23%, effect signs 8/8, but it over-predicts the electricity cost of lowering the setpoint (13.6 kWh effect error). A refit with more weather cuts that to 8.0 kWh but worsens peak error to 0.21 C. |
+| **Evidence explorer** | 158 traces and 9 result files; opens the real trace, re-hashes it in the browser, compares runs, and shows the git timeline of the pre-registration | 0 hash mismatches; `npm run check` re-hashes everything in CI |
 
 ## What did not work
 
@@ -258,6 +267,12 @@ Run the explained notebooks in order:
 6. [`05_boptest_counterfactual_validation.ipynb`](notebooks/05_boptest_counterfactual_validation.ipynb) — withheld-arm peak-weather counterfactual check.
 7. [`06_boptest_weather_transfer.ipynb`](notebooks/06_boptest_weather_transfer.ipynb) — predeclared frozen-rule weather-transfer evaluation.
 8. [`07_judge_demo.ipynb`](notebooks/07_judge_demo.ipynb) — regenerate the offline evidence demo.
+9. [`08_event_experiments.ipynb`](notebooks/08_event_experiments.ipynb), [`08b`](notebooks/08b_window_probes.ipynb), [`08c`](notebooks/08c_extended_window_probes.ipynb) — v2 randomized excitation, window probes and fan-fault episodes (need a running BOPTEST).
+10. [`09_causal_twin_engine.ipynb`](notebooks/09_causal_twin_engine.ipynb) — the v2 engine: closed-loop check, PCMCI+, response ensemble, conformal margin, drift, search.
+11. [`10_boptest_court.ipynb`](notebooks/10_boptest_court.ipynb) — freeze decisions, then verify in 19 fresh runs.
+12. [`11_failure_probability.ipynb`](notebooks/11_failure_probability.ipynb) — calibrated chance of exceeding the limit.
+13. [`12_streaming_monitor.ipynb`](notebooks/12_streaming_monitor.ipynb) — online drift monitor and model switch.
+14. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
 
 New emulator output goes to `.local/data/`, which is Git-ignored. Notebooks 02 and 03 can replay committed evidence without a running emulator. See [`docs/data-and-setup.md`](docs/data-and-setup.md) before launching BOPTEST.
 
