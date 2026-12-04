@@ -1,0 +1,261 @@
+{
+ "design": "ensemble unchanged; margin, cost scale and detector threshold recalibrated on data split by weather window and scored on unseen windows 4-7 and the original held-out episodes",
+ "margin": {
+  "table": [
+   {
+    "margin": "shipped (176 days)",
+    "value_C": 0.345,
+    "coverage_on_unseen_(orig test + windows 4-7)": 0.847,
+    "unseen_days": 352
+   },
+   {
+    "margin": "orig cal + windows 0-3",
+    "value_C": 0.288,
+    "coverage_on_unseen_(orig test + windows 4-7)": 0.804,
+    "unseen_days": 352
+   },
+   {
+    "margin": "all out-of-fit days (final v2.1)",
+    "value_C": 0.349,
+    "coverage_on_unseen_(orig test + windows 4-7)": "in-sample by construction",
+    "unseen_days": 748
+   }
+  ],
+  "v21_margin_C": 0.349,
+  "coverage_by_set_at_v21": {
+   "orig_cal": 0.898,
+   "orig_test": 0.826,
+   "wx_train": 0.986,
+   "wx_test": 0.859
+  },
+  "coverage_by_window_at_v21": {
+   "0": 1.0,
+   "1": 0.982,
+   "2": 0.964,
+   "3": 1.0,
+   "4": 0.945,
+   "5": 0.818,
+   "6": 0.873,
+   "7": 0.8
+  },
+  "out_of_fit_days": 748
+ },
+ "margin_group_conditional": {
+  "summary": {
+   "groups": 12,
+   "pooled_rule_mean_coverage": 0.901,
+   "pooled_rule_groups_at_least_90pct": 6,
+   "group_rule_mean_coverage": 0.97,
+   "group_rule_groups_at_least_90pct": 11,
+   "group_rule_min_coverage": 0.818,
+   "pooled_rule_min_coverage": 0.727,
+   "final_group_margin_C": 0.652
+  },
+  "leave_one_group_out": [
+   {
+    "group": "orig_cal_peak",
+    "days": 88,
+    "pooled_margin": 0.341,
+    "pooled_coverage": 0.864,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 0.943
+   },
+   {
+    "group": "orig_cal_typ",
+    "days": 88,
+    "pooled_margin": 0.363,
+    "pooled_coverage": 0.943,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 1.0
+   },
+   {
+    "group": "orig_test_peak",
+    "days": 66,
+    "pooled_margin": 0.324,
+    "pooled_coverage": 0.727,
+    "group_max_margin": 0.564,
+    "group_max_coverage": 0.818
+   },
+   {
+    "group": "orig_test_typ",
+    "days": 66,
+    "pooled_margin": 0.349,
+    "pooled_coverage": 0.894,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 0.985
+   },
+   {
+    "group": "window_0",
+    "days": 55,
+    "pooled_margin": 0.372,
+    "pooled_coverage": 1.0,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 1.0
+   },
+   {
+    "group": "window_1",
+    "days": 55,
+    "pooled_margin": 0.367,
+    "pooled_coverage": 0.982,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 1.0
+   },
+   {
+    "group": "window_2",
+    "days": 55,
+    "pooled_margin": 0.363,
+    "pooled_coverage": 0.964,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 1.0
+   },
+   {
+    "group": "window_3",
+    "days": 55,
+    "pooled_margin": 0.372,
+    "pooled_coverage": 1.0,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 1.0
+   },
+   {
+    "group": "window_4",
+    "days": 55,
+    "pooled_margin": 0.362,
+    "pooled_coverage": 0.945,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 1.0
+   },
+   {
+    "group": "window_5",
+    "days": 55,
+    "pooled_margin": 0.34,
+    "pooled_coverage": 0.818,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 1.0
+   },
+   {
+    "group": "window_6",
+    "days": 55,
+    "pooled_margin": 0.346,
+    "pooled_coverage": 0.873,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 0.982
+   },
+   {
+    "group": "window_7",
+    "days": 55,
+    "pooled_margin": 0.339,
+    "pooled_coverage": 0.8,
+    "group_max_margin": 0.652,
+    "group_max_coverage": 0.909
+   }
+  ]
+ },
+ "cost_scale": {
+  "k_fitted_on_windows_0_3": 0.461,
+  "train_rmse_kwh": {
+   "before": 17.65,
+   "after": 0.96
+  },
+  "test_windows_4_7_rmse_kwh": {
+   "before": 13.64,
+   "after": 2.77
+  },
+  "test_mean_measured_kwh": 15.09,
+  "test_mean_predicted_kwh_before": 27.86,
+  "test_mean_predicted_kwh_after": 12.84,
+  "court_shipped_picks": [
+   {
+    "case": "peak",
+    "predicted": 12.97,
+    "predicted_scaled": 6.0,
+    "measured": 8.2
+   },
+   {
+    "case": "typical",
+    "predicted": 9.99,
+    "predicted_scaled": 4.6,
+    "measured": 5.0
+   },
+   {
+    "case": "peak_tight",
+    "predicted": 30.77,
+    "predicted_scaled": 14.2,
+    "measured": 18.1
+   }
+  ]
+ },
+ "drift": {
+  "stuck_fan_signature": {
+   "rule": "first complete day with daily supply-airflow std < eps",
+   "eps": 0.0006,
+   "min_healthy_std_on_calibration": 0.00121,
+   "false_alarms_original_healthy_test": "0/12",
+   "false_alarms_new_weather_windows_4_7": "0/20",
+   "false_alarms_all_healthy_days_anywhere": 0,
+   "healthy_days_checked": 1664,
+   "faults_detected": "11/11",
+   "median_delay_days": 1.0,
+   "max_delay_days": 1,
+   "earliest_healthy_std_below_2x_eps": 0.00121
+  },
+  "variants": [
+   {
+    "variant": "shipped: h from original calibration",
+    "h": 6,
+    "consecutive_days": 1,
+    "false_alarms_original_healthy_test": "4/12",
+    "false_alarms_new_weather_windows_4_7": "7/20",
+    "faults_detected": "11/11",
+    "median_delay_days": 2.0,
+    "max_delay_days": 5
+   },
+   {
+    "variant": "h from calibration + windows 0-3",
+    "h": 12,
+    "consecutive_days": 1,
+    "false_alarms_original_healthy_test": "3/12",
+    "false_alarms_new_weather_windows_4_7": "5/20",
+    "faults_detected": "11/11",
+    "median_delay_days": 2.0,
+    "max_delay_days": 5
+   },
+   {
+    "variant": "h from original calibration, 2 consecutive days",
+    "h": 6,
+    "consecutive_days": 2,
+    "false_alarms_original_healthy_test": "3/12",
+    "false_alarms_new_weather_windows_4_7": "6/20",
+    "faults_detected": "11/11",
+    "median_delay_days": 3.0,
+    "max_delay_days": 6
+   },
+   {
+    "variant": "h from calibration + windows 0-3, 2 consecutive days",
+    "h": 10,
+    "consecutive_days": 2,
+    "false_alarms_original_healthy_test": "3/12",
+    "false_alarms_new_weather_windows_4_7": "6/20",
+    "faults_detected": "11/11",
+    "median_delay_days": 3.0,
+    "max_delay_days": 6
+   },
+   {
+    "variant": "fan model refit with windows 0-3, h from original calibration",
+    "h": 6,
+    "consecutive_days": 1,
+    "false_alarms_original_healthy_test": "5/12",
+    "false_alarms_new_weather_windows_4_7": "10/20",
+    "faults_detected": "11/11",
+    "median_delay_days": 2.0,
+    "max_delay_days": 5
+   }
+  ],
+  "chosen": "h from calibration + windows 0-3",
+  "chosen_h": 12,
+  "chosen_consecutive_days": 1,
+  "sigma_mu": [
+   -0.0005,
+   0.113
+  ]
+ }
+}
