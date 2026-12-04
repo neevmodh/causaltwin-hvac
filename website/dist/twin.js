@@ -12,10 +12,21 @@ const svgEl = (tag, attrs = {}, parent) => {
   return el;
 };
 
-const model = await fetch('twin_model.json').then(r => { if (!r.ok) throw new Error('twin_model.json failed'); return r.json(); });
+document.body.classList.add('loading');
+let model;
+try {
+  model = await fetch('twin_model.json').then(r => { if (!r.ok) throw new Error(`twin_model.json returned ${r.status}`); return r.json(); });
+} catch (err) {
+  document.body.classList.remove('loading');
+  const box = document.createElement('div'); box.className = 'load-error';
+  box.innerHTML = `<strong>The twin model could not be loaded.</strong> ${String(err.message || err)}. Open the site through a web server (not a file:// path) and reload.`;
+  (document.querySelector('main') || document.body).prepend(box);
+  throw err;
+}
 const court = await fetch('evidence/v2/court.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
 
 const SCN_LABEL = { peak: 'Peak cooling day', typical: 'Typical cooling day', peak_fault: 'Peak day + fan fault' };
+const playback = { hour: null, raf: 0 };
 const state = { scn: 'peak', limit: 26.0, sp: 25.0, h0: 8, dur: 14 };
 const indexCache = {};
 
@@ -82,6 +93,12 @@ function drawProfile() {
   for (let h = 0; h <= 23; h += 3) { const t = svgEl('text', { x: x(h), y: H - 10, class: 'tw-tick', 'text-anchor': 'middle' }, svg); t.textContent = hh(h); }
   if (cur) svgEl('rect', { x: x(cur.h0), width: Math.max(x(Math.min(cur.h0 + cur.dur, 23)) - x(cur.h0), 2), y: T, height: H - T - B, class: 'tw-window' }, svg);
   svgEl('line', { x1: L, x2: W - R, y1: y(state.limit), y2: y(state.limit), class: 'tw-limit' }, svg);
+  if (playback.hour !== null) {
+    svgEl('line', { x1: x(playback.hour), x2: x(playback.hour), y1: T, y2: H - B, class: 'tw-cursor' }, svg);
+    const i = Math.min(23, Math.floor(playback.hour)), v = cur ? cur.profile[i] : base[i];
+    svgEl('circle', { cx: x(playback.hour), cy: y(v), r: 6, class: 'tw-cursor-dot' }, svg);
+    const ct = svgEl('text', { x: Math.min(x(playback.hour) + 8, W - 90), y: T + 12, class: 'tw-limit-label' }, svg); ct.textContent = `${hh(i)} · ${fmt(v, 2)}°C`;
+  }
   const lt = svgEl('text', { x: W - R - 4, y: y(state.limit) - 6, class: 'tw-limit-label', 'text-anchor': 'end' }, svg); lt.textContent = `limit ${fmt(state.limit)}°C`;
   const path = pts => pts.map((v, h) => `${h ? 'L' : 'M'}${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   svgEl('path', { d: path(base), class: 'tw-line-base' }, svg);
@@ -132,6 +149,11 @@ function bind() {
   const link = (id, key, cast) => $(id).addEventListener('input', e => { state[key] = cast(e.target.value); render(); });
   link('twSp', 'sp', Number); link('twH0', 'h0', Number); link('twDur', 'dur', Number); link('twLimit', 'limit', Number);
   document.querySelectorAll('[data-scn]').forEach(b => b.addEventListener('click', () => { state.scn = b.dataset.scn; render(); }));
+  $('twPlay').addEventListener('click', () => {
+    cancelAnimationFrame(playback.raf); const t0 = performance.now(), dur = 7000;
+    const frame = now => { const p = (now - t0) / dur; if (p >= 1) { playback.hour = null; render(); return; } playback.hour = p * 23; drawProfile(); playback.raf = requestAnimationFrame(frame); };
+    playback.raf = requestAnimationFrame(frame);
+  });
   $('twFind').addEventListener('click', () => {
     const r = search(state.scn, state.limit);
     if (r.decision === 'act') { state.sp = r.best.s; state.h0 = r.best.h0; state.dur = r.best.dur; $('twSp').value = state.sp; $('twH0').value = state.h0; $('twDur').value = state.dur; }
@@ -142,9 +164,9 @@ function bind() {
 
 // ---------- causal graph
 const NODES = {
-  Tset: { x: 70, y: 52, c: 'exo', label: 'Setpoint' }, evSet: { x: 70, y: 112, c: 'exo', label: 'Setpoint change (event)' },
-  Tout: { x: 70, y: 172, c: 'exo', label: 'Outdoor temp' }, sol: { x: 70, y: 232, c: 'exo', label: 'Solar' }, gain: { x: 70, y: 292, c: 'exo', label: 'Internal gains' },
-  T: { x: 400, y: 172, c: 'room', label: 'Room temp' }, Pc: { x: 700, y: 92, c: 'plant', label: 'Cooling power' }, Pf: { x: 700, y: 252, c: 'plant', label: 'Fan power' }
+  Tset: { x: 90, y: 52, c: 'exo', label: 'Setpoint' }, evSet: { x: 90, y: 112, c: 'exo', label: 'Setpoint change' },
+  Tout: { x: 90, y: 172, c: 'exo', label: 'Outdoor temp' }, sol: { x: 90, y: 232, c: 'exo', label: 'Solar' }, gain: { x: 90, y: 292, c: 'exo', label: 'Internal gains' },
+  T: { x: 410, y: 172, c: 'room', label: 'Room temp' }, Ec: { x: 690, y: 92, c: 'plant', label: 'Cooling energy' }, Ef: { x: 690, y: 252, c: 'plant', label: 'Fan energy' }
 };
 let graphVersion = 1;
 function edgeKey(e) { return `${e.src}|${e.dst}|${e.lag}`; }
@@ -165,19 +187,19 @@ function drawGraph() {
   edges.forEach(e => {
     const a = NODES[e.src], b = NODES[e.dst]; if (!a || !b) return;
     const dx = b.x - a.x, dy = b.y - a.y; const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 + (e.lag ? 18 : -18) * (e.src < e.dst ? 1 : -1);
-    const sx = a.x + Math.sign(dx || 1) * 52, ex = b.x - Math.sign(dx || 1) * 56;
+    const sx = a.x + Math.sign(dx || 1) * 64, ex = b.x - Math.sign(dx || 1) * 68;
     const p = svgEl('path', { d: `M${sx},${a.y} Q${mx},${my} ${ex},${b.y}`, class: `tw-edge tw-edge-${e.st}`, 'stroke-width': (1 + Math.abs(e.strength) * 7).toFixed(1), opacity: (0.25 + 0.75 * e.stability).toFixed(2), 'marker-end': `url(#ah-${e.st})` }, svg);
     const tt = svgEl('title', {}, p); tt.textContent = `${NODES[e.src].label} → ${NODES[e.dst].label} · lag ${e.lag * 5} min · strength ${fmt(e.strength, 2)} · stability ${Math.round(e.stability * 100)}% · ${e.st}`;
   });
   Object.entries(NODES).forEach(([k, n]) => {
     const g = svgEl('g', { class: `tw-node tw-node-${n.c}` }, svg);
-    svgEl('rect', { x: n.x - 52, y: n.y - 18, width: 104, height: 36, rx: 10 }, g);
-    const t = svgEl('text', { x: n.x, y: n.y + 4, 'text-anchor': 'middle' }, g); t.textContent = n.label.length > 16 ? n.label.split(' ').slice(0, 2).join(' ') : n.label;
+    svgEl('rect', { x: n.x - 62, y: n.y - 18, width: 124, height: 36, rx: 10 }, g);
+    const t = svgEl('text', { x: n.x, y: n.y + 4, 'text-anchor': 'middle' }, g); t.textContent = n.label;
   });
   const g = model.results.graph;
   $('twGraphCaption').textContent = graphVersion === 1
     ? `Version 1 · healthy plant · ${v1.length} stable edges (stability ≥ 60% over ${g.bootstrap_resamples} episode-bootstrap resamples). Line weight = effect strength, opacity = stability.`
-    : `Version 2 · after the fan is forced to 40% · ${g.removed.length} edge(s) removed (red, dashed), ${g.added.length} added (green). The fan no longer follows the room, so its causal edges disappear.`;
+    : `Version 2 · after the fan is forced to 40% · ${edges.filter(e => e.st === 'removed').length} stable edge(s) removed (red, dotted), ${edges.filter(e => e.st === 'added').length} added (green). The fan no longer follows the room, so its causal edges disappear.`;
   document.querySelectorAll('[data-gv]').forEach(b => b.classList.toggle('active', Number(b.dataset.gv) === graphVersion));
 }
 
@@ -196,11 +218,17 @@ function drawCourt() {
   const host = $('twCourtBody'); if (!host) return;
   if (!court) { $('twCourt').hidden = true; return; }
   $('twCourtMeta').textContent = court.protocol_note || '';
-  host.replaceChildren(...court.rows.map(r => {
+  const rows = []; let last = null;
+  const lim = r => r.limit ?? 26;
+  court.rows.forEach(r => {
+    if (r.scenario !== last) { last = r.scenario; const g = document.createElement('tr'); g.className = 'group'; g.innerHTML = `<td colspan="8">${r.scenario}</td>`; rows.push(g); }
     const tr = document.createElement('tr'); if (/^Twin/.test(r.arm)) tr.className = 'twin';
-    tr.innerHTML = `<td>${r.scenario}</td><td>${r.arm}</td><td>${r.action}</td><td>${r.predicted_peak == null ? '—' : fmt(r.predicted_peak, 2) + '°C'}</td><td>${fmt(r.measured_peak, 2)}°C</td><td>${Math.round(r.minutes_above_limit)}</td><td>${r.extra_kwh >= 0 ? '+' : ''}${fmt(r.extra_kwh, 1)} kWh</td><td><span class="${r.verdict === 'safe' ? 'v-safe' : 'v-viol'}">${r.verdict === 'safe' ? '✓ safe' : '✗ violates'}</span></td>`;
-    return tr;
-  }));
+    const pos = v => Math.max(0, Math.min(100, ((v - 24) / 4) * 100)).toFixed(1);
+    const gauge = `<span class="gauge" title="measured peak ${fmt(r.measured_peak, 2)}°C vs limit ${fmt(lim(r), 1)}°C"><i class="gauge-limit" style="left:${pos(lim(r))}%"></i><i class="gauge-dot ${r.verdict === 'safe' ? 'ok' : 'bad'}" style="left:${pos(r.measured_peak)}%"></i></span>`;
+    tr.innerHTML = `<td>${r.arm}</td><td>${r.action}</td><td>${r.predicted_peak == null ? '—' : fmt(r.predicted_peak, 2) + '°C'}</td><td>${fmt(r.measured_peak, 2)}°C${gauge}</td><td>${Math.round(r.minutes_above_limit)}</td><td>${r.extra_kwh >= 0 ? '+' : ''}${fmt(r.extra_kwh, 1)} kWh</td><td class="verdict"><span class="${r.verdict === 'safe' ? 'v-safe' : 'v-viol'}">${r.verdict === 'safe' ? '✓ safe' : '✗ violates'}</span></td>`;
+    rows.push(tr);
+  });
+  host.replaceChildren(...rows);
 }
 
 // ---------- boot
@@ -209,4 +237,5 @@ document.querySelectorAll('[data-scn]').forEach(b => { b.hidden = !scnAvail.incl
 document.querySelectorAll('[data-gv]').forEach(b => b.addEventListener('click', () => { graphVersion = Number(b.dataset.gv); drawGraph(); }));
 $('twMargin').textContent = `${fmt(model.margin_C, 2)}°C`;
 bind(); render(); drawGraph(); drawConfound(); drawCourt();
+document.body.classList.remove('loading');
 export { model };

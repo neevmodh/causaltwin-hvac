@@ -56,3 +56,17 @@ svg text{font-family:var(--font-mono)}
 .court-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.6rem 0}
 .court-summary .card{padding:1.2rem;text-align:center}.court-summary strong{font-family:var(--font-display);font-size:2.6rem;display:block}
 @media (max-width:900px){.court-summary{grid-template-columns:1fr 1fr}.table-wrap{overflow-x:auto}}
+/* v3 polish: court grouping, gauges, play cursor, loading skeleton */
+.court-table td.verdict,.court-table td.verdict span{white-space:nowrap}
+.court-table tr.group td{background:var(--espresso);color:var(--butter);font:600 .78rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--espresso);border-radius:10px;padding:.55rem .9rem}
+.court-table tbody tr.group:hover{transform:none}
+.gauge{display:block;position:relative;height:6px;margin-top:6px;background:linear-gradient(90deg,#cfe0a8 0 50%,#f0b4a4 50%);border-radius:99px;border:1.5px solid var(--espresso);min-width:92px}
+.gauge-limit{position:absolute;top:-5px;width:2px;height:14px;background:var(--espresso)}
+.gauge-dot{position:absolute;top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--espresso);animation:pop .6s var(--ease-spring) both}
+.gauge-dot.ok{background:var(--ok)}.gauge-dot.bad{background:var(--bad)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.tw-cursor{stroke:var(--espresso);stroke-width:1.6;stroke-dasharray:3 3}.tw-cursor-dot{fill:var(--butter);stroke:var(--espresso);stroke-width:2.4}
+body.loading .card,body.loading .tw-readout{position:relative;overflow:hidden}
+body.loading .card::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,250,240,.75) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;pointer-events:none}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.load-error{margin:1.5rem auto;max-width:900px;padding:1rem 1.4rem;border:2px solid var(--bad);border-radius:var(--radius-sm);background:#f0b4a4}

@@ -21,6 +21,7 @@
 <label class="field-label" for="twDur">Window length <strong id="twDurV"></strong></label><input type="range" id="twDur" min="1" max="24" step="1" value="14">
 <label class="field-label" for="twLimit">Room temperature limit <strong id="twLimV"></strong></label><input type="range" id="twLimit" min="24.5" max="27" step="0.1" value="26">
 <button class="btn tw-find" id="twFind" type="button">Find the minimum safe action</button>
+<button class="btn ghost tw-find" id="twPlay" type="button" style="margin-top:.8rem">▶ Play the day</button>
 <p class="tw-note">Outside the window the setpoint stays at 26°C. Safe means predicted peak plus the conformal margin (<strong id="twMargin"></strong>) stays at or below the limit on every scored day.</p></div>
 <div class="card" data-reveal="right"><div class="chart-heading"><div><p class="kicker">Twin prediction · hottest day</p><h3>Hourly peak room temperature</h3></div><div class="legend"><span><i class="legend-choice"></i>This action</span><span><i class="legend-base"></i>Holding 26°C</span><span><i class="legend-limit"></i>Limit</span></div></div>
 <svg id="twChart" viewBox="0 0 760 290" role="img" aria-label="Predicted hourly peak temperature on the hottest day"></svg>
