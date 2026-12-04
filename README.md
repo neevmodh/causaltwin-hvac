@@ -79,6 +79,7 @@ flowchart LR
 | **Failure probability** (notebook 11) | Empirical CDF of 176 calibration residuals gives the chance a day exceeds the limit; the lab shows it before and after an action | Held-out calibration error 0.026 (Brier skill 0.69). Multiplying daily probabilities over a run is overconfident (error 0.135), so the hottest day is used. |
 | **Streaming monitor** (notebook 12) | Day-by-day CUSUM with constant-size state; on the first alarm the twin switches to graph v2 and a fault-aware model. Replay on the graph page. | 11/11 faults found, median delay 2 days; peak error after the fault 0.53 to 0.31 C on 4 held-out runs; 4/12 false alarms, which cost a healthy plant 0.32 to 0.46 C |
 | **Weather transfer** (notebooks 13, 14) | 40 new BOPTEST episodes in eight unseen summer windows | Shipped twin: peak error 0.18 C, energy error 23%, effect signs 8/8, but it over-predicts the electricity cost of lowering the setpoint (13.6 kWh effect error). A refit with more weather cuts that to 8.0 kWh but worsens peak error to 0.21 C. |
+| **Margin check** (notebooks 15, 16) | The 90%-coverage margin is 0.57 C, not 0.35. Re-chosen picks were executed on the court seeds, post-hoc | All three stayed under their limits (peak day 26.10 to 25.59 C for +12.9 kWh); one seed each, not pre-registered |
 | **Evidence explorer** | 158 traces and 9 result files; opens the real trace, re-hashes it in the browser, compares runs, and shows the git timeline of the pre-registration | 0 hash mismatches; `npm run check` re-hashes everything in CI |
 
 ## What did not work
@@ -272,7 +273,8 @@ Run the explained notebooks in order:
 11. [`10_boptest_court.ipynb`](notebooks/10_boptest_court.ipynb) — freeze decisions, then verify in 19 fresh runs.
 12. [`11_failure_probability.ipynb`](notebooks/11_failure_probability.ipynb) — calibrated chance of exceeding the limit.
 13. [`12_streaming_monitor.ipynb`](notebooks/12_streaming_monitor.ipynb) — online drift monitor and model switch.
-14. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
+14. [`15_margin_recalibration.ipynb`](notebooks/15_margin_recalibration.ipynb), [`16_posthoc_wider_margin.ipynb`](notebooks/16_posthoc_wider_margin.ipynb) — the margin needed for 90% coverage and a post-hoc BOPTEST rerun of the picks it implies.
+15. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
 
 New emulator output goes to `.local/data/`, which is Git-ignored. Notebooks 02 and 03 can replay committed evidence without a running emulator. See [`docs/data-and-setup.md`](docs/data-and-setup.md) before launching BOPTEST.
 

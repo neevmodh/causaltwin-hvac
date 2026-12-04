@@ -9,6 +9,7 @@
   "window": "Daily-window action probe (training / calibration / test)",
   "fault": "Fan forced to 40% from day 3 (fault data)",
   "weather": "New-weather window (transfer test, notebooks 13 and 14)",
+  "posthoc": "Post-hoc run: wider-margin pick, same seed as the court (not pre-registered)",
   "court": "Pre-registered court run (verification only)"
  },
  "counts": {
@@ -17,6 +18,7 @@
   "window": 52,
   "fault": 12,
   "weather": 40,
+  "posthoc": 3,
   "court": 19
  },
  "hash_mismatches": 0,
@@ -105,6 +107,24 @@
    "bytes": 7514,
    "sha256": "68f91c0cb09dfa5e2b242f8befc1360c84adbdc3827c5cd285b6c2d3070784db",
    "note": "Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11)."
+  },
+  {
+   "id": "margin_recalibration.json",
+   "group": "result",
+   "title": "Margin recalibration",
+   "path": "evidence/boptest/v2/margin_recalibration.json",
+   "bytes": 2064,
+   "sha256": "108f026a142b21b7a2f3d686d9945b275a2753cc9a6ddcf5e0b65b699b47e71b",
+   "note": "Margin needed for 90% coverage on held-out episodes and what it would change in the recommendations (notebook 15)."
+  },
+  {
+   "id": "posthoc_results.json",
+   "group": "result",
+   "title": "Post-hoc wider-margin runs",
+   "path": "evidence/boptest/v2/posthoc_results.json",
+   "bytes": 1682,
+   "sha256": "a0a84f818ecfe36ea61d4949238c1c683d19aa57f1a5728f584cd263c86531a2",
+   "note": "Wider-margin picks executed on the court seeds. Not pre-registered (notebook 16)."
   },
   {
    "id": "weather_transfer_v2.json",
@@ -2964,6 +2984,72 @@
     "extra_kwh": -7.85,
     "limit_c": 25,
     "verdict": "violates"
+   }
+  },
+  {
+   "id": "peak__widermargin",
+   "group": "posthoc",
+   "title": "peak · wider margin",
+   "path": "evidence/boptest/v2/posthoc/peak__widermargin.csv.gz",
+   "bytes": 89284,
+   "rows": 4032,
+   "scenario": "peak",
+   "seed": null,
+   "manifest_sha256": "6c36a76d3bb9cf333635aeac997db997b6e836e07af5fb45052045cde520498f",
+   "sha256": "6c36a76d3bb9cf333635aeac997db997b6e836e07af5fb45052045cde520498f",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Post-hoc run: wider-margin pick, same seed as the court (not pre-registered)",
+   "result": {
+    "measured_peak_c": 25.59,
+    "minutes_above_limit": 0,
+    "extra_kwh": 12.9,
+    "limit_c": 26,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "typical__widermargin",
+   "group": "posthoc",
+   "title": "typical · wider margin",
+   "path": "evidence/boptest/v2/posthoc/typical__widermargin.csv.gz",
+   "bytes": 88959,
+   "rows": 4032,
+   "scenario": "typical",
+   "seed": null,
+   "manifest_sha256": "df139036cb3c2fc301819da6af435bc9430fa47e0ed8fbafdf5289e411f82444",
+   "sha256": "df139036cb3c2fc301819da6af435bc9430fa47e0ed8fbafdf5289e411f82444",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Post-hoc run: wider-margin pick, same seed as the court (not pre-registered)",
+   "result": {
+    "measured_peak_c": 25.4,
+    "minutes_above_limit": 0,
+    "extra_kwh": 6.8,
+    "limit_c": 26,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "peak_tight__widermargin",
+   "group": "posthoc",
+   "title": "peak_tight · wider margin",
+   "path": "evidence/boptest/v2/posthoc/peak_tight__widermargin.csv.gz",
+   "bytes": 91932,
+   "rows": 4032,
+   "scenario": "peak_tight",
+   "seed": null,
+   "manifest_sha256": "540f1f893afc679311947e009cac4654ef4e013996d8869f14fe58c8567bbeec",
+   "sha256": "540f1f893afc679311947e009cac4654ef4e013996d8869f14fe58c8567bbeec",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Post-hoc run: wider-margin pick, same seed as the court (not pre-registered)",
+   "result": {
+    "measured_peak_c": 24.5,
+    "minutes_above_limit": 0,
+    "extra_kwh": 28.4,
+    "limit_c": 25,
+    "verdict": "safe"
    }
   }
  ]
