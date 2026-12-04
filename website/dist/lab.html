@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2b705">
+<meta name="description" content="Move sliders over the full space of daily setpoint windows and let the causal twin search for the cheapest safe action.">
+<title>Twin lab · CausalTwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/twin-ui.css">
+<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="twin.js"></script>
+</head><body>
+<main>
+<section class="page-hero shell"><p class="eyebrow" data-reveal>Twin lab</p><h1 data-reveal>Ask the twin. Then check it.</h1><p class="lede" data-reveal>Pick a daily setpoint window, or let the twin search the whole space. Everything here is a <strong>prediction</strong>; the measured checks are on the <a href="court.html">court page</a>.</p>
+<div class="case-switch" role="group" aria-label="Scenario" data-reveal><button type="button" data-scn="peak" class="active">Peak day</button><button type="button" data-scn="typical">Typical day</button><button type="button" data-scn="peak_fault">Peak + fan fault</button></div></section>
+<section class="shell">
+<div class="tw-grid">
+<div class="card tw-controls" data-reveal="left"><p class="kicker">What-if action</p><h3 id="twWindowText">—</h3>
+<label class="field-label" for="twSp">Window setpoint <strong id="twSpV"></strong></label><input type="range" id="twSp" min="22" max="25.75" step="0.25" value="25">
+<label class="field-label" for="twH0">Window starts <strong id="twH0V"></strong></label><input type="range" id="twH0" min="0" max="16" step="1" value="8">
+<label class="field-label" for="twDur">Window length <strong id="twDurV"></strong></label><input type="range" id="twDur" min="1" max="24" step="1" value="14">
+<label class="field-label" for="twLimit">Room temperature limit <strong id="twLimV"></strong></label><input type="range" id="twLimit" min="24.5" max="27" step="0.1" value="26">
+<button class="btn tw-find" id="twFind" type="button">Find the minimum safe action</button>
+<p class="tw-note">Outside the window the setpoint stays at 26°C. Safe means predicted peak plus the conformal margin (<strong id="twMargin"></strong>) stays at or below the limit on every scored day.</p></div>
+<div class="card" data-reveal="right"><div class="chart-heading"><div><p class="kicker">Twin prediction · hottest day</p><h3>Hourly peak room temperature</h3></div><div class="legend"><span><i class="legend-choice"></i>This action</span><span><i class="legend-base"></i>Holding 26°C</span><span><i class="legend-limit"></i>Limit</span></div></div>
+<svg id="twChart" viewBox="0 0 760 290" role="img" aria-label="Predicted hourly peak temperature on the hottest day"></svg>
+<div class="tw-readout"><div><span>Predicted peak</span><strong id="twPeak">—</strong></div><div><span>Safe bound</span><strong id="twUpper">—</strong></div><div><span>Extra electricity</span><strong id="twExtra">—</strong></div><div><span id="twBase"></span><b id="twSafe" class="badge">—</b></div></div></div>
+</div>
+<div class="tw-grid tw-grid-b">
+<div class="card" data-reveal="left"><p class="kicker">The whole action space</p><h3>Cost vs safety of every tested action</h3><svg id="twPareto" viewBox="0 0 520 290" role="img" aria-label="Every action by extra electricity and safe bound"></svg><p class="tw-note"><span class="tw-key safe"></span>safe at this limit <span class="tw-key unsafe"></span>not safe <span class="tw-key best"></span>cheapest safe action</p></div>
+<div class="card tw-explain" id="twExplainBox" data-reveal="right"><p class="kicker">The twin's recommendation</p><h3 id="twDecision">—</h3><p id="twExplain" class="tw-explain-text"></p><p class="tw-note">Assembled from the twin's own numbers. No language model is involved.</p></div>
+</div></section>
+</main></body></html>
