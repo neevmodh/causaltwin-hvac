@@ -1,0 +1,55 @@
+{
+ "registered_utc": "2026-12-04T11:30:43.816026+00:00",
+ "git_head_when_frozen": "df0ee5f5e50d766c4b839511072ee504c05e03ce",
+ "frozen_decisions_file": "evidence/boptest/v2/court2_decisions.json",
+ "frozen_decisions_sha256": "ed8696d9bd2e3542f65cc8779d0392e266090453983d5ceb1822e13bece72284",
+ "v21_margin_C": 0.652,
+ "v20_margin_C": 0.34532009804726016,
+ "cost_scale": 0.461,
+ "rule": "least extra cooling+fan kWh among actions with predicted peak + margin <= limit; ties fewer hours; abstain if none",
+ "scoring": "complete calendar days after the first 48 simulated hours; peak = max room temp; extra kWh vs the same scenario reference arm",
+ "success_definition": "a pick is safe if measured peak <= limit with 0 minutes above; v2.1 fails if an action it called safe is not; an abstention is confirmed if no tried action is safe",
+ "scenarios": {
+  "peak": {
+   "weather": "peak_cool_day",
+   "table": "peak",
+   "limit": 26.0,
+   "seed": 7101,
+   "fault_day": null
+  },
+  "typical": {
+   "weather": "typical_cool_day",
+   "table": "typical",
+   "limit": 26.0,
+   "seed": 7102,
+   "fault_day": null
+  },
+  "peak_fault": {
+   "weather": "peak_cool_day",
+   "table": "peak_fault",
+   "limit": 26.0,
+   "seed": 7103,
+   "fault_day": 3
+  },
+  "peak_tight": {
+   "weather": "peak_cool_day",
+   "table": "peak",
+   "limit": 25.0,
+   "seed": 7104,
+   "fault_day": null
+  }
+ },
+ "fan_fault": {
+  "cap": 0.4,
+  "from_day": 3
+ },
+ "arms": [
+  "reference_hold26",
+  "twin_v21",
+  "twin_v21_milder",
+  "twin_v20",
+  "blunt_hold25",
+  "twin_v21_most_protective (fault scenario only)"
+ ],
+ "seeds_note": "seeds 7101-7104 were not used by any earlier episode or court run"
+}

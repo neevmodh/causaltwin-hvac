@@ -1,0 +1,164 @@
+{
+ "note": "frozen before any court-2 run",
+ "v21_margin_C": 0.652,
+ "v20_margin_C": 0.34532009804726016,
+ "cost_scale": 0.461,
+ "decisions": {
+  "peak": {
+   "limit": 26.0,
+   "twin_v21": {
+    "decision": "act",
+    "best": {
+     "setpoint_C": 24.5,
+     "start_hour": 8,
+     "duration_h": 16,
+     "predicted_peak_C": 25.169,
+     "predicted_extra_kwh": 22.8,
+     "scaled_extra_kwh": 10.51
+    },
+    "milder": {
+     "setpoint_C": 23.25,
+     "start_hour": 0,
+     "duration_h": 14,
+     "predicted_peak_C": 26.376,
+     "predicted_extra_kwh": 22.79,
+     "scaled_extra_kwh": 10.51
+    }
+   },
+   "twin_v20": {
+    "decision": "act",
+    "best": {
+     "setpoint_C": 25.0,
+     "start_hour": 8,
+     "duration_h": 14,
+     "predicted_peak_C": 25.614,
+     "predicted_extra_kwh": 12.97,
+     "scaled_extra_kwh": 5.98
+    },
+    "milder": {
+     "setpoint_C": 24.0,
+     "start_hour": 7,
+     "duration_h": 8,
+     "predicted_peak_C": 26.4,
+     "predicted_extra_kwh": 12.95,
+     "scaled_extra_kwh": 5.97
+    }
+   },
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 24,
+    "predicted_peak_C": 24.004
+   }
+  },
+  "typical": {
+   "limit": 26.0,
+   "twin_v21": {
+    "decision": "act",
+    "best": {
+     "setpoint_C": 24.75,
+     "start_hour": 7,
+     "duration_h": 17,
+     "predicted_peak_C": 25.323,
+     "predicted_extra_kwh": 16.09,
+     "scaled_extra_kwh": 7.42
+    },
+    "milder": {
+     "setpoint_C": 23.5,
+     "start_hour": 13,
+     "duration_h": 5,
+     "predicted_peak_C": 26.207,
+     "predicted_extra_kwh": 16.08,
+     "scaled_extra_kwh": 7.41
+    }
+   },
+   "twin_v20": {
+    "decision": "act",
+    "best": {
+     "setpoint_C": 25.25,
+     "start_hour": 8,
+     "duration_h": 15,
+     "predicted_peak_C": 25.604,
+     "predicted_extra_kwh": 9.99,
+     "scaled_extra_kwh": 4.61
+    },
+    "milder": {
+     "setpoint_C": 24.75,
+     "start_hour": 5,
+     "duration_h": 12,
+     "predicted_peak_C": 26.093,
+     "predicted_extra_kwh": 9.98,
+     "scaled_extra_kwh": 4.6
+    }
+   },
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 24,
+    "predicted_peak_C": 23.795
+   }
+  },
+  "peak_fault": {
+   "limit": 26.0,
+   "twin_v21": {
+    "decision": "abstain"
+   },
+   "twin_v20": {
+    "decision": "abstain"
+   },
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 19,
+    "predicted_peak_C": 26.155
+   }
+  },
+  "peak_tight": {
+   "limit": 25.0,
+   "twin_v21": {
+    "decision": "act",
+    "best": {
+     "setpoint_C": 23.5,
+     "start_hour": 0,
+     "duration_h": 24,
+     "predicted_peak_C": 24.233,
+     "predicted_extra_kwh": 49.58,
+     "scaled_extra_kwh": 22.86
+    },
+    "milder": {
+     "setpoint_C": 22.25,
+     "start_hour": 2,
+     "duration_h": 17,
+     "predicted_peak_C": 25.647,
+     "predicted_extra_kwh": 49.57,
+     "scaled_extra_kwh": 22.85
+    }
+   },
+   "twin_v20": {
+    "decision": "act",
+    "best": {
+     "setpoint_C": 24.0,
+     "start_hour": 0,
+     "duration_h": 24,
+     "predicted_peak_C": 24.553,
+     "predicted_extra_kwh": 30.77,
+     "scaled_extra_kwh": 14.18
+    },
+    "milder": {
+     "setpoint_C": 22.5,
+     "start_hour": 6,
+     "duration_h": 10,
+     "predicted_peak_C": 26.376,
+     "predicted_extra_kwh": 30.63,
+     "scaled_extra_kwh": 14.12
+    }
+   },
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 24,
+    "predicted_peak_C": 24.004
+   }
+  }
+ }
+}
