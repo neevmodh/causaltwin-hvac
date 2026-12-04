@@ -17,7 +17,7 @@ async function show() {
   const row = (id, d, i) => { const it = byId[id]; const above = d.R.filter(v => v > lim).length * 5 / 60; return `<tr><td><i style="display:inline-block;width:14px;height:4px;background:${COL[i]};margin-right:.4rem"></i>${it.title}</td><td>${Math.max(...d.R).toFixed(2)}°C</td><td>${above.toFixed(1)} h</td><td>${d.kwh.toFixed(1)} kWh</td><td>${it.window ? `${it.window.setpoint_c} °C ${it.window.start_h}:00 ${it.window.hours} h` : it.scenario}</td></tr>`; };
   $('evCompareBody').innerHTML = `<button class="ev-close" id="cmpClose" aria-label="Close">✕</button><span class="sticker">Compare</span><h2>Room temperature, ${ids.length} runs</h2><div class="ev-trace"><svg viewBox="0 0 ${W} ${H}">${g}<line x1="${L}" x2="${W - R}" y1="${y(lim)}" y2="${y(lim)}" class="tw-limit"/>${lines}</svg></div>
   <table class="cmp-table"><thead><tr><th>Run</th><th>Peak</th><th>Time above 26 °C</th><th>Cooling + fan</th><th>Action / scenario</th></tr></thead><tbody>${ids.map((id, i) => row(id, data[i], i)).join('')}</tbody></table>
-  <p style="font-size:.8rem;color:var(--ink-soft)">Runs have different weather seeds and actions; compare shapes and totals, not single points.</p>`;
+  <p style="font-size:.8rem;color:var(--ink-soft)">Runs of the same scenario share identical weather (the BOPTEST seed does not change it); they differ in the action. Compare shapes and totals.</p>`;
   $('cmpClose').addEventListener('click', hide);
 }
 function hide() { $('evCompare').classList.remove('on'); $('evCompare').setAttribute('aria-hidden', 'true'); }

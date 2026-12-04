@@ -1,7 +1,7 @@
 import { idx, state, $, GROUP_LABEL, items, on, emit } from './evidence-core.js';
 // headline stats
 $('evStats').innerHTML = [
-  [idx.items.length, 'hashed BOPTEST traces'], [idx.counts.court, 'fresh court runs'], [idx.hash_mismatches, 'hash mismatches at build'], [idx.protocol_before_results_minutes, 'minutes: protocol before results']
+  [idx.items.length, 'hashed BOPTEST traces'], [idx.counts.court, 'court verification runs'], [idx.hash_mismatches, 'hash mismatches at build'], [idx.protocol_before_results_minutes, 'minutes: protocol before results']
 ].map(([n, l]) => `<div class="ev-stat" data-reveal><strong data-count="${n}">0</strong><span>${l}</span></div>`).join('');
 
 window.motionScan && window.motionScan($('evStats'));
