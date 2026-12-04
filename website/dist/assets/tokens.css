@@ -1,0 +1,12 @@
+/* Design tokens: warm editorial palette (espresso, caramel, mustard, cream) with terracotta, sage and dusty-blue accents */
+:root{
+  --espresso:#241610; --walnut:#3b2418; --bark:#5a3825; --caramel:#b8763a; --honey:#e9a23b;
+  --mustard:#f2b705; --butter:#ffd86b; --cream:#f7eed9; --paper:#fffaf0; --bone:#efe3c8;
+  --terracotta:#c4553a; --sage:#7d8b5e; --dusty:#5f7f8f; --plum:#6b3a4e;
+  --ink:#1d120c; --ink-soft:#5c4636; --line:#d9c7a3; --line-dark:#4a3022;
+  --ok:#4f7a3a; --bad:#b4402b;
+  --font-display:'Fraunces',Georgia,serif; --font-body:'DM Sans',system-ui,sans-serif; --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --radius:18px; --radius-sm:10px; --shadow-hard:6px 6px 0 var(--espresso); --shadow-soft:0 18px 40px -18px rgba(36,22,16,.45);
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --shell:1180px;
+}
