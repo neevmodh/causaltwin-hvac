@@ -3,7 +3,10 @@ import { $, emit } from './evidence-core.js';
 const [eng, court] = await Promise.all(['engine_results.json', 'court_results.json'].map(f => fetch('evidence/v2/' + f).then(r => r.json())));
 const e = eng.results, s = court.summary, pct = v => `${Math.round(v * 100)}%`, f = (v, d = 2) => Number(v).toFixed(d);
 const pc = await fetch('evidence/v2/probability_calibration.json').then(r => r.json());
+const wt = await fetch('evidence/v2/weather_transfer_v2.json').then(r => r.json());
 const CLAIMS = [
+  ['Unseen weather: energy error / daily peak error (existing twin)', `${pct(wt.peak_energy_coverage.old.energy_rel_error)} / ${f(wt.peak_energy_coverage.old.daily_peak_mae_C)} °C`, 'weather_transfer_v2.json', 'peak_energy_coverage.old', 'weather_transfer_v2.json'],
+  ['Unseen weather: energy-effect error, existing vs refit with new weather', `${f(wt.effect_of_lowering_setpoint.old.energy_effect_rmse_kwh, 1)} → ${f(wt.effect_of_lowering_setpoint.new.energy_effect_rmse_kwh, 1)} kWh`, 'weather_transfer_v2.json', 'effect_of_lowering_setpoint', 'weather_transfer_v2.json'],
   ['Failure probability, held-out calibration error (ECE)', f(pc.day_level_held_out.all_held_out.ece, 3), 'probability_calibration.json', 'day_level_held_out.all_held_out.ece', 'probability_calibration.json'],
   ['Failure probability, Brier skill vs base rate', f(pc.day_level_held_out.all_held_out.brier_skill), 'probability_calibration.json', 'day_level_held_out.all_held_out.brier_skill', 'probability_calibration.json'],
   ['Closed loop biases naive regression', `${f(e.closed_loop_confound.ols_estimate)} naive vs ${f(e.closed_loop_confound.iv_estimate)} IV`, 'engine_results.json', 'results.closed_loop_confound', 'engine_results.json'],

@@ -17,7 +17,7 @@
 .ev-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--espresso)}
 .ev-card h3{font-size:1.02rem;margin:.5rem 0 .2rem;word-break:break-all}.ev-card p{margin:0;font-size:.8rem;color:var(--ink-soft)}
 .ev-card .tag{display:inline-block;font:600 .66rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:.15rem .55rem;border:2px solid var(--espresso);border-radius:999px}
-.g-random .tag{background:var(--butter)}.g-probe .tag{background:#cfe0a8}.g-window .tag{background:#bfd4de}.g-fault .tag{background:#f0b4a4}.g-court .tag{background:var(--mustard)}.g-result .tag{background:var(--bone)}
+.g-random .tag{background:var(--butter)}.g-probe .tag{background:#cfe0a8}.g-window .tag{background:#bfd4de}.g-weather .tag{background:#e8c9a0}.g-fault .tag{background:#f0b4a4}.g-court .tag{background:var(--mustard)}.g-result .tag{background:var(--bone)}
 .ev-card .pick{position:absolute;right:.7rem;top:.7rem;width:22px;height:22px;border:2px solid var(--espresso);border-radius:6px;background:var(--paper);display:grid;place-items:center;font-size:.8rem;cursor:pointer}
 .ev-card .pick.on{background:var(--terracotta);color:#fff}
 .ev-card .mini{display:flex;gap:.6rem;margin-top:.6rem;font:600 .75rem var(--font-mono)}

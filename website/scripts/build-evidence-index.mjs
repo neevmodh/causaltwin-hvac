@@ -13,15 +13,16 @@ const json = p => JSON.parse(readFileSync(p, 'utf8'));
 const sha = p => createHash('sha256').update(readFileSync(p)).digest('hex');
 const REPO = 'neevmodh/causaltwin-hvac';
 
-const groupOf = id => id.startsWith('probe_') ? 'probe' : id.startsWith('win_') || id.startsWith('ext_') ? 'window' : id.startsWith('fault_') || id.startsWith('exc_fault') ? 'fault' : 'random';
+const groupOf = id => id.startsWith('wx') ? 'weather' : id.startsWith('probe_') ? 'probe' : id.startsWith('win_') || id.startsWith('ext_') ? 'window' : id.startsWith('fault_') || id.startsWith('exc_fault') ? 'fault' : 'random';
 const GROUP_TEXT = {
   random: 'Randomized setpoint schedule (training)', probe: 'Randomized probe schedule (training / calibration / test)',
   window: 'Daily-window action probe (training / calibration / test)', fault: 'Fan forced to 40% from day 3 (fault data)',
+  weather: 'New-weather window (transfer test, notebooks 13 and 14)',
   court: 'Pre-registered court run (verification only)'
 };
 const items = [];
 let mismatches = 0;
-for (const name of ['run_manifest.json', 'run_manifest_windows.json', 'run_manifest_windows_ext.json']) {
+for (const name of ['run_manifest.json', 'run_manifest_windows.json', 'run_manifest_windows_ext.json', 'weather/run_manifest_weather.json']) {
   for (const e of json(resolve(v2, name)).episodes) {
     const file = resolve(root, e.file);
     const actual = sha(file); if (actual !== e.sha256) { mismatches++; console.error('HASH MISMATCH', e.file); }
@@ -49,6 +50,7 @@ const FILES = [
   ['engine_results.json', 'Engine metrics', 'Closed-loop IV estimate, calibration, held-out arms, baselines, drift detection, re-learning.'],
   ['graph_versions_v2.json', 'Causal graph versions', 'PCMCI+ edges with strength and bootstrap stability for the healthy and the faulty plant.'],
   ['probability_calibration.json', 'Failure-probability calibration', 'Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11).'],
+  ['weather_transfer_v2.json', 'Weather transfer test', 'Old vs refit twin on eight unseen summer windows: peak, energy, coverage and effect of lowering the setpoint (notebook 14).'],
   ['stream_replay.json', 'Streaming monitor replay', 'Day-by-day CUSUM, model in use and predicted vs measured peak for 23 streams (notebook 12).'],
   ['twin_predictions_frozen.json', 'Frozen predictions', 'The twin\'s full action table, hashed into the protocol.']
 ];
