@@ -1,5 +1,5 @@
 // Detail drawer: metadata, real trace chart (gzip decoded in the browser), SHA-256 re-verification.
-import { idx, byId, on, emit, state, GROUP_LABEL, $ } from './evidence.js';
+import { idx, byId, on, emit, state, GROUP_LABEL, $ } from './evidence-core.js';
 const NS = 'http://www.w3.org/2000/svg';
 const cache = new Map();
 const fmt = (v, d = 2) => Number(v).toFixed(d);
