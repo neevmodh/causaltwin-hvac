@@ -1,16 +1,15 @@
-# Demo and submission
+# Demo and submission checklist
 
-Show a hot-period replay, the updated graph, and how the system chooses a cooling adjustment. Compare baseline, recommended action, and a smaller tested action. Close with the measured effect on temperature and electricity and one withheld or zero-action case.
+**Demo flow (matches the story page).** Hot afternoon, correlation trap (+0.96 vs corrected -0.54), twin search over every action, fan fault and abstention, then the court table with the 0.10 C miss shown openly.
 
 Prepare:
+- Registration ID and organizer-assigned Project ID (slide 1 of `docs/deck/deck.html`)
+- Deck as PDF in Drive, shared "anyone with the link": `docs/deck/CausalTwin_deck.pdf`
+- Repository: https://github.com/neevmodh/causaltwin-hvac (public)
+- Demo: https://neevmodh.github.io/causaltwin-hvac/
+- Video of at most 4:30, script in `docs/deck/video-script.md`
+- Disclosures: BOPTEST (BSD), Tigramite (GPL-3), ThermoForce, MINT and InsightBuild papers, AI-assisted development, CPU-only runtime
 
-- Registration ID and organizer-assigned Project ID
-- Problem, proposed solution, and technologies used
-- Viewable Drive presentation or PDF following the official deck format
-- Source repository accessible to evaluators
-- Demo video of five minutes or less
-- Dataset, tool, and prior-work disclosures and measured CPU training/runtime
-
-Use December 5 IST as the internal target. The portal lists December 6 while the terms say before December 6. Follow precise timing in organizer messages.
+Internal target: 5 December IST. The portal lists 6 December while the terms say before 6 December; follow organizer messages.
 
 [Official submission form](https://snh.hiringspectov.com/submission/) · [Deck format](https://snh.hiringspectov.com/submission/format/) · [Terms](https://snh.hiringspectov.com/terms/)
