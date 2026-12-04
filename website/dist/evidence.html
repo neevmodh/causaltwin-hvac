@@ -2,25 +2,24 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f2b705">
-<meta name="description" content="Download the frozen protocol, decisions, measured results and the raw evidence behind every number.">
-<title>Evidence · CausalTwin</title>
-<meta property="og:type" content="website"><meta property="og:title" content="CausalTwin · a twin graded by an emulator it did not write"><meta property="og:description" content="Causal twin of a simulated room. Decisions frozen first, then executed in BOPTEST."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23f2b705%27/%3E%3Crect x=%279%27 y=%276%27 width=%274%27 height=%2720%27 fill=%27%23241610%27/%3E%3Crect x=%2715%27 y=%2714%27 width=%2710%27 height=%274%27 fill=%27%23241610%27/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="Evidence explorer: browse every BOPTEST trace, open its real data, compare runs and re-verify hashes in your browser.">
+<title>Evidence explorer · CausalTwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/effects.css"><link rel="stylesheet" href="assets/tilt.css"><link rel="stylesheet" href="assets/a11y.css"><link rel="stylesheet" href="assets/evidence.css">
-<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="assets/effects.js"></script><script type="module" src="assets/tilt.js"></script><script type="module" src="twin.js"></script>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/twin-ui.css"><link rel="stylesheet" href="assets/evidence.css"><link rel="stylesheet" href="assets/effects.css"><link rel="stylesheet" href="assets/tilt.css"><link rel="stylesheet" href="assets/a11y.css">
+<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="assets/effects.js"></script><script type="module" src="assets/evidence.js"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
-<section class="page-hero shell"><p class="eyebrow" data-reveal>Open evidence</p><h1 data-reveal>Inspect the receipts.</h1><p class="lede" data-reveal>Every number on this site comes from one of these files. The protocol was committed to git before any verification run.</p></section>
-<section class="shell"><div class="files">
-<a class="file" data-tilt href="evidence/v2/court_protocol.json" data-reveal><span class="ico">JSON</span><div><h3>Court protocol</h3><p>Limits, search space, frozen-prediction hash. Registered first.</p></div></a>
-<a class="file" data-tilt href="evidence/v2/court_decisions.json" data-reveal style="--d:.05s"><span class="ico">JSON</span><div><h3>Frozen decisions</h3><p>What the twin chose, before any verification run.</p></div></a>
-<a class="file" data-tilt href="evidence/v2/court_results.json" data-reveal style="--d:.1s"><span class="ico">JSON</span><div><h3>Court results</h3><p>Measured peaks, minutes over the limit, energy, verdicts.</p></div></a>
-<a class="file" data-tilt href="evidence/v2/engine_results.json" data-reveal style="--d:.15s"><span class="ico">JSON</span><div><h3>Engine metrics</h3><p>IV estimate, calibration, baselines, drift detection.</p></div></a>
-<a class="file" data-tilt href="evidence/v2/graph_versions_v2.json" data-reveal style="--d:.2s"><span class="ico">JSON</span><div><h3>Causal graph versions</h3><p>Edges with strength and bootstrap stability, healthy vs faulty.</p></div></a>
-<a class="file" data-tilt href="evidence/v2/twin_predictions_frozen.json" data-reveal style="--d:.25s"><span class="ico">JSON</span><div><h3>Frozen predictions</h3><p>The twin's full action table, hashed.</p></div></a>
-<a class="file" data-tilt href="evidence/v2/validation.md" data-reveal style="--d:.3s"><span class="ico">MD</span><div><h3>Validation write-up</h3><p>All results, including the losses.</p></div></a>
-<a class="file" data-tilt href="evidence/v2/CausalTwin_deck.pdf" data-reveal style="--d:.35s"><span class="ico">PDF</span><div><h3>Project deck</h3><p>The submission deck.</p></div></a>
-</div>
-<div class="hash" data-reveal>twin predictions sha256 eee6427430d9… · BOPTEST v0.9.0 bestest_air · 99 training episodes, 19 court runs · source: github.com/neevmodh/causaltwin-hvac</div></section>
+
+<section class="page-hero shell"><p class="eyebrow" data-reveal>Evidence explorer</p><h1 data-reveal>Don't trust it. Open it.</h1><p class="lede" data-reveal>Every number on this site comes from a file below. Click a run to see its real 5-minute trace, compare runs, and re-check its SHA-256 in your own browser.</p>
+<div class="ev-stats" id="evStats"></div></section>
+<section class="shell" id="evProof"></section>
+<section class="shell ev-tools"><div class="ev-search"><input id="evSearch" type="search" placeholder="Search runs: peak, fault, probe_typ_03, 24.5…" aria-label="Search evidence"><kbd>/</kbd></div><div class="ev-chips" id="evChips" role="group" aria-label="Filter by kind"></div>
+<div class="ev-row2"><label>Sort <select id="evSort"><option value="id">Name</option><option value="peak">Peak temperature</option><option value="energy">Extra energy</option></select></label><span id="evCount" class="ev-count"></span><button class="btn ghost ev-cmp-btn" id="evCompareBtn" type="button" hidden>Compare selected (<span id="evCmpN">0</span>)</button></div></section>
+<section class="shell"><div class="ev-grid" id="evGrid" aria-live="polite"></div></section>
+<section class="shell" id="evLedger"></section>
+<section class="shell" id="evFiles"></section>
+<aside class="ev-drawer" id="evDrawer" aria-hidden="true" aria-label="Evidence details"><div class="ev-drawer-in" id="evDrawerBody"></div></aside><div class="ev-scrim" id="evScrim"></div>
+<div class="ev-modal" id="evCompare" aria-hidden="true"><div class="ev-modal-in" id="evCompareBody"></div></div>
 </main></body></html>
