@@ -1,0 +1,72 @@
+// Builds dist/evidence/v2/evidence_index.json: every evidence file with its SHA-256 (re-computed here and compared with the manifest),
+// plus the git timeline that proves the court protocol was committed before the verification results.
+import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
+import { resolve } from 'node:path';
+
+const root = resolve(import.meta.dirname, '../..');
+const v2 = resolve(root, 'evidence/boptest/v2');
+const out = resolve(import.meta.dirname, '../dist/evidence/v2');
+mkdirSync(out, { recursive: true });
+const json = p => JSON.parse(readFileSync(p, 'utf8'));
+const sha = p => createHash('sha256').update(readFileSync(p)).digest('hex');
+const REPO = 'neevmodh/causaltwin-hvac';
+
+const groupOf = id => id.startsWith('probe_') ? 'probe' : id.startsWith('win_') || id.startsWith('ext_') ? 'window' : id.startsWith('fault_') || id.startsWith('exc_fault') ? 'fault' : 'random';
+const GROUP_TEXT = {
+  random: 'Randomized setpoint schedule (training)', probe: 'Randomized probe schedule (training / calibration / test)',
+  window: 'Daily-window action probe (training / calibration / test)', fault: 'Fan forced to 40% from day 3 (fault data)',
+  court: 'Pre-registered court run (verification only)'
+};
+const items = [];
+let mismatches = 0;
+for (const name of ['run_manifest.json', 'run_manifest_windows.json', 'run_manifest_windows_ext.json']) {
+  for (const e of json(resolve(v2, name)).episodes) {
+    const file = resolve(root, e.file);
+    const actual = sha(file); if (actual !== e.sha256) { mismatches++; console.error('HASH MISMATCH', e.file); }
+    items.push({
+      id: e.episode_id, group: groupOf(e.episode_id), title: e.episode_id, path: e.file, bytes: statSync(file).size, rows: e.rows, scenario: e.scenario, seed: e.seed,
+      manifest_sha256: e.sha256, sha256: actual, window: e.window_setpoint_c ? { setpoint_c: e.window_setpoint_c, start_h: e.window_start_h, hours: e.window_hours } : null,
+      fan_fault_day: e.fan_fault_day ?? null, note: GROUP_TEXT[groupOf(e.episode_id)]
+    });
+  }
+}
+const court = json(resolve(v2, 'court_results.json'));
+for (const a of court.arms) {
+  const rel = `evidence/boptest/v2/court/${a.scenario}__${a.arm}.csv.gz`, file = resolve(root, rel);
+  const actual = sha(file); if (actual !== a.sha256) { mismatches++; console.error('HASH MISMATCH', rel); }
+  items.push({
+    id: `${a.scenario}__${a.arm}`, group: 'court', title: `${a.scenario} · ${a.arm}`, path: rel, bytes: statSync(file).size, rows: a.rows, scenario: a.scenario,
+    seed: null, manifest_sha256: a.sha256, sha256: actual, window: null, fan_fault_day: null, note: GROUP_TEXT.court,
+    result: { measured_peak_c: +a.peak.toFixed(3), minutes_above_limit: a.minutes_above_limit, extra_kwh: +a.extra_kwh.toFixed(2), limit_c: a.limit, verdict: a.verdict }
+  });
+}
+const FILES = [
+  ['court_protocol.json', 'Court protocol', 'Limits, search space and the SHA-256 of the frozen predictions. Committed before any verification run.'],
+  ['court_decisions.json', 'Frozen decisions', 'What the twin chose in each scenario before verification.'],
+  ['court_results.json', 'Court results', 'Measured peaks, minutes above limit, energy and verdict for every arm.'],
+  ['engine_results.json', 'Engine metrics', 'Closed-loop IV estimate, calibration, held-out arms, baselines, drift detection, re-learning.'],
+  ['graph_versions_v2.json', 'Causal graph versions', 'PCMCI+ edges with strength and bootstrap stability for the healthy and the faulty plant.'],
+  ['twin_predictions_frozen.json', 'Frozen predictions', 'The twin\'s full action table, hashed into the protocol.']
+];
+const files = FILES.map(([f, title, note]) => { const p = resolve(v2, f); return { id: f, group: 'result', title, path: `evidence/boptest/v2/${f}`, bytes: statSync(p).size, sha256: sha(p), note }; });
+
+const log = file => execSync(`git log --format=%h%x09%aI%x09%s -- ${file}`, { cwd: root }).toString().trim().split('\n').filter(Boolean).map(l => { const [hash, date, subject] = l.split('\t'); return { hash, date, subject }; });
+const first = file => log(file).at(-1);
+const timeline = [
+  ['Experiments collected', first('evidence/boptest/v2/run_manifest_windows_ext.json')],
+  ['Engine run, frozen predictions written', first('evidence/boptest/v2/twin_predictions_frozen.json')],
+  ['Court protocol and decisions committed', first('evidence/boptest/v2/court_protocol.json')],
+  ['Verification results committed', first('evidence/boptest/v2/court_results.json')]
+].filter(([, c]) => c).map(([label, c]) => ({ label, ...c, url: `https://github.com/${REPO}/commit/${c.hash}` }));
+const protoAt = Date.parse(timeline.find(t => t.label.startsWith('Court protocol'))?.date), resultsAt = Date.parse(timeline.find(t => t.label.startsWith('Verification'))?.date);
+const gapMin = Math.round((resultsAt - protoAt) / 60000);
+
+writeFileSync(resolve(out, 'evidence_index.json'), JSON.stringify({
+  repo: REPO, branch: 'main', raw_base: `https://raw.githubusercontent.com/${REPO}/main/`, blob_base: `https://github.com/${REPO}/blob/main/`,
+  groups: GROUP_TEXT, counts: Object.fromEntries(Object.keys(GROUP_TEXT).map(g => [g, items.filter(i => i.group === g).length])),
+  hash_mismatches: mismatches, protocol_before_results_minutes: gapMin, timeline, files, items
+}, null, 1) + '\n');
+console.log(`evidence index: ${items.length} traces, ${files.length} result files, ${mismatches} hash mismatches, protocol ${gapMin} min before results`);
+if (mismatches) process.exit(1);
