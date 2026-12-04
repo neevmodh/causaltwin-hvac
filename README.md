@@ -7,8 +7,9 @@
 <img alt="Notebooks" src="https://img.shields.io/badge/code-Jupyter%20notebooks-7D8B5E?style=for-the-badge&labelColor=241610">
 </p>
 
-> **A room runs hot. What is the cheapest safe fix?**
-> CausalTwin learns what each setpoint action *causes* in a simulated room, searches every daily setpoint window for the cheapest action that stays under the limit, and then gets graded by BOPTEST, an emulator it did not write. Decisions are **frozen and committed first**, executed second. Wins, misses and abstentions are all on the record.
+> **A room runs hot. What is the cheapest safe fix?**  
+> *Submission to SpectoV National Hackathon 2026, AI track, challenge AI-01 CausalTwin.*
+> CausalTwin learns what each setpoint action *causes* in a simulated room, searches every daily setpoint window for the cheapest action that stays under the limit, and then gets graded by BOPTEST, an emulator it did not write. Decisions are **frozen and committed first**, executed second. Wins, misses and abstentions are all on the record. The scope is one simulated room with one control knob (the cooling setpoint); see [limits](#what-did-not-work).
 
 <p align="center"><img src="docs/img/scoreboard.svg" alt="Key numbers" width="100%"></p>
 
@@ -43,7 +44,7 @@ flowchart LR
     F -- no --> H[Abstain]:::r
     G --> I[Freeze: hash + git commit]:::r
     H --> I
-    I --> J[Verify in 19 runs of unseen actions]:::b
+    I --> J[Verify in BOPTEST: 19 runs, then 18 more for v2.1]:::b
     classDef y fill:#ffd86b,stroke:#241610,color:#241610
     classDef r fill:#f0b4a4,stroke:#241610,color:#241610
     classDef g fill:#cfe0a8,stroke:#241610,color:#241610
@@ -51,11 +52,11 @@ flowchart LR
     classDef p fill:#f7eed9,stroke:#241610,color:#241610
 ```
 
-1. **Experiments, not dashboards.** 99 BOPTEST episodes with randomized setpoints and daily-window probes break the thermostat's feedback loop. On the native controller, daily cooling energy and peak temperature correlate at **+0.96**: more cooling, hotter room.
+1. **Experiments, not dashboards.** 99 BOPTEST training episodes with randomized setpoints and daily-window probes break the thermostat's feedback loop. On the native controller, daily cooling energy and peak temperature correlate at **+0.96**: more cooling, hotter room.
 2. **Closed-loop correction.** A naive regression says one extra kW of cooling changes the next step by **-0.10 K**; the instrumental-variable estimate is **-0.54 K** (95% CI -0.68 to -0.44).
 3. **Causal graph.** PCMCI+ over hourly data with 30 episode-bootstrap resamples, kept for the healthy and the faulty plant.
-4. **Safe search.** A monotone-constrained ensemble predicts the hourly peak and electricity for every setpoint, start hour and length, adds a conformal margin (0.35 C), and picks the cheapest action whose safe bound meets the limit, or abstains.
-5. **Freeze, then verify.** Predictions are hashed and committed before the verification runs, so the emulator has the last word.
+4. **Safe search.** A monotone-constrained ensemble predicts the hourly peak and electricity for every setpoint, start hour and length, adds a safety margin (v2.0: 0.35 C; v2.1: 0.65 C, valid across weather groups), and picks the cheapest action whose safe bound meets the limit, or abstains.
+5. **Freeze, then verify.** Predictions are hashed and committed before the verification runs, so the emulator has the last word. Two courts: v2.0 (19 runs) and v2.1 (18 runs). BOPTEST replays the same weather for every run of a scenario, so the courts test unseen actions, not unseen weather ([errata](docs/errata.md)).
 
 ### The graph rewires after a fan fault
 
@@ -82,11 +83,21 @@ flowchart LR
 | **Streaming monitor** (notebooks 12, 17) | Day-by-day replay on the graph page. A stuck-fan signature (supply airflow pinned flat) switches the twin to graph v2 and a fault-aware model; the CUSUM only warns. | Stuck-fan trigger: 11/11 faults, median delay 1 day, 0 of 32 unseen healthy runs flagged; peak error after the fault 0.53 to 0.32 C. The CUSUM still warns on 4/12 healthy runs. The rule is specific to a stuck fan. |
 | **Weather transfer** (notebooks 13, 14) | 40 new BOPTEST episodes in eight unseen summer windows | Shipped twin: peak error 0.18 C, energy error 23%, effect signs 8/8, but it over-predicts the electricity cost of lowering the setpoint (13.6 kWh effect error). A refit with more weather cuts that to 8.0 kWh but worsens peak error to 0.21 C. |
 | **Twin v2.1** (notebooks 17, 18) | Safety margin that must hold in every weather group (0.65 C), electricity cost scale 0.46, stuck-fan detector. Court 2: decisions frozen and committed, then run. | Leave-one-weather-group-out coverage: group rule at least 90% in 11 of 12 groups (min 82%), pooled rule in 6 of 12 (min 73%). Cost error on unseen windows 13.6 to 2.8 kWh. Court 2: v2.1 safe 3 of 3, abstention confirmed (v2.0 pick 2 of 3). Same weather as court 1, and v2.1 costs more electricity than v2.0; the blunt 25 C fix was cheaper on the peak day. |
-| **Evidence explorer** | 158 traces and 9 result files; opens the real trace, re-hashes it in the browser, compares runs, and shows the git timeline of the pre-registration | 0 hash mismatches; `npm run check` re-hashes everything in CI |
+| **Second knob and fault probe** (notebook 19) | Ten peak-day runs: supply-temperature and fan actions, and a stuck supply-temperature fault | No second-knob action beat the setpoint alone (best alternative -0.27 C for +32 kWh vs -0.78 C for +8.5 kWh). The stuck-fan rule does not catch a stuck supply temperature (room +3.4 C by day 7). Not modelled by the twin. |
+| **Evidence explorer** | 179 traces and 16 result files; opens the real trace, re-hashes it in the browser, compares runs, and shows the git timeline of the pre-registration | 0 hash mismatches; `npm run check` re-hashes everything in CI |
 
 ## What did not work
 
-We report the misses: the peak-day pick was over the limit while the blunt 25 C all-day fix was safe at similar energy; the twin over-predicts extra electricity (13.0 predicted vs 8.2 measured); the v1 dose-response beats it on constant-setpoint effect sizes; day-level coverage is 80 to 84% against a 90% target; the fan-fault detector caught 11 of 11 faults but also alarmed on 4 of 12 healthy runs. Full tables: [docs/validation.md](docs/validation.md).
+We report the misses and the limits:
+
+- **Court 1:** the v2.0 peak-day pick was over the limit (26.10 C) while the blunt 25 C all-day fix was safe at similar energy.
+- **Court 2 (v2.1):** safe 3 of 3, but it uses more electricity than v2.0, and on the peak day the blunt 25 C fix was safe and cheaper (+8.5 vs +13.0 kWh). It replays court-1 weather, and the v2.1 margin method was chosen after the court-1 miss, so it is a re-test, not a blind one.
+- **Coverage:** one weather group still sits below 90% (82%); the 0.65 C margin is conservative.
+- **Detector:** the stuck-fan rule is specific to that fault (it missed a stuck supply temperature); the general CUSUM warns on 4 of 12 healthy runs.
+- **Scope:** one simulated room, one control knob, four verification scenarios, no real building. Fixing that needs a new engine.
+- **Seed:** BOPTEST ignores the seed, so no run tests unseen weather except notebooks 13 and 14.
+
+Full tables: [docs/validation.md](docs/validation.md).
 
 ## Run it
 
@@ -102,10 +113,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 | Folder | What is in it |
 |---|---|
-| `notebooks/` | 00-07 the v1 study; 08, 08b, 08c experiments; 09 engine; 10 court |
+| `notebooks/` | 00-07 the v1 study; 08, 08b, 08c experiments; 09 engine; 10 court; 11-19 probability, monitor, weather, margin, v2.1, court 2, second knob |
 | `evidence/boptest/` | raw emulator traces with SHA-256 manifests (v1 and `v2/`) |
-| `website/dist/` | the six-page static site and its data |
-| `docs/` | validation write-up, deck, video script, architecture notes |
+| `website/dist/` | the nine-page static site and its data |
+| `docs/` | validation write-up, errata, requirements map, deck (PDF + HTML), video script, architecture notes |
 
 ## Credits and disclosures
 
@@ -275,20 +286,20 @@ Run the explained notebooks in order:
 11. [`10_boptest_court.ipynb`](notebooks/10_boptest_court.ipynb) — freeze decisions, then verify in 19 runs of actions the twin never saw.
 12. [`11_failure_probability.ipynb`](notebooks/11_failure_probability.ipynb) — calibrated chance of exceeding the limit.
 13. [`12_streaming_monitor.ipynb`](notebooks/12_streaming_monitor.ipynb) — online drift monitor and model switch.
-14. [`15_margin_recalibration.ipynb`](notebooks/15_margin_recalibration.ipynb), [`16_posthoc_wider_margin.ipynb`](notebooks/16_posthoc_wider_margin.ipynb) — the margin needed for 90% coverage and a post-hoc BOPTEST rerun of the picks it implies.
-15. [`17_twin_v21_calibration.ipynb`](notebooks/17_twin_v21_calibration.ipynb), [`18_court2_v21.ipynb`](notebooks/18_court2_v21.ipynb) — twin v2.1 calibration (margin, cost scale, stuck-fan detector) and its pre-registered court.
-16. [`19_second_knob_probe.ipynb`](notebooks/19_second_knob_probe.ipynb) — measures supply-temperature and fan actions and a second fault type: no second knob beat the setpoint; the stuck-fan rule does not catch a stuck supply temperature.
-17. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
+14. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
+15. [`15_margin_recalibration.ipynb`](notebooks/15_margin_recalibration.ipynb), [`16_posthoc_wider_margin.ipynb`](notebooks/16_posthoc_wider_margin.ipynb) — the margin needed for 90% coverage and a post-hoc BOPTEST rerun of the picks it implies.
+16. [`17_twin_v21_calibration.ipynb`](notebooks/17_twin_v21_calibration.ipynb), [`18_court2_v21.ipynb`](notebooks/18_court2_v21.ipynb) — twin v2.1 calibration (margin, cost scale, stuck-fan detector) and its pre-registered court.
+17. [`19_second_knob_probe.ipynb`](notebooks/19_second_knob_probe.ipynb) — measures supply-temperature and fan actions and a second fault type: no second knob beat the setpoint; the stuck-fan rule does not catch a stuck supply temperature.
 
 New emulator output goes to `.local/data/`, which is Git-ignored. Notebooks 02 and 03 can replay committed evidence without a running emulator. See [`docs/data-and-setup.md`](docs/data-and-setup.md) before launching BOPTEST.
 
 ## Scope and next validation steps
 
-- Evidence covers one emulator model, two weather scenarios, two seeds, one 14-day episode per arm, and four fixed setpoints.
+- v1 evidence covers one emulator model, two weather scenarios and four fixed setpoints; v2 adds 99 training episodes, 40 weather-window episodes, and 37 court runs (19 + 18), all in the same room.
 - The transfer evaluation is one predeclared case; it is not a confidence interval, reliability guarantee, or population estimate.
 - PCMCI links are candidate observational relationships and may reflect feedback, schedules, or omitted variables.
 - Cooling-plus-fan electricity is not a whole-building energy, carbon, or cost estimate.
-- Before operational use, evaluate more seeds and building models, add occupancy and humidity constraints and actuator dynamics, and validate under supervised real-building safety controls.
+- Before operational use, evaluate other building models and real weather, add occupancy and humidity constraints and actuator dynamics, and validate under supervised real-building safety controls.
 
 ## References
 
