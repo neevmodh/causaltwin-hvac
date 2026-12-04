@@ -1,16 +1,10 @@
-// Evidence explorer: grid, search, filter, sort. Detail drawer, ledger, timeline and compare are separate modules.
-export const idx = await fetch('evidence/v2/evidence_index.json').then(r => r.json());
-export const state = { group: 'all', q: '', sort: 'id', selected: new Set(), open: null };
-export const $ = id => document.getElementById(id);
-export const GROUP_LABEL = { random: 'Random schedule', probe: 'Probe', window: 'Window action', fault: 'Fan fault', court: 'Court run', result: 'Result file' };
-const items = [...idx.items, ...idx.files.map(f => ({ ...f, rows: null }))];
-export const byId = Object.fromEntries(items.map(i => [i.id, i]));
-const bus = new EventTarget(); export const on = (n, f) => bus.addEventListener(n, e => f(e.detail)); export const emit = (n, d) => bus.dispatchEvent(new CustomEvent(n, { detail: d }));
-
+import { idx, state, $, GROUP_LABEL, items, on, emit } from './evidence-core.js';
 // headline stats
 $('evStats').innerHTML = [
   [idx.items.length, 'hashed BOPTEST traces'], [idx.counts.court, 'fresh court runs'], [idx.hash_mismatches, 'hash mismatches at build'], [idx.protocol_before_results_minutes, 'minutes: protocol before results']
 ].map(([n, l]) => `<div class="ev-stat" data-reveal><strong data-count="${n}">0</strong><span>${l}</span></div>`).join('');
+
+window.motionScan && window.motionScan($('evStats'));
 
 // chips
 const chipDefs = [['all', 'All', items.length], ...Object.keys(GROUP_LABEL).map(g => [g, GROUP_LABEL[g], items.filter(i => i.group === g).length])];
@@ -25,7 +19,7 @@ function sorted(list) {
   const k = { peak: i => i.result ? i.result.measured_peak_c : 99, energy: i => i.result ? i.result.extra_kwh : 1e9 }[state.sort];
   return k ? [...list].sort((a, b) => k(a) - k(b)) : [...list].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 }
-export function render() {
+function render() {
   const list = sorted(items.filter(i => (state.group === 'all' || i.group === state.group) && (!state.q || state.q.split(/\s+/).every(t => text(i).includes(t)))));
   $('evCount').textContent = `${list.length} of ${items.length} items`;
   $('evGrid').innerHTML = list.length ? list.map((i, n) => {
@@ -41,6 +35,7 @@ $('evGrid').addEventListener('click', e => {
   if (pick) { e.stopPropagation(); const id = pick.dataset.pick; state.selected.has(id) ? state.selected.delete(id) : state.selected.size < 4 && state.selected.add(id); render(); return; }
   const c = e.target.closest('.ev-card'); if (c) emit('open', c.dataset.id);
 });
+on('render', render);
 render();
 await import('./evidence-drawer.js');
 await import('./evidence-ledger.js');

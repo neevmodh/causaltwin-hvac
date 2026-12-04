@@ -9,4 +9,6 @@ function countUp(el) {
   const tick = now => { const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3); el.textContent = pre + (end * e).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
-document.querySelectorAll('[data-reveal],[data-count]').forEach(el => { if (reduce) { el.classList.add('in'); if (el.dataset.count !== undefined) countUp(el); } else io.observe(el); });
+const seen = new WeakSet();
+window.motionScan = (root = document) => root.querySelectorAll('[data-reveal],[data-count]').forEach(el => { if (seen.has(el)) return; seen.add(el); if (reduce) { el.classList.add('in'); if (el.dataset.count !== undefined) countUp(el); } else io.observe(el); });
+window.motionScan();
