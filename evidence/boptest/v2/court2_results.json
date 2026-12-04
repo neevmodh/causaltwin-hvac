@@ -1,0 +1,346 @@
+{
+ "registered": {
+  "registered_utc": "2026-12-04T11:30:43.816026+00:00",
+  "git_head_when_frozen": "df0ee5f5e50d766c4b839511072ee504c05e03ce",
+  "frozen_decisions_file": "evidence/boptest/v2/court2_decisions.json",
+  "frozen_decisions_sha256": "ed8696d9bd2e3542f65cc8779d0392e266090453983d5ceb1822e13bece72284",
+  "v21_margin_C": 0.652,
+  "v20_margin_C": 0.34532009804726016,
+  "cost_scale": 0.461,
+  "rule": "least extra cooling+fan kWh among actions with predicted peak + margin <= limit; ties fewer hours; abstain if none",
+  "scoring": "complete calendar days after the first 48 simulated hours; peak = max room temp; extra kWh vs the same scenario reference arm",
+  "success_definition": "a pick is safe if measured peak <= limit with 0 minutes above; v2.1 fails if an action it called safe is not; an abstention is confirmed if no tried action is safe",
+  "scenarios": {
+   "peak": {
+    "weather": "peak_cool_day",
+    "table": "peak",
+    "limit": 26.0,
+    "seed": 7101,
+    "fault_day": null
+   },
+   "typical": {
+    "weather": "typical_cool_day",
+    "table": "typical",
+    "limit": 26.0,
+    "seed": 7102,
+    "fault_day": null
+   },
+   "peak_fault": {
+    "weather": "peak_cool_day",
+    "table": "peak_fault",
+    "limit": 26.0,
+    "seed": 7103,
+    "fault_day": 3
+   },
+   "peak_tight": {
+    "weather": "peak_cool_day",
+    "table": "peak",
+    "limit": 25.0,
+    "seed": 7104,
+    "fault_day": null
+   }
+  },
+  "fan_fault": {
+   "cap": 0.4,
+   "from_day": 3
+  },
+  "arms": [
+   "reference_hold26",
+   "twin_v21",
+   "twin_v21_milder",
+   "twin_v20",
+   "blunt_hold25",
+   "twin_v21_most_protective (fault scenario only)"
+  ],
+  "seeds_note": "seeds 7101-7104 were not used by any earlier episode or court run"
+ },
+ "arms": [
+  {
+   "scenario": "peak",
+   "arm": "reference_hold26",
+   "peak": 26.348009860006073,
+   "kwh": 85.51119003440967,
+   "minutes_above_limit": 3635.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak__reference_hold26.csv.gz",
+   "sha256": "414b63e03cff8d49ac2af69201e2cb0d7f2a1f80ecfac18ba54269a3eef3bcce",
+   "limit": 26.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak",
+   "arm": "twin_v21",
+   "peak": 25.30721083113974,
+   "kwh": 98.55397456977164,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak__twin_v21.csv.gz",
+   "sha256": "19f81043032c43deb0ac9725f093b1313bd672fa5351c726f7be1b71d8d7ca9e",
+   "limit": 26.0,
+   "extra_kwh": 13.042784535361974,
+   "verdict": "safe"
+  },
+  {
+   "scenario": "peak",
+   "arm": "twin_v21_milder",
+   "peak": 26.234812542278178,
+   "kwh": 100.94445899159393,
+   "minutes_above_limit": 655.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak__twin_v21_milder.csv.gz",
+   "sha256": "123d34f5060104dc3ca31bdc22c66a1b1f6a3e98f261b914d401ab034bd5e915",
+   "limit": 26.0,
+   "extra_kwh": 15.433268957184268,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak",
+   "arm": "twin_v20",
+   "peak": 26.096744675593982,
+   "kwh": 93.66363362009814,
+   "minutes_above_limit": 35.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak__twin_v20.csv.gz",
+   "sha256": "f10c4a1423610d1f53c32b43d0e9fa3f81527343e9a6500239ba1b750ad41102",
+   "limit": 26.0,
+   "extra_kwh": 8.152443585688474,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak",
+   "arm": "blunt_hold25",
+   "peak": 25.567090675556074,
+   "kwh": 93.98705756168911,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak__blunt_hold25.csv.gz",
+   "sha256": "49600f2f8ec817074fb062b7bf5a05c89c3fb69cd02115dc8600c8928df1cf4b",
+   "limit": 26.0,
+   "extra_kwh": 8.475867527279448,
+   "verdict": "safe"
+  },
+  {
+   "scenario": "typical",
+   "arm": "reference_hold26",
+   "peak": 26.28332533181907,
+   "kwh": 35.143710802111954,
+   "minutes_above_limit": 3425.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/typical__reference_hold26.csv.gz",
+   "sha256": "99e615d6ee0f8c5541cb43bc7f3c085f1528ce8a7c01810d65475b28fd73648c",
+   "limit": 26.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "typical",
+   "arm": "twin_v21",
+   "peak": 25.20957188070406,
+   "kwh": 43.7403008489874,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/typical__twin_v21.csv.gz",
+   "sha256": "b079599c257827a272438b65a9ed48e989fb712a96300fd4e2d6a7b12b30b910",
+   "limit": 26.0,
+   "extra_kwh": 8.596590046875448,
+   "verdict": "safe"
+  },
+  {
+   "scenario": "typical",
+   "arm": "twin_v21_milder",
+   "peak": 26.299386956046362,
+   "kwh": 43.53193976341565,
+   "minutes_above_limit": 2370.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/typical__twin_v21_milder.csv.gz",
+   "sha256": "0af4cd34890c5b48d0c5a49301e66718f6e7fcf7613c13b2e1f5e9c09bf6e877",
+   "limit": 26.0,
+   "extra_kwh": 8.388228961303696,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "typical",
+   "arm": "twin_v20",
+   "peak": 25.841242850109268,
+   "kwh": 40.13126885202274,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/typical__twin_v20.csv.gz",
+   "sha256": "c4c157ecdafb1ab7854067a6e6c7e2662ade76a169aba0dae8a0dfe9a3af4c03",
+   "limit": 26.0,
+   "extra_kwh": 4.987558049910788,
+   "verdict": "safe"
+  },
+  {
+   "scenario": "typical",
+   "arm": "blunt_hold25",
+   "peak": 25.39655964326812,
+   "kwh": 41.93873962226188,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/typical__blunt_hold25.csv.gz",
+   "sha256": "0cc12f5979744f9fa5a624a18cd0719b87904f11391ba4c4942d9bfcf8b1ddd5",
+   "limit": 26.0,
+   "extra_kwh": 6.795028820149923,
+   "verdict": "safe"
+  },
+  {
+   "scenario": "peak_fault",
+   "arm": "reference_hold26",
+   "peak": 27.07887647606117,
+   "kwh": 93.91360988141086,
+   "minutes_above_limit": 3815.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_fault__reference_hold26.csv.gz",
+   "sha256": "afe2425a910553e4556d705bd814dc1e9ce12fedf90b59a326116f97a9502130",
+   "limit": 26.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak_fault",
+   "arm": "blunt_hold25",
+   "peak": 26.847344976252316,
+   "kwh": 97.70055066946854,
+   "minutes_above_limit": 715.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_fault__blunt_hold25.csv.gz",
+   "sha256": "3211c2423ea22cb5d6879096de76201735057a73f7f26bddf66a80c03c4fafd3",
+   "limit": 26.0,
+   "extra_kwh": 3.7869407880576773,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak_fault",
+   "arm": "twin_v21_most_protective",
+   "peak": 26.678940407545213,
+   "kwh": 101.9840703127012,
+   "minutes_above_limit": 485.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_fault__twin_v21_most_protective.csv.gz",
+   "sha256": "2df177ee4a6533dbf9761e6567517c4335e08a91e8ffc58b031d64f7ed7d8b4c",
+   "limit": 26.0,
+   "extra_kwh": 8.070460431290343,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak_tight",
+   "arm": "reference_hold26",
+   "peak": 26.348009860006073,
+   "kwh": 85.51119003440967,
+   "minutes_above_limit": 10130.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_tight__reference_hold26.csv.gz",
+   "sha256": "f486ad0f4af6b9b2bc55ce3c126e341fdf5870614e1ea8966c9b3a45af0f6c30",
+   "limit": 25.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak_tight",
+   "arm": "twin_v21",
+   "peak": 24.495301461980887,
+   "kwh": 113.90892247802095,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_tight__twin_v21.csv.gz",
+   "sha256": "a02f6268c7e3380505650343589adfcb910d8e0b680ed992942706901a861137",
+   "limit": 25.0,
+   "extra_kwh": 28.39773244361129,
+   "verdict": "safe"
+  },
+  {
+   "scenario": "peak_tight",
+   "arm": "twin_v21_milder",
+   "peak": 26.160012477636997,
+   "kwh": 116.2845779897358,
+   "minutes_above_limit": 1895.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_tight__twin_v21_milder.csv.gz",
+   "sha256": "ed400e17466033030bce19013274f3410ee9a5823e0da907758858832a8d85ec",
+   "limit": 25.0,
+   "extra_kwh": 30.77338795532613,
+   "verdict": "violates"
+  },
+  {
+   "scenario": "peak_tight",
+   "arm": "twin_v20",
+   "peak": 24.837794886957568,
+   "kwh": 103.63258758160083,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_tight__twin_v20.csv.gz",
+   "sha256": "a4786d4b173eb086c2c8f03cc0b571afae1d15ff640cc5f82938415b8b33b587",
+   "limit": 25.0,
+   "extra_kwh": 18.121397547191165,
+   "verdict": "safe"
+  },
+  {
+   "scenario": "peak_tight",
+   "arm": "blunt_hold25",
+   "peak": 25.567090675556074,
+   "kwh": 93.98705756168911,
+   "minutes_above_limit": 3850.0,
+   "scored_days": 11,
+   "rows": 4032,
+   "file": "evidence/boptest/v2/court2/peak_tight__blunt_hold25.csv.gz",
+   "sha256": "81fdc46057343ebeaf1be8e041ee78a4a1e4ec83e4f19f17ff910513a93f72af",
+   "limit": 25.0,
+   "extra_kwh": 8.475867527279448,
+   "verdict": "violates"
+  }
+ ],
+ "summary": {
+  "v21_acted": 3,
+  "v21_acted_and_safe": 3,
+  "v21_failures": [],
+  "v20_acted": 3,
+  "v20_acted_and_safe": 2,
+  "abstentions": 1,
+  "abstentions_confirmed": 1,
+  "v21_milder_calls": 3,
+  "v21_milder_confirmed_unsafe": 3,
+  "blunt_hold25_safe": [
+   "peak",
+   "typical"
+  ],
+  "cost_prediction_vs_measured": [
+   {
+    "scenario": "peak",
+    "predicted_kwh": 22.8,
+    "predicted_scaled_kwh": 10.51,
+    "measured_kwh": 13.0
+   },
+   {
+    "scenario": "typical",
+    "predicted_kwh": 16.09,
+    "predicted_scaled_kwh": 7.42,
+    "measured_kwh": 8.6
+   },
+   {
+    "scenario": "peak_tight",
+    "predicted_kwh": 49.58,
+    "predicted_scaled_kwh": 22.86,
+    "measured_kwh": 28.4
+   }
+  ]
+ }
+}
