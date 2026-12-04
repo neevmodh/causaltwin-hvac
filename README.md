@@ -2,6 +2,7 @@
 
 <p align="center">
 <a href="https://neevmodh.github.io/causaltwin-hvac/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-open-F2B705?style=for-the-badge&labelColor=241610"></a>
+<a href="https://youtu.be/1CKbW0VLgV0"><img alt="Demo video" src="https://img.shields.io/badge/demo%20video-3%3A28-C4553A?style=for-the-badge&logo=youtube&labelColor=241610"></a>
 <img alt="Track" src="https://img.shields.io/badge/SNH%202026-AI--01%20CausalTwin-C4553A?style=for-the-badge&labelColor=241610">
 <img alt="Emulator" src="https://img.shields.io/badge/BOPTEST-v0.9.0-5F7F8F?style=for-the-badge&labelColor=241610">
 <img alt="Notebooks" src="https://img.shields.io/badge/code-Jupyter%20notebooks-7D8B5E?style=for-the-badge&labelColor=241610">
