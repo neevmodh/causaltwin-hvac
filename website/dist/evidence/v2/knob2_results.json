@@ -1,0 +1,273 @@
+{
+ "arms": [
+  {
+   "arm": "ref",
+   "peak_C": 26.35,
+   "kWh_cool_fan_heat": 85.6,
+   "supply_airflow_mean_kg_s": 0.1061,
+   "extra_kWh": 0.0,
+   "peak_change_C": 0.0
+  },
+  {
+   "arm": "tsup_285",
+   "peak_C": 26.08,
+   "kWh_cool_fan_heat": 125.8,
+   "supply_airflow_mean_kg_s": 0.1918,
+   "extra_kWh": 40.2,
+   "peak_change_C": -0.27
+  },
+  {
+   "arm": "tsup_288",
+   "peak_C": 26.81,
+   "kWh_cool_fan_heat": 89.5,
+   "supply_airflow_mean_kg_s": 0.132,
+   "extra_kWh": 3.9,
+   "peak_change_C": 0.46
+  },
+  {
+   "arm": "tsup_291",
+   "peak_C": 26.29,
+   "kWh_cool_fan_heat": 87.9,
+   "supply_airflow_mean_kg_s": 0.1179,
+   "extra_kWh": 2.3,
+   "peak_change_C": -0.06
+  },
+  {
+   "arm": "fan_cap_0.7",
+   "peak_C": 26.08,
+   "kWh_cool_fan_heat": 117.5,
+   "supply_airflow_mean_kg_s": 0.385,
+   "extra_kWh": 31.9,
+   "peak_change_C": -0.27
+  },
+  {
+   "arm": "fan_cap_0.5",
+   "peak_C": 26.53,
+   "kWh_cool_fan_heat": 102.9,
+   "supply_airflow_mean_kg_s": 0.275,
+   "extra_kWh": 17.3,
+   "peak_change_C": 0.18
+  },
+  {
+   "arm": "sp25_tsup288",
+   "peak_C": 26.02,
+   "kWh_cool_fan_heat": 97.1,
+   "supply_airflow_mean_kg_s": 0.1451,
+   "extra_kWh": 11.5,
+   "peak_change_C": -0.33
+  },
+  {
+   "arm": "sp25",
+   "peak_C": 25.57,
+   "kWh_cool_fan_heat": 94.1,
+   "supply_airflow_mean_kg_s": 0.1282,
+   "extra_kWh": 8.5,
+   "peak_change_C": -0.78
+  },
+  {
+   "arm": "fault_tsup_stuck",
+   "peak_C": 31.71,
+   "kWh_cool_fan_heat": 121.2,
+   "supply_airflow_mean_kg_s": 0.3796,
+   "extra_kWh": 35.6,
+   "peak_change_C": 5.36
+  },
+  {
+   "arm": "fault_fan_cap",
+   "peak_C": 27.08,
+   "kWh_cool_fan_heat": 97.1,
+   "supply_airflow_mean_kg_s": 0.1847,
+   "extra_kWh": 11.5,
+   "peak_change_C": 0.73
+  }
+ ],
+ "detector_check": {
+  "eps": 0.0006,
+  "stuck_fan_rule_flagged_days": {
+   "ref": [],
+   "tsup_285": [],
+   "tsup_288": [],
+   "tsup_291": [],
+   "fan_cap_0.7": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "fan_cap_0.5": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "sp25_tsup288": [],
+   "sp25": [],
+   "fault_tsup_stuck": [
+    6,
+    7,
+    12
+   ],
+   "fault_fan_cap": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "daily_mean_room_T_minus_ref_first8days": {
+   "ref": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tsup_285": [
+    -4.45,
+    -5.22,
+    -6.33,
+    -5.85,
+    -5.42,
+    -4.93,
+    -4.38,
+    -1.01
+   ],
+   "tsup_288": [
+    -3.37,
+    -2.62,
+    -4.1,
+    -2.87,
+    -1.76,
+    -0.31,
+    -0.05,
+    -0.01
+   ],
+   "tsup_291": [
+    -0.7,
+    -0.58,
+    -0.13,
+    -0.43,
+    -0.06,
+    -0.01,
+    -0.0,
+    0.0
+   ],
+   "fan_cap_0.7": [
+    -0.22,
+    -0.76,
+    -1.66,
+    -0.88,
+    -1.22,
+    -1.22,
+    -1.31,
+    -1.33
+   ],
+   "fan_cap_0.5": [
+    -0.06,
+    -0.57,
+    -1.32,
+    -0.7,
+    -0.98,
+    -0.96,
+    -1.01,
+    -1.01
+   ],
+   "sp25_tsup288": [
+    -3.37,
+    -2.89,
+    -4.23,
+    -3.18,
+    -2.3,
+    -1.08,
+    -0.9,
+    -0.88
+   ],
+   "sp25": [
+    -0.39,
+    -0.65,
+    -0.63,
+    -0.72,
+    -0.8,
+    -0.83,
+    -0.86,
+    -0.87
+   ],
+   "fault_tsup_stuck": [
+    0.0,
+    0.0,
+    0.0,
+    1.39,
+    2.52,
+    3.01,
+    3.39,
+    3.41
+   ],
+   "fault_fan_cap": [
+    0.0,
+    0.0,
+    0.0,
+    -0.39,
+    -0.78,
+    -0.75,
+    -0.69,
+    -0.63
+   ]
+  }
+ },
+ "files": {
+  "ref": {
+   "sha256": "8e8d8305f9deecd778d9823df4afd8b258ef0fdf22bc9311391d5c77c1cd9ded"
+  },
+  "tsup_285": {
+   "sha256": "256f7c9d85a15cfe74757418aaa09470f655b4309b07bc5966c40b229bad6020"
+  },
+  "tsup_288": {
+   "sha256": "b3c1c34db9b91c37150f9463cd83cb4dccbb62608571ad0c0805f5fdf69d136d"
+  },
+  "tsup_291": {
+   "sha256": "5db4d80ca8c58413e311574f5db9bc1360918a61eec6471562d1ae2fb8efedc5"
+  },
+  "fan_cap_0.7": {
+   "sha256": "12f66b15fff20acb1fb67a6c15846086808cce0117e75384c65bc6206da6b2e3"
+  },
+  "fan_cap_0.5": {
+   "sha256": "0f7d755386f7a8c96053c4a0d6e9e22ba9141ea849554026a5f0a9adeee2c981"
+  },
+  "sp25_tsup288": {
+   "sha256": "30329e8b56ede2be2f96f017de637696cb69c1c08fd9103701d1a5b29b2b45be"
+  },
+  "sp25": {
+   "sha256": "0dfa2036008ede55756d1e03fe320795aba277880b3f6a79c2a417de935fe058"
+  },
+  "fault_tsup_stuck": {
+   "sha256": "bd65eb301d904654029cc8ec3928af26c767d6956f5104e5c139a7e642d2f714"
+  },
+  "fault_fan_cap": {
+   "sha256": "2a4aa75e5d0ef07a4fbeb97536d90e0b7d229fed1a78fb350376a3f355192f0a"
+  }
+ }
+}
