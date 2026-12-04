@@ -1,6 +1,8 @@
 // Twin Lab: runs entirely in the browser over twin predictions precomputed by notebooks/09_causal_twin_engine.ipynb.
 // Nothing here is simulated live; the sliders move through the notebook's own table of predictions, safe bounds and costs.
-const $ = id => document.getElementById(id);
+// Null object for elements that are not on the current page, so one script can drive lab, graph and court pages.
+const ghost = new Proxy(function () {}, { get: (_, k) => (k === 'firstChild' ? null : ghost), set: () => true, apply: () => ghost });
+const $ = id => document.getElementById(id) || ghost;
 const fmt = (v, d = 1) => Number(v).toFixed(d);
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs = {}, parent) => {
