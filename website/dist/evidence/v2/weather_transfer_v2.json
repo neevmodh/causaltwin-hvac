@@ -1,0 +1,85 @@
+{
+ "design": "train on original two weather periods (old) vs the same plus windows 0-3 (new); score on windows 4-7 never used for fitting or calibration",
+ "windows": {
+  "train": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "test": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "start_days": {
+   "0": 164,
+   "5": 178,
+   "10": 192,
+   "15": 206,
+   "20": 220,
+   "25": 234,
+   "30": 248,
+   "35": 264
+  }
+ },
+ "episodes_per_window": 5,
+ "margin_C": 0.345,
+ "peak_energy_coverage": {
+  "old": {
+   "daily_peak_mae_C": 0.176,
+   "energy_rel_error": 0.229,
+   "day_coverage_of_margin": 0.859,
+   "bias_C": 0.126,
+   "per_window_energy_rel_error": {
+    "4": 0.176,
+    "5": 0.35,
+    "6": 0.187,
+    "7": 0.203
+   }
+  },
+  "new": {
+   "daily_peak_mae_C": 0.214,
+   "energy_rel_error": 0.221,
+   "day_coverage_of_margin": 0.814,
+   "bias_C": 0.202,
+   "per_window_energy_rel_error": {
+    "4": 0.117,
+    "5": 0.26,
+    "6": 0.241,
+    "7": 0.268
+   }
+  }
+ },
+ "effect_of_lowering_setpoint": {
+  "old": {
+   "peak_effect_rmse_C": 0.315,
+   "peak_effect_sign_accuracy": 1.0,
+   "energy_effect_rmse_kwh": 13.64,
+   "energy_effect_sign_accuracy": 1.0,
+   "mean_measured_dpeak_C": -1.24,
+   "mean_measured_dkwh": 15.09,
+   "contrasts": 8
+  },
+  "new": {
+   "peak_effect_rmse_C": 0.278,
+   "peak_effect_sign_accuracy": 1.0,
+   "energy_effect_rmse_kwh": 8.01,
+   "energy_effect_sign_accuracy": 1.0,
+   "mean_measured_dpeak_C": -1.24,
+   "mean_measured_dkwh": 15.09,
+   "contrasts": 8
+  }
+ },
+ "notebook09_two_scenario_leave_one_out": {
+  "train_peak_test_typical": {
+   "peak_mae_C": 0.038,
+   "kwh_mean_rel_err": 1.875
+  },
+  "train_typical_test_peak": {
+   "peak_mae_C": 0.378,
+   "kwh_mean_rel_err": 0.685
+  }
+ }
+}
