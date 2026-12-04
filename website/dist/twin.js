@@ -263,15 +263,20 @@ function drawCourt() {
 const scnAvail = Object.keys(model.scenarios);
 document.querySelectorAll('[data-scn]').forEach(b => { b.hidden = !scnAvail.includes(b.dataset.scn); });
 document.querySelectorAll('[data-gv]').forEach(b => b.addEventListener('click', () => { graphVersion = Number(b.dataset.gv); drawGraph(); }));
-const SHIPPED_MARGIN = model.margin_C, WIDE_MARGIN = 0.571;   // 0.571: margin that gives 90% coverage on the original held-out episodes (notebook 15)
-function applyMargin(m) {
+const v21 = await fetch('evidence/v2/twin_v21_calibration.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+const SHIPPED_MARGIN = model.margin_C;                        // v2.0, as frozen for court 1
+const V21_MARGIN = v21 ? v21.margin_group_conditional.summary.final_group_margin_C : SHIPPED_MARGIN;
+const V21_K = v21 ? v21.cost_scale.k_fitted_on_windows_0_3 : 1;
+for (const t of Object.values(model.scenarios)) for (const a of t.actions) a[6] = a[5];   // keep the unscaled electricity prediction
+function applyMargin(m, k) {
   for (const t of Object.values(model.scenarios)) {
     t.baseline.peak_upper = Math.round((t.baseline.peak_pred + m) * 1000) / 1000;
-    for (const a of t.actions) a[4] = Math.round((a[3] + m) * 1000) / 1000;
+    for (const a of t.actions) { a[4] = Math.round((a[3] + m) * 1000) / 1000; a[5] = Math.round(a[6] * k * 100) / 100; }
   }
   model.margin_C = m; $('twMargin').textContent = `${fmt(m, 2)}°C`;
 }
-$('twMarginSel').addEventListener('change', e => { applyMargin(e.target.value === 'wide' ? WIDE_MARGIN : SHIPPED_MARGIN); render(); });
+$('twMarginSel').addEventListener('change', e => { applyMargin(e.target.value === 'v21' ? V21_MARGIN : SHIPPED_MARGIN, e.target.value === 'v21' ? V21_K : 1); indexCache.__reset && indexCache.__reset(); render(); });
+applyMargin(V21_MARGIN, V21_K); $('twMarginSel').value = 'v21';
 $('twMargin').textContent = `${fmt(model.margin_C, 2)}°C`;
 bind(); render(); drawGraph(); drawConfound(); drawCourt();
 document.body.classList.remove('loading');

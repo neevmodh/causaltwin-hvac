@@ -9,6 +9,7 @@
   "window": "Daily-window action probe (training / calibration / test)",
   "fault": "Fan forced to 40% from day 3 (fault data)",
   "weather": "New-weather window (transfer test, notebooks 13 and 14)",
+  "court2": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
   "posthoc": "Post-hoc run: wider-margin pick, same seed as the court (not pre-registered)",
   "court": "Pre-registered court run (verification only)"
  },
@@ -18,6 +19,7 @@
   "window": 52,
   "fault": 12,
   "weather": 40,
+  "court2": 18,
   "posthoc": 3,
   "court": 19
  },
@@ -51,6 +53,20 @@
    "date": "2026-12-04T14:39:47+05:30",
    "subject": "Add BOPTEST Court verification traces and results (20 fresh executions)",
    "url": "https://github.com/neevmodh/causaltwin-hvac/commit/e45f1e9"
+  },
+  {
+   "label": "Court 2 protocol committed (twin v2.1)",
+   "hash": "25150f1",
+   "date": "2026-12-04T17:00:49+05:30",
+   "subject": "Court 2: freeze twin v2.1 decisions and protocol on fresh seeds 7101-7104 before any run",
+   "url": "https://github.com/neevmodh/causaltwin-hvac/commit/25150f1"
+  },
+  {
+   "label": "Court 2 results committed",
+   "hash": "15adac1",
+   "date": "2026-12-04T17:07:50+05:30",
+   "subject": "Court 2 results: twin v2.1 safe in 3 of 3 actions, abstention confirmed, v2.0 pick 2 of 3",
+   "url": "https://github.com/neevmodh/causaltwin-hvac/commit/15adac1"
   }
  ],
  "files": [
@@ -109,6 +125,42 @@
    "note": "Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11)."
   },
   {
+   "id": "twin_v21_calibration.json",
+   "group": "result",
+   "title": "Twin v2.1 calibration",
+   "path": "evidence/boptest/v2/twin_v21_calibration.json",
+   "bytes": 6326,
+   "sha256": "b3b60c55b36a5407310c4d17b6b236a82b32b4f45ef2a38d5e2a36b28f92dfeb",
+   "note": "Group-conditional margin, cost scale and the stuck-fan detector, each scored on data it never saw (notebook 17)."
+  },
+  {
+   "id": "court2_protocol.json",
+   "group": "result",
+   "title": "Court 2 protocol",
+   "path": "evidence/boptest/v2/court2_protocol.json",
+   "bytes": 1664,
+   "sha256": "cb2350280388847312814bd2d97305d7fe3afa604562e3d86d33d43de9734b08",
+   "note": "Margin, rule, scenarios and the SHA-256 of the frozen v2.1 decisions. Committed before any court-2 run."
+  },
+  {
+   "id": "court2_decisions.json",
+   "group": "result",
+   "title": "Court 2 frozen decisions",
+   "path": "evidence/boptest/v2/court2_decisions.json",
+   "bytes": 3463,
+   "sha256": "ed8696d9bd2e3542f65cc8779d0392e266090453983d5ceb1822e13bece72284",
+   "note": "What twin v2.1 and v2.0 would each do in every scenario, frozen before the runs."
+  },
+  {
+   "id": "court2_results.json",
+   "group": "result",
+   "title": "Court 2 results",
+   "path": "evidence/boptest/v2/court2_results.json",
+   "bytes": 10010,
+   "sha256": "96709f8243eb1f62cd1366f2cd799e807b729936fc966cd300e2e9d38c2c7b5f",
+   "note": "Measured peaks, minutes above limit, energy and verdict for every court-2 arm (notebook 18)."
+  },
+  {
    "id": "margin_recalibration.json",
    "group": "result",
    "title": "Margin recalibration",
@@ -140,8 +192,8 @@
    "group": "result",
    "title": "Streaming monitor replay",
    "path": "evidence/boptest/v2/stream_replay.json",
-   "bytes": 42943,
-   "sha256": "8e1387c964e902ae5289a97a0a4bfe91d0f96124e9316f438eb2ed00b791ea8d",
+   "bytes": 52331,
+   "sha256": "b9441a92748f9b3f1de6dbb5b56f6168a998a45ed763712f15fbe10347f63459",
    "note": "Day-by-day CUSUM, model in use and predicted vs measured peak for 23 streams (notebook 12)."
   },
   {
@@ -3050,6 +3102,402 @@
     "extra_kwh": 28.4,
     "limit_c": 25,
     "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__peak__reference_hold26",
+   "group": "court2",
+   "title": "court 2 · peak · reference_hold26",
+   "path": "evidence/boptest/v2/court2/peak__reference_hold26.csv.gz",
+   "bytes": 95661,
+   "rows": 4032,
+   "scenario": "peak",
+   "seed": null,
+   "manifest_sha256": "414b63e03cff8d49ac2af69201e2cb0d7f2a1f80ecfac18ba54269a3eef3bcce",
+   "sha256": "414b63e03cff8d49ac2af69201e2cb0d7f2a1f80ecfac18ba54269a3eef3bcce",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.348,
+    "minutes_above_limit": 3635,
+    "extra_kwh": 0,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak__twin_v21",
+   "group": "court2",
+   "title": "court 2 · peak · twin_v21",
+   "path": "evidence/boptest/v2/court2/peak__twin_v21.csv.gz",
+   "bytes": 97648,
+   "rows": 4032,
+   "scenario": "peak",
+   "seed": null,
+   "manifest_sha256": "19f81043032c43deb0ac9725f093b1313bd672fa5351c726f7be1b71d8d7ca9e",
+   "sha256": "19f81043032c43deb0ac9725f093b1313bd672fa5351c726f7be1b71d8d7ca9e",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 25.307,
+    "minutes_above_limit": 0,
+    "extra_kwh": 13.04,
+    "limit_c": 26,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__peak__twin_v21_milder",
+   "group": "court2",
+   "title": "court 2 · peak · twin_v21_milder",
+   "path": "evidence/boptest/v2/court2/peak__twin_v21_milder.csv.gz",
+   "bytes": 98893,
+   "rows": 4032,
+   "scenario": "peak",
+   "seed": null,
+   "manifest_sha256": "123d34f5060104dc3ca31bdc22c66a1b1f6a3e98f261b914d401ab034bd5e915",
+   "sha256": "123d34f5060104dc3ca31bdc22c66a1b1f6a3e98f261b914d401ab034bd5e915",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.235,
+    "minutes_above_limit": 655,
+    "extra_kwh": 15.43,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak__twin_v20",
+   "group": "court2",
+   "title": "court 2 · peak · twin_v20",
+   "path": "evidence/boptest/v2/court2/peak__twin_v20.csv.gz",
+   "bytes": 95993,
+   "rows": 4032,
+   "scenario": "peak",
+   "seed": null,
+   "manifest_sha256": "f10c4a1423610d1f53c32b43d0e9fa3f81527343e9a6500239ba1b750ad41102",
+   "sha256": "f10c4a1423610d1f53c32b43d0e9fa3f81527343e9a6500239ba1b750ad41102",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.097,
+    "minutes_above_limit": 35,
+    "extra_kwh": 8.15,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak__blunt_hold25",
+   "group": "court2",
+   "title": "court 2 · peak · blunt_hold25",
+   "path": "evidence/boptest/v2/court2/peak__blunt_hold25.csv.gz",
+   "bytes": 97576,
+   "rows": 4032,
+   "scenario": "peak",
+   "seed": null,
+   "manifest_sha256": "49600f2f8ec817074fb062b7bf5a05c89c3fb69cd02115dc8600c8928df1cf4b",
+   "sha256": "49600f2f8ec817074fb062b7bf5a05c89c3fb69cd02115dc8600c8928df1cf4b",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 25.567,
+    "minutes_above_limit": 0,
+    "extra_kwh": 8.48,
+    "limit_c": 26,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__typical__reference_hold26",
+   "group": "court2",
+   "title": "court 2 · typical · reference_hold26",
+   "path": "evidence/boptest/v2/court2/typical__reference_hold26.csv.gz",
+   "bytes": 94275,
+   "rows": 4032,
+   "scenario": "typical",
+   "seed": null,
+   "manifest_sha256": "99e615d6ee0f8c5541cb43bc7f3c085f1528ce8a7c01810d65475b28fd73648c",
+   "sha256": "99e615d6ee0f8c5541cb43bc7f3c085f1528ce8a7c01810d65475b28fd73648c",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.283,
+    "minutes_above_limit": 3425,
+    "extra_kwh": 0,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__typical__twin_v21",
+   "group": "court2",
+   "title": "court 2 · typical · twin_v21",
+   "path": "evidence/boptest/v2/court2/typical__twin_v21.csv.gz",
+   "bytes": 97345,
+   "rows": 4032,
+   "scenario": "typical",
+   "seed": null,
+   "manifest_sha256": "b079599c257827a272438b65a9ed48e989fb712a96300fd4e2d6a7b12b30b910",
+   "sha256": "b079599c257827a272438b65a9ed48e989fb712a96300fd4e2d6a7b12b30b910",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 25.21,
+    "minutes_above_limit": 0,
+    "extra_kwh": 8.6,
+    "limit_c": 26,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__typical__twin_v21_milder",
+   "group": "court2",
+   "title": "court 2 · typical · twin_v21_milder",
+   "path": "evidence/boptest/v2/court2/typical__twin_v21_milder.csv.gz",
+   "bytes": 92166,
+   "rows": 4032,
+   "scenario": "typical",
+   "seed": null,
+   "manifest_sha256": "0af4cd34890c5b48d0c5a49301e66718f6e7fcf7613c13b2e1f5e9c09bf6e877",
+   "sha256": "0af4cd34890c5b48d0c5a49301e66718f6e7fcf7613c13b2e1f5e9c09bf6e877",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.299,
+    "minutes_above_limit": 2370,
+    "extra_kwh": 8.39,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__typical__twin_v20",
+   "group": "court2",
+   "title": "court 2 · typical · twin_v20",
+   "path": "evidence/boptest/v2/court2/typical__twin_v20.csv.gz",
+   "bytes": 95559,
+   "rows": 4032,
+   "scenario": "typical",
+   "seed": null,
+   "manifest_sha256": "c4c157ecdafb1ab7854067a6e6c7e2662ade76a169aba0dae8a0dfe9a3af4c03",
+   "sha256": "c4c157ecdafb1ab7854067a6e6c7e2662ade76a169aba0dae8a0dfe9a3af4c03",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 25.841,
+    "minutes_above_limit": 0,
+    "extra_kwh": 4.99,
+    "limit_c": 26,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__typical__blunt_hold25",
+   "group": "court2",
+   "title": "court 2 · typical · blunt_hold25",
+   "path": "evidence/boptest/v2/court2/typical__blunt_hold25.csv.gz",
+   "bytes": 96742,
+   "rows": 4032,
+   "scenario": "typical",
+   "seed": null,
+   "manifest_sha256": "0cc12f5979744f9fa5a624a18cd0719b87904f11391ba4c4942d9bfcf8b1ddd5",
+   "sha256": "0cc12f5979744f9fa5a624a18cd0719b87904f11391ba4c4942d9bfcf8b1ddd5",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 25.397,
+    "minutes_above_limit": 0,
+    "extra_kwh": 6.8,
+    "limit_c": 26,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__peak_fault__reference_hold26",
+   "group": "court2",
+   "title": "court 2 · peak_fault · reference_hold26",
+   "path": "evidence/boptest/v2/court2/peak_fault__reference_hold26.csv.gz",
+   "bytes": 90231,
+   "rows": 4032,
+   "scenario": "peak_fault",
+   "seed": null,
+   "manifest_sha256": "afe2425a910553e4556d705bd814dc1e9ce12fedf90b59a326116f97a9502130",
+   "sha256": "afe2425a910553e4556d705bd814dc1e9ce12fedf90b59a326116f97a9502130",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 27.079,
+    "minutes_above_limit": 3815,
+    "extra_kwh": 0,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak_fault__blunt_hold25",
+   "group": "court2",
+   "title": "court 2 · peak_fault · blunt_hold25",
+   "path": "evidence/boptest/v2/court2/peak_fault__blunt_hold25.csv.gz",
+   "bytes": 90680,
+   "rows": 4032,
+   "scenario": "peak_fault",
+   "seed": null,
+   "manifest_sha256": "3211c2423ea22cb5d6879096de76201735057a73f7f26bddf66a80c03c4fafd3",
+   "sha256": "3211c2423ea22cb5d6879096de76201735057a73f7f26bddf66a80c03c4fafd3",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.847,
+    "minutes_above_limit": 715,
+    "extra_kwh": 3.79,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak_fault__twin_v21_most_protective",
+   "group": "court2",
+   "title": "court 2 · peak_fault · twin_v21_most_protective",
+   "path": "evidence/boptest/v2/court2/peak_fault__twin_v21_most_protective.csv.gz",
+   "bytes": 90118,
+   "rows": 4032,
+   "scenario": "peak_fault",
+   "seed": null,
+   "manifest_sha256": "2df177ee4a6533dbf9761e6567517c4335e08a91e8ffc58b031d64f7ed7d8b4c",
+   "sha256": "2df177ee4a6533dbf9761e6567517c4335e08a91e8ffc58b031d64f7ed7d8b4c",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.679,
+    "minutes_above_limit": 485,
+    "extra_kwh": 8.07,
+    "limit_c": 26,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak_tight__reference_hold26",
+   "group": "court2",
+   "title": "court 2 · peak_tight · reference_hold26",
+   "path": "evidence/boptest/v2/court2/peak_tight__reference_hold26.csv.gz",
+   "bytes": 95726,
+   "rows": 4032,
+   "scenario": "peak_tight",
+   "seed": null,
+   "manifest_sha256": "f486ad0f4af6b9b2bc55ce3c126e341fdf5870614e1ea8966c9b3a45af0f6c30",
+   "sha256": "f486ad0f4af6b9b2bc55ce3c126e341fdf5870614e1ea8966c9b3a45af0f6c30",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.348,
+    "minutes_above_limit": 10130,
+    "extra_kwh": 0,
+    "limit_c": 25,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak_tight__twin_v21",
+   "group": "court2",
+   "title": "court 2 · peak_tight · twin_v21",
+   "path": "evidence/boptest/v2/court2/peak_tight__twin_v21.csv.gz",
+   "bytes": 99949,
+   "rows": 4032,
+   "scenario": "peak_tight",
+   "seed": null,
+   "manifest_sha256": "a02f6268c7e3380505650343589adfcb910d8e0b680ed992942706901a861137",
+   "sha256": "a02f6268c7e3380505650343589adfcb910d8e0b680ed992942706901a861137",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 24.495,
+    "minutes_above_limit": 0,
+    "extra_kwh": 28.4,
+    "limit_c": 25,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__peak_tight__twin_v21_milder",
+   "group": "court2",
+   "title": "court 2 · peak_tight · twin_v21_milder",
+   "path": "evidence/boptest/v2/court2/peak_tight__twin_v21_milder.csv.gz",
+   "bytes": 85677,
+   "rows": 4032,
+   "scenario": "peak_tight",
+   "seed": null,
+   "manifest_sha256": "ed400e17466033030bce19013274f3410ee9a5823e0da907758858832a8d85ec",
+   "sha256": "ed400e17466033030bce19013274f3410ee9a5823e0da907758858832a8d85ec",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 26.16,
+    "minutes_above_limit": 1895,
+    "extra_kwh": 30.77,
+    "limit_c": 25,
+    "verdict": "violates"
+   }
+  },
+  {
+   "id": "court2__peak_tight__twin_v20",
+   "group": "court2",
+   "title": "court 2 · peak_tight · twin_v20",
+   "path": "evidence/boptest/v2/court2/peak_tight__twin_v20.csv.gz",
+   "bytes": 99274,
+   "rows": 4032,
+   "scenario": "peak_tight",
+   "seed": null,
+   "manifest_sha256": "a4786d4b173eb086c2c8f03cc0b571afae1d15ff640cc5f82938415b8b33b587",
+   "sha256": "a4786d4b173eb086c2c8f03cc0b571afae1d15ff640cc5f82938415b8b33b587",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 24.838,
+    "minutes_above_limit": 0,
+    "extra_kwh": 18.12,
+    "limit_c": 25,
+    "verdict": "safe"
+   }
+  },
+  {
+   "id": "court2__peak_tight__blunt_hold25",
+   "group": "court2",
+   "title": "court 2 · peak_tight · blunt_hold25",
+   "path": "evidence/boptest/v2/court2/peak_tight__blunt_hold25.csv.gz",
+   "bytes": 97713,
+   "rows": 4032,
+   "scenario": "peak_tight",
+   "seed": null,
+   "manifest_sha256": "81fdc46057343ebeaf1be8e041ee78a4a1e4ec83e4f19f17ff910513a93f72af",
+   "sha256": "81fdc46057343ebeaf1be8e041ee78a4a1e4ec83e4f19f17ff910513a93f72af",
+   "window": null,
+   "fan_fault_day": null,
+   "note": "Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)",
+   "result": {
+    "measured_peak_c": 25.567,
+    "minutes_above_limit": 3850,
+    "extra_kwh": 8.48,
+    "limit_c": 25,
+    "verdict": "violates"
    }
   }
  ]

@@ -18,6 +18,7 @@ const GROUP_TEXT = {
   random: 'Randomized setpoint schedule (training)', probe: 'Randomized probe schedule (training / calibration / test)',
   window: 'Daily-window action probe (training / calibration / test)', fault: 'Fan forced to 40% from day 3 (fault data)',
   weather: 'New-weather window (transfer test, notebooks 13 and 14)',
+  court2: 'Court 2: pre-registered re-test of twin v2.1 (unseen actions, same weather)',
   posthoc: 'Post-hoc run: wider-margin pick, same seed as the court (not pre-registered)',
   court: 'Pre-registered court run (verification only)'
 };
@@ -52,6 +53,13 @@ for (const f of ph.files) {
     manifest_sha256: f.sha256, sha256: actual, window: null, fan_fault_day: null, note: GROUP_TEXT.posthoc,
     result: { measured_peak_c: r.wider_pick_peak_C, minutes_above_limit: r.wider_pick_minutes_over, extra_kwh: r.wider_pick_extra_kwh, limit_c: r.limit_C, verdict: r.wider_verdict } });
 }
+const court2 = json(resolve(v2, 'court2_results.json'));
+for (const a of court2.arms) {
+  const rel = a.file, file = resolve(root, rel), actual = sha(file); if (actual !== a.sha256) { mismatches++; console.error('HASH MISMATCH', rel); }
+  items.push({ id: `court2__${a.scenario}__${a.arm}`, group: 'court2', title: `court 2 · ${a.scenario} · ${a.arm}`, path: rel, bytes: statSync(file).size, rows: a.rows, scenario: a.scenario, seed: null,
+    manifest_sha256: a.sha256, sha256: actual, window: null, fan_fault_day: null, note: GROUP_TEXT.court2,
+    result: { measured_peak_c: +a.peak.toFixed(3), minutes_above_limit: a.minutes_above_limit, extra_kwh: +a.extra_kwh.toFixed(2), limit_c: a.limit, verdict: a.verdict } });
+}
 const FILES = [
   ['court_protocol.json', 'Court protocol', 'Limits, search space and the SHA-256 of the frozen predictions. Committed before any verification run.'],
   ['court_decisions.json', 'Frozen decisions', 'What the twin chose in each scenario before verification.'],
@@ -59,6 +67,10 @@ const FILES = [
   ['engine_results.json', 'Engine metrics', 'Closed-loop IV estimate, calibration, held-out arms, baselines, drift detection, re-learning.'],
   ['graph_versions_v2.json', 'Causal graph versions', 'PCMCI+ edges with strength and bootstrap stability for the healthy and the faulty plant.'],
   ['probability_calibration.json', 'Failure-probability calibration', 'Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11).'],
+  ['twin_v21_calibration.json', 'Twin v2.1 calibration', 'Group-conditional margin, cost scale and the stuck-fan detector, each scored on data it never saw (notebook 17).'],
+  ['court2_protocol.json', 'Court 2 protocol', 'Margin, rule, scenarios and the SHA-256 of the frozen v2.1 decisions. Committed before any court-2 run.'],
+  ['court2_decisions.json', 'Court 2 frozen decisions', 'What twin v2.1 and v2.0 would each do in every scenario, frozen before the runs.'],
+  ['court2_results.json', 'Court 2 results', 'Measured peaks, minutes above limit, energy and verdict for every court-2 arm (notebook 18).'],
   ['margin_recalibration.json', 'Margin recalibration', 'Margin needed for 90% coverage on held-out episodes and what it would change in the recommendations (notebook 15).'],
   ['posthoc_results.json', 'Post-hoc wider-margin runs', 'Wider-margin picks executed on the court seeds. Not pre-registered (notebook 16).'],
   ['weather_transfer_v2.json', 'Weather transfer test', 'Old vs refit twin on eight unseen summer windows: peak, energy, coverage and effect of lowering the setpoint (notebook 14).'],
@@ -73,7 +85,9 @@ const timeline = [
   ['Experiments collected', first('evidence/boptest/v2/run_manifest_windows_ext.json')],
   ['Engine run, frozen predictions written', first('evidence/boptest/v2/twin_predictions_frozen.json')],
   ['Court protocol and decisions committed', first('evidence/boptest/v2/court_protocol.json')],
-  ['Verification results committed', first('evidence/boptest/v2/court_results.json')]
+  ['Verification results committed', first('evidence/boptest/v2/court_results.json')],
+  ['Court 2 protocol committed (twin v2.1)', first('evidence/boptest/v2/court2_protocol.json')],
+  ['Court 2 results committed', first('evidence/boptest/v2/court2_results.json')]
 ].filter(([, c]) => c).map(([label, c]) => ({ label, ...c, url: `https://github.com/${REPO}/commit/${c.hash}` }));
 const protoAt = Date.parse(timeline.find(t => t.label.startsWith('Court protocol'))?.date), resultsAt = Date.parse(timeline.find(t => t.label.startsWith('Verification'))?.date);
 const gapMin = Math.round((resultsAt - protoAt) / 60000);
