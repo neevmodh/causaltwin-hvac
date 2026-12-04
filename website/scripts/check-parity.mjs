@@ -17,4 +17,11 @@ for (const [name, [scn, limit]] of Object.entries(cases)) {
   console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}: frozen=${want.decision}${want.best ? ` ${want.best.setpoint_C}C/${want.best.duration_h}h@${want.best.start_hour}` : ''} browser=${got.decision}${got.best ? ` ${got.best[0]}C/${got.best[2]}h@${got.best[1]}` : ''}`);
   if (!ok) bad++;
 }
+// failure probability: same empirical-CDF function as notebook 11, compared with the notebook's own court table
+const calib = JSON.parse(readFileSync(new URL('../dist/evidence/v2/probability_calibration.json', import.meta.url), 'utf8'));
+const pExceed = (peak, limit) => { const r = calib.residuals_sorted, x = limit - peak; let lo = 0, hi = r.length; while (lo < hi) { const m = (lo + hi) >> 1; r[m] <= x ? (lo = m + 1) : (hi = m); } return 1 - (lo + 1) / (r.length + 2); };
+for (const row of calib.court_actions) {
+  const got = Math.round(pExceed(row.predicted_peak_C, row.limit_C) * 1000) / 1000, ok = Math.abs(got - row.P_fail_action) < 0.0006;
+  console.log(`${ok ? 'OK  ' : 'FAIL'} P(fail) ${row.scenario}/${row.arm}: notebook=${row.P_fail_action} browser=${got}`); if (!ok) bad++;
+}
 process.exit(bad ? 1 : 0);

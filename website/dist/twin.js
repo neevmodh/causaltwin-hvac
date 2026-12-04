@@ -25,6 +25,15 @@ try {
 }
 const court = await fetch('evidence/v2/court.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
 
+const calib = await fetch('evidence/v2/probability_calibration.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+// P(worst day exceeds limit) = 1 - F(limit - predicted peak), F = empirical CDF of the 176 calibration residuals (notebook 11). Same function as the notebook.
+const pExceed = (peak, limit) => {
+  if (!calib) return null;
+  const r = calib.residuals_sorted; let lo = 0, hi = r.length; const x = limit - peak;
+  while (lo < hi) { const m = (lo + hi) >> 1; r[m] <= x ? (lo = m + 1) : (hi = m); }
+  return 1 - (lo + 1) / (r.length + 2);
+};
+const pct = p => (p < 0.005 ? '<1%' : p > 0.995 ? '>99%' : `${Math.round(p * 100)}%`);
 const SCN_LABEL = { peak: 'Peak cooling day', typical: 'Typical cooling day', peak_fault: 'Peak day + fan fault' };
 const playback = { hour: null, raf: 0 };
 const state = { scn: 'peak', limit: 26.0, sp: 25.0, h0: 8, dur: 14 };
@@ -74,7 +83,9 @@ function explanation(res) {
     return `Abstain: no tested action keeps the peak within ${fmt(state.limit)}°C at ${Math.round(model.confidence * 100)}% confidence. The most protective one (${fmt(lo[0], 2)}°C for ${lo[2]} h from ${hh(lo[1])}) still has a safe bound of ${fmt(lo[4], 2)}°C. Relax the limit or add capacity.`;
   }
   const x = res.best; const alt = nearestUnsafeCheaper(state.scn, state.limit, x.extra);
+  const px = pExceed(x.peak, state.limit), pbase = pExceed(b.peak_pred, state.limit);
   let txt = `Holding 26°C is predicted to peak at ${fmt(b.peak_pred, 2)}°C, above the ${fmt(state.limit)}°C limit. Lowering the setpoint to ${fmt(x.s, 2)}°C for ${x.dur} h from ${hh(x.h0)} each day brings the predicted peak to ${fmt(x.peak, 2)}°C (safe bound ${fmt(x.upper, 2)}°C) for ${x.extra >= 0 ? '+' : ''}${fmt(x.extra, 1)} kWh of cooling and fan electricity.`;
+  if (px != null) txt += ` Estimated chance the worst day exceeds the limit: ${pct(px)}, down from ${pct(pbase)} (calibrated on held-out days; a single run can still land in the tail).`;
   if (alt) txt += ` The nearest cheaper alternative (${fmt(alt.s, 2)}°C for ${alt.dur} h from ${hh(alt.h0)}, ${alt.extra >= 0 ? '+' : ''}${fmt(alt.extra, 1)} kWh) is not safe: its bound is ${fmt(alt.upper, 2)}°C.`;
   return txt;
 }
@@ -130,6 +141,9 @@ function renderReadout() {
   $('twPeak').textContent = cur ? `${fmt(cur.peak, 2)}°C` : '—';
   $('twUpper').textContent = cur ? `${fmt(cur.upper, 2)}°C` : '—';
   $('twExtra').textContent = cur ? `${cur.extra >= 0 ? '+' : ''}${fmt(cur.extra, 1)} kWh` : '—';
+  const pc = cur ? pExceed(cur.peak, state.limit) : null, pb = pExceed(b.peak_pred, state.limit);
+  $('twProb').textContent = pc == null ? '—' : pct(pc);
+  $('twProbSub').textContent = pc == null ? '' : `vs ${pct(pb)} holding 26°C`;
   const badge = $('twSafe'); badge.textContent = cur ? (safe ? 'SAFE AT THIS LIMIT' : 'NOT SAFE AT THIS LIMIT') : 'OUTSIDE TESTED GRID'; badge.className = `badge ${cur && safe ? '' : 'tw-bad'}`;
   $('twBase').textContent = `Holding 26°C: predicted peak ${fmt(b.peak_pred, 2)}°C, safe bound ${fmt(b.peak_upper, 2)}°C.`;
   $('twWindowText').textContent = `${fmt(state.sp, 2)}°C from ${hh(state.h0)} for ${state.dur} h`;

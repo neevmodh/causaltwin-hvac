@@ -96,6 +96,15 @@
    "note": "PCMCI+ edges with strength and bootstrap stability for the healthy and the faulty plant."
   },
   {
+   "id": "probability_calibration.json",
+   "group": "result",
+   "title": "Failure-probability calibration",
+   "path": "evidence/boptest/v2/probability_calibration.json",
+   "bytes": 7514,
+   "sha256": "68f91c0cb09dfa5e2b242f8befc1360c84adbdc3827c5cd285b6c2d3070784db",
+   "note": "Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11)."
+  },
+  {
    "id": "twin_predictions_frozen.json",
    "group": "result",
    "title": "Frozen predictions",

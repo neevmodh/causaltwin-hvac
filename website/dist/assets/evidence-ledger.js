@@ -2,7 +2,10 @@
 import { $, emit } from './evidence-core.js';
 const [eng, court] = await Promise.all(['engine_results.json', 'court_results.json'].map(f => fetch('evidence/v2/' + f).then(r => r.json())));
 const e = eng.results, s = court.summary, pct = v => `${Math.round(v * 100)}%`, f = (v, d = 2) => Number(v).toFixed(d);
+const pc = await fetch('evidence/v2/probability_calibration.json').then(r => r.json());
 const CLAIMS = [
+  ['Failure probability, held-out calibration error (ECE)', f(pc.day_level_held_out.all_held_out.ece, 3), 'probability_calibration.json', 'day_level_held_out.all_held_out.ece', 'probability_calibration.json'],
+  ['Failure probability, Brier skill vs base rate', f(pc.day_level_held_out.all_held_out.brier_skill), 'probability_calibration.json', 'day_level_held_out.all_held_out.brier_skill', 'probability_calibration.json'],
   ['Closed loop biases naive regression', `${f(e.closed_loop_confound.ols_estimate)} naive vs ${f(e.closed_loop_confound.iv_estimate)} IV`, 'engine_results.json', 'results.closed_loop_confound', 'engine_results.json'],
   ['Cooling energy correlates with peak on the native controller', `+${f(e.closed_loop_confound.native_day_corr_cooling_kwh_vs_peak)}`, 'engine_results.json', 'results.closed_loop_confound.native_day_corr_cooling_kwh_vs_peak', 'engine_results.json'],
   ['Conformal safety margin', `${f(e.calibration.peak_margin_C)} °C`, 'engine_results.json', 'results.calibration.peak_margin_C', 'engine_results.json'],
