@@ -197,8 +197,8 @@ function drawCourt() {
   if (!court) { $('twCourt').hidden = true; return; }
   $('twCourtMeta').textContent = court.protocol_note || '';
   host.replaceChildren(...court.rows.map(r => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${r.scenario}</td><td>${r.arm}</td><td>${r.action}</td><td>${r.predicted_peak == null ? '—' : fmt(r.predicted_peak, 2) + '°C'}</td><td>${fmt(r.measured_peak, 2)}°C</td><td>${Math.round(r.minutes_above_limit)}</td><td>${r.extra_kwh >= 0 ? '+' : ''}${fmt(r.extra_kwh, 1)} kWh</td><td><span class="status-pill ${r.verdict === 'safe' ? '' : 'fail'}">${r.verdict}</span></td>`;
+    const tr = document.createElement('tr'); if (/^Twin/.test(r.arm)) tr.className = 'twin';
+    tr.innerHTML = `<td>${r.scenario}</td><td>${r.arm}</td><td>${r.action}</td><td>${r.predicted_peak == null ? '—' : fmt(r.predicted_peak, 2) + '°C'}</td><td>${fmt(r.measured_peak, 2)}°C</td><td>${Math.round(r.minutes_above_limit)}</td><td>${r.extra_kwh >= 0 ? '+' : ''}${fmt(r.extra_kwh, 1)} kWh</td><td><span class="${r.verdict === 'safe' ? 'v-safe' : 'v-viol'}">${r.verdict === 'safe' ? '✓ safe' : '✗ violates'}</span></td>`;
     return tr;
   }));
 }
