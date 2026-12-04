@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2b705">
+<meta name="description" content="Download the frozen protocol, decisions, measured results and the raw evidence behind every number.">
+<title>Evidence · CausalTwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/evidence.css">
+<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="twin.js"></script>
+</head><body>
+<main>
+<section class="page-hero shell"><p class="eyebrow" data-reveal>Open evidence</p><h1 data-reveal>Inspect the receipts.</h1><p class="lede" data-reveal>Every number on this site comes from one of these files. The protocol was committed to git before any verification run.</p></section>
+<section class="shell"><div class="files">
+<a class="file" href="evidence/v2/court_protocol.json" data-reveal><span class="ico">JSON</span><div><h3>Court protocol</h3><p>Limits, search space, frozen-prediction hash. Registered first.</p></div></a>
+<a class="file" href="evidence/v2/court_decisions.json" data-reveal style="--d:.05s"><span class="ico">JSON</span><div><h3>Frozen decisions</h3><p>What the twin chose, before any verification run.</p></div></a>
+<a class="file" href="evidence/v2/court_results.json" data-reveal style="--d:.1s"><span class="ico">JSON</span><div><h3>Court results</h3><p>Measured peaks, minutes over the limit, energy, verdicts.</p></div></a>
+<a class="file" href="evidence/v2/engine_results.json" data-reveal style="--d:.15s"><span class="ico">JSON</span><div><h3>Engine metrics</h3><p>IV estimate, calibration, baselines, drift detection.</p></div></a>
+<a class="file" href="evidence/v2/graph_versions_v2.json" data-reveal style="--d:.2s"><span class="ico">JSON</span><div><h3>Causal graph versions</h3><p>Edges with strength and bootstrap stability, healthy vs faulty.</p></div></a>
+<a class="file" href="evidence/v2/twin_predictions_frozen.json" data-reveal style="--d:.25s"><span class="ico">JSON</span><div><h3>Frozen predictions</h3><p>The twin's full action table, hashed.</p></div></a>
+<a class="file" href="evidence/v2/validation.md" data-reveal style="--d:.3s"><span class="ico">MD</span><div><h3>Validation write-up</h3><p>All results, including the losses.</p></div></a>
+<a class="file" href="evidence/v2/CausalTwin_deck.pdf" data-reveal style="--d:.35s"><span class="ico">PDF</span><div><h3>Project deck</h3><p>The submission deck.</p></div></a>
+</div>
+<div class="hash" data-reveal>twin predictions sha256 eee6427430d9… · BOPTEST v0.9.0 bestest_air · 99 training episodes, 19 court runs · source: github.com/neevmodh/causaltwin-hvac</div></section>
+</main></body></html>
