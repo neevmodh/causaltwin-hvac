@@ -39,5 +39,16 @@
   <div class="step" data-reveal="left"><div class="step-n">3</div><div class="card"><h3>Pick the cheapest safe one, or abstain</h3><p>The least extra electricity whose safe bound meets the limit. If nothing qualifies, the twin says so.</p></div></div>
   <div class="step" data-reveal="left"><div class="step-n">4</div><div class="card"><h3>Freeze it, then run it in BOPTEST</h3><p>The decisions are hashed and committed before any verification run. The emulator has the final word.</p></div></div>
 </section>
+<section class="honest"><div class="shell"><p class="eyebrow" style="color:var(--honey)">What did not work</p><h2 data-reveal>We report the misses too.</h2>
+<div class="honest-grid">
+<div class="card" data-reveal><span class="sticker red">Miss</span><h3 style="margin-top:.8rem">Peak day</h3><p>The twin's pick peaked at 26.10 °C against a 26.00 °C limit, 35 minutes over. The blunt 25 °C all-day setting was safe at similar energy.</p></div>
+<div class="card" data-reveal style="--d:.1s"><span class="sticker">Weakness</span><h3 style="margin-top:.8rem">Energy and coverage</h3><p>The twin over-predicts extra electricity, and its safe bound covers 80 to 84% of days against a 90% target.</p></div>
+<div class="card" data-reveal style="--d:.2s"><span class="sticker green">Win</span><h3 style="margin-top:.8rem">Abstention</h3><p>Under a fan fault the twin declined to act, and the emulator confirmed that every action it could pick was unsafe.</p></div>
+</div></div></section>
+<section class="shell ctas">
+<a class="cta" href="lab.html" data-reveal><p class="kicker">Hands on</p><h3>Twin lab →</h3><p>Move sliders over the full action space and let the twin search.</p></a>
+<a class="cta" href="graph.html" data-reveal style="--d:.1s"><p class="kicker">Causal structure</p><h3>Causal graph →</h3><p>See the learned graph rewire after a fan fault.</p></a>
+<a class="cta" href="court.html" data-reveal style="--d:.2s"><p class="kicker">Verification</p><h3>BOPTEST court →</h3><p>Frozen predictions against measured emulator outcomes.</p></a>
+</section>
 </main>
 </body></html>
