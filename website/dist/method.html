@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2b705">
+<meta name="description" content="How the causal twin is built and verified, step by step.">
+<title>Method · CausalTwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/method.css">
+<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="twin.js"></script>
+</head><body>
+<main>
+<section class="page-hero shell"><p class="eyebrow" data-reveal>Method</p><h1 data-reveal>From experiments to a verdict.</h1><p class="lede" data-reveal>Every box below is a notebook in the repository. Dots show the direction data flows.</p></section>
+<section class="shell"><div class="pipe">
+<div class="pipe-row"><div class="node y" data-reveal="left"><span class="num">1</span><h3>BOPTEST experiments</h3><p>99 episodes: randomized setpoints, daily-window probes, fan-fault runs. Hashed in manifests. Notebooks 08, 08b, 08c.</p></div><div class="conn"><i></i></div><div class="node" data-reveal="right"><span class="num">2</span><h3>Closed-loop check</h3><p>Instrumental-variable estimate against naive regression, so feedback is not mistaken for cause.</p></div></div>
+<div class="pipe-drop"><i></i></div>
+<div class="pipe-row"><div class="node g" data-reveal="left"><span class="num">3</span><h3>Causal graph</h3><p>PCMCI+ on hourly data, 30 episode-bootstrap resamples; versions for healthy and faulty plant.</p></div><div class="conn"><i></i></div><div class="node b" data-reveal="right"><span class="num">4</span><h3>Response ensemble</h3><p>Monotone-constrained gradient boosting; 12 bootstrap models; conformal margin from calibration days.</p></div></div>
+<div class="pipe-drop"><i></i></div>
+<div class="pipe-row"><div class="node" data-reveal="left"><span class="num">5</span><h3>Minimum-intervention search</h3><p>16 setpoints × 17 start hours × 24 lengths. Cheapest action whose safe bound meets the limit, else abstain.</p></div><div class="conn"><i></i></div><div class="node r" data-reveal="right"><span class="num">6</span><h3>Freeze, then verify</h3><p>Decisions hashed and committed, then executed in 19 fresh BOPTEST runs. Notebook 10.</p></div></div>
+</div>
+<div class="rules"><div class="card" data-reveal><p class="kicker">Rules we kept</p><ul><li>Verification seeds are never used for training</li><li>The four v1 fixed-setpoint arms stay held out</li><li>Alarm thresholds tuned on calibration data only</li><li>Predictions and measurements are never mixed</li></ul></div>
+<div class="card" data-reveal style="--d:.1s;background:var(--butter)"><p class="kicker">Literature we built on</p><ul><li>ThermoForce (arXiv 2607.03942): closed-loop correction</li><li>MINT (arXiv 2002.06278): minimal-intervention recourse</li><li>InsightBuild (arXiv 2507.08235): cause-chain explanations</li><li>Tigramite PCMCI+ (GPL-3), BOPTEST (BSD)</li></ul></div></div>
+</section>
+</main></body></html>
