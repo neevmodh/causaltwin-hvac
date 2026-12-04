@@ -10,3 +10,8 @@
   body{font-size:16px}.nav{gap:.1rem}.nav a{padding:.35rem .6rem;font-size:.85rem}
   .page-hero{padding:3rem 0 2rem}.card{padding:1.2rem}.step{grid-template-columns:56px 1fr}.step-n{width:56px;height:56px;font-size:1.5rem}.flow-line{left:26px}
 }
+/* layout safety on narrow screens */
+html,body{overflow-x:clip}
+.tw-grid>*,.story>*,.pipe-row>*{min-width:0}
+.card svg{width:100%;height:auto}
+@media (max-width:760px){[data-reveal="left"],[data-reveal="right"]{transform:translateY(24px)}.tw-readout{grid-template-columns:1fr 1fr}.court-table{font-size:.85rem}.hero .lede{font-size:1.1rem}}
