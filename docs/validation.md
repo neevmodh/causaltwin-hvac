@@ -15,7 +15,7 @@ Randomized setpoint schedules (notebook 08), daily-window probes (08b, 08c), fan
 * Re-learning: fault-aware model peak MAE 0.302 C vs 0.533 C healthy model on 4 held-out fault episodes.
 
 ## BOPTEST Court (notebook 10)
-Protocol and decisions committed before verification (`court_protocol.json`, `court_decisions.json`, predictions SHA-256 `eee6427430d9...`). Seeds 7001 to 7004, 20 fresh executions.
+Protocol and decisions committed before verification (`court_protocol.json`, `court_decisions.json`, predictions SHA-256 `eee6427430d9...`). Seeds 7001 to 7004, 19 fresh executions.
 
 | Scenario | Twin decision | Measured peak | Verdict |
 |---|---|---:|---|

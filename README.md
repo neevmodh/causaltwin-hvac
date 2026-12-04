@@ -16,7 +16,7 @@ v2 adds a **learned causal twin** and a **pre-registered, blind verification** a
 
 **What it does.** For any daily setpoint window (setpoint, start hour, length; 26 °C otherwise) the twin predicts the hourly peak room temperature and the cooling-plus-fan electricity, adds a conformal safety margin (0.35 °C), and searches 16 setpoints x 17 start hours x 24 lengths for the cheapest action whose safe bound meets the limit. It abstains when nothing qualifies.
 
-**How it was built** (notebooks 08 to 10): 143 BOPTEST episodes of randomized setpoint schedules and window probes, PCMCI+ over hourly data with 30 episode-bootstrap resamples, a monotone-constrained gradient-boosted response ensemble, a drift detector, and a frozen-then-verified court.
+**How it was built** (notebooks 08 to 10): 99 BOPTEST episodes of randomized setpoint schedules and window probes, PCMCI+ over hourly data with 30 episode-bootstrap resamples, a monotone-constrained gradient-boosted response ensemble, a drift detector, and a frozen-then-verified court.
 
 | Question | Measured result |
 |---|---|
@@ -25,7 +25,7 @@ v2 adds a **learned causal twin** and a **pre-registered, blind verification** a
 | Correlation-only twin | Effect sign accuracy 0 of 4, peak-effect RMSE 2.87 C. The twin: 4 of 4 and 0.22 C. |
 | Fan-fault detection (CUSUM on fan energy) | 11 of 11 detected, median delay 2 days, but **4 of 12 healthy test episodes also alarmed**. The total-energy signal detected only 2 of 11. |
 | Re-learning after the fault | Peak error on held-out fault episodes 0.30 C with the re-learned model vs 0.53 C healthy. |
-| **BOPTEST Court** (20 fresh runs, decisions frozen first) | Acted on 3 scenarios, **2 were safe**, 1 missed the limit by 0.10 C (35 minutes). Abstained under the fan fault; every tried action was in fact unsafe. 3 of 3 "nearest cheaper action" calls were confirmed unsafe. |
+| **BOPTEST Court** (19 fresh runs, decisions frozen first) | Acted on 3 scenarios, **2 were safe**, 1 missed the limit by 0.10 C (35 minutes). Abstained under the fan fault; every tried action was in fact unsafe. 3 of 3 "nearest cheaper action" calls were confirmed unsafe. |
 
 **Losses we report.** On the peak-cooling day the twin's pick (25 C for 14 h from 08:00) peaked at 26.10 C against a 26.00 C limit, while the blunt 25 C all-day setting was safe at similar energy. The twin over-predicts extra electricity (13.0 predicted vs 8.2 measured). The v1 dose-response beats the twin on the four constant-setpoint effect checks (peak RMSE 0.19 vs 0.22 C, energy RMSE 8.5 vs 19.2 kWh). Day-level interval coverage is 80 to 84% against a 90% target, and the leave-one-weather-out energy error is large (69 to 188%). The twin's value is the closed-loop correction, the full action space, abstention, and a checkable protocol, not a claim of beating every baseline. Only on the typical day did the twin save energy over the blunt fix (+5.0 vs +6.8 kWh, 27%).
 
