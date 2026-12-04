@@ -1,5 +1,5 @@
 // Injects the shared header and footer so every page keeps one navigation.
-const PAGES = [['index.html', 'Home'], ['story.html', 'Story'], ['lab.html', 'Twin lab'], ['graph.html', 'Causal graph'], ['court.html', 'Court'], ['method.html', 'Method'], ['evidence.html', 'Evidence'], ['v1.html', 'v1 study']];
+const PAGES = [['index.html', 'Home'], ['story.html', 'Story'], ['track.html', 'Track'], ['lab.html', 'Twin lab'], ['graph.html', 'Causal graph'], ['court.html', 'Court'], ['method.html', 'Method'], ['evidence.html', 'Evidence'], ['v1.html', 'v1 study']];
 const here = location.pathname.split('/').pop() || 'index.html';
 const header = document.createElement('header');
 header.className = 'site-header';
