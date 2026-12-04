@@ -38,5 +38,6 @@ $('evGrid').addEventListener('click', e => {
 on('render', render);
 render();
 await import('./evidence-drawer.js');
+await import('./evidence-proof.js');
 await import('./evidence-ledger.js');
 await import('./evidence-compare.js');
