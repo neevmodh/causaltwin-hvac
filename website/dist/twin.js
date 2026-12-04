@@ -1,0 +1,210 @@
+// Twin Lab: runs entirely in the browser over twin predictions precomputed by notebooks/09_causal_twin_engine.ipynb.
+// Nothing here is simulated live; the sliders move through the notebook's own table of predictions, safe bounds and costs.
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 1) => Number(v).toFixed(d);
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs = {}, parent) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (parent) parent.appendChild(el);
+  return el;
+};
+
+const model = await fetch('twin_model.json').then(r => { if (!r.ok) throw new Error('twin_model.json failed'); return r.json(); });
+const court = await fetch('evidence/v2/court.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+
+const SCN_LABEL = { peak: 'Peak cooling day', typical: 'Typical cooling day', peak_fault: 'Peak day + fan fault' };
+const state = { scn: 'peak', limit: 26.0, sp: 25.0, h0: 11, dur: 6 };
+const indexCache = {};
+
+function table(scn) { return model.scenarios[scn]; }
+function keyOf(s, h0, d) { return `${Number(s).toFixed(2)}|${h0}|${d}`; }
+function lookup(scn) {
+  if (!indexCache[scn]) {
+    const m = new Map();
+    table(scn).actions.forEach((a, i) => m.set(keyOf(a[0], a[1], a[2]), i));
+    indexCache[scn] = m;
+  }
+  return indexCache[scn];
+}
+function current() {
+  const i = lookup(state.scn).get(keyOf(state.sp, state.h0, state.dur));
+  if (i === undefined) return null;
+  const a = table(state.scn).actions[i];
+  return { i, s: a[0], h0: a[1], dur: a[2], peak: a[3], upper: a[4], extra: a[5], profile: table(state.scn).hot_day_profiles[i] };
+}
+
+// ---------- minimum intervention search (same objective as the notebook: least extra electricity among safe actions)
+function search(scn, limit) {
+  const t = table(scn);
+  if (t.baseline.peak_upper <= limit) return { decision: 'none-needed' };
+  let best = null;
+  t.actions.forEach((a, i) => {
+    if (a[4] <= limit && (!best || a[5] < best.extra || (a[5] === best.extra && a[2] < best.dur))) best = { i, s: a[0], h0: a[1], dur: a[2], peak: a[3], upper: a[4], extra: a[5] };
+  });
+  return best ? { decision: 'act', best } : { decision: 'abstain' };
+}
+function nearestUnsafeCheaper(scn, limit, extra) {
+  let pick = null;
+  table(scn).actions.forEach((a, i) => {
+    if (a[4] > limit && a[5] < extra && (!pick || a[4] < pick.upper)) pick = { i, s: a[0], h0: a[1], dur: a[2], peak: a[3], upper: a[4], extra: a[5] };
+  });
+  return pick;
+}
+const hh = h => `${String(h).padStart(2, '0')}:00`;
+
+function explanation(res) {
+  const t = table(state.scn); const b = t.baseline;
+  if (res.decision === 'none-needed') return `No action needed: holding 26°C is predicted to peak at ${fmt(b.peak_pred, 2)}°C (safe bound ${fmt(b.peak_upper, 2)}°C), within the ${fmt(state.limit)}°C limit.`;
+  if (res.decision === 'abstain') {
+    let lo = null; t.actions.forEach(a => { if (!lo || a[4] < lo[4]) lo = a; });
+    return `Abstain: no tested action keeps the peak within ${fmt(state.limit)}°C at ${Math.round(model.confidence * 100)}% confidence. The most protective one (${fmt(lo[0], 2)}°C for ${lo[2]} h from ${hh(lo[1])}) still has a safe bound of ${fmt(lo[4], 2)}°C. Relax the limit or add capacity.`;
+  }
+  const x = res.best; const alt = nearestUnsafeCheaper(state.scn, state.limit, x.extra);
+  let txt = `Holding 26°C is predicted to peak at ${fmt(b.peak_pred, 2)}°C, above the ${fmt(state.limit)}°C limit. Lowering the setpoint to ${fmt(x.s, 2)}°C for ${x.dur} h from ${hh(x.h0)} each day brings the predicted peak to ${fmt(x.peak, 2)}°C (safe bound ${fmt(x.upper, 2)}°C) for ${x.extra >= 0 ? '+' : ''}${fmt(x.extra, 1)} kWh of cooling and fan electricity.`;
+  if (alt) txt += ` The nearest cheaper alternative (${fmt(alt.s, 2)}°C for ${alt.dur} h from ${hh(alt.h0)}, ${alt.extra >= 0 ? '+' : ''}${fmt(alt.extra, 1)} kWh) is not safe: its bound is ${fmt(alt.upper, 2)}°C.`;
+  return txt;
+}
+
+// ---------- charts
+function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+function drawProfile() {
+  const svg = $('twChart'); clear(svg);
+  const W = 760, H = 290, L = 46, R = 16, T = 18, B = 34;
+  const cur = current(); const base = table(state.scn).baseline.hot_day_profile;
+  const vals = [...base, ...(cur ? cur.profile : []), state.limit];
+  const lo = Math.floor(Math.min(...vals) - 0.5), hi = Math.ceil(Math.max(...vals) + 0.5);
+  const x = h => L + (h / 23) * (W - L - R), y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  for (let v = lo; v <= hi; v++) { svgEl('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'tw-gl' }, svg); const t = svgEl('text', { x: L - 8, y: y(v) + 4, class: 'tw-tick', 'text-anchor': 'end' }, svg); t.textContent = `${v}°`; }
+  for (let h = 0; h <= 23; h += 3) { const t = svgEl('text', { x: x(h), y: H - 10, class: 'tw-tick', 'text-anchor': 'middle' }, svg); t.textContent = hh(h); }
+  if (cur) svgEl('rect', { x: x(cur.h0), width: Math.max(x(Math.min(cur.h0 + cur.dur, 23)) - x(cur.h0), 2), y: T, height: H - T - B, class: 'tw-window' }, svg);
+  svgEl('line', { x1: L, x2: W - R, y1: y(state.limit), y2: y(state.limit), class: 'tw-limit' }, svg);
+  const lt = svgEl('text', { x: W - R - 4, y: y(state.limit) - 6, class: 'tw-limit-label', 'text-anchor': 'end' }, svg); lt.textContent = `limit ${fmt(state.limit)}°C`;
+  const path = pts => pts.map((v, h) => `${h ? 'L' : 'M'}${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  svgEl('path', { d: path(base), class: 'tw-line-base' }, svg);
+  if (cur) {
+    svgEl('path', { d: path(cur.profile), class: 'tw-line-sel' }, svg);
+    const ph = cur.profile.indexOf(Math.max(...cur.profile));
+    svgEl('circle', { cx: x(ph), cy: y(cur.profile[ph]), r: 5, class: 'tw-dot' }, svg);
+  }
+}
+
+function drawPareto(res) {
+  const svg = $('twPareto'); clear(svg);
+  const W = 520, H = 290, L = 46, R = 14, T = 16, B = 38;
+  const acts = table(state.scn).actions;
+  const xs = acts.map(a => a[5]), ys = acts.map(a => a[4]);
+  const xlo = Math.min(0, ...xs), xhi = Math.max(...xs); const ylo = Math.floor(Math.min(...ys, state.limit) - 0.3), yhi = Math.ceil(Math.max(...ys) + 0.2);
+  const x = v => L + ((v - xlo) / (xhi - xlo || 1)) * (W - L - R), y = v => T + (1 - (v - ylo) / (yhi - ylo)) * (H - T - B);
+  for (let v = ylo; v <= yhi; v++) { svgEl('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'tw-gl' }, svg); const t = svgEl('text', { x: L - 8, y: y(v) + 4, class: 'tw-tick', 'text-anchor': 'end' }, svg); t.textContent = `${v}°`; }
+  const xt = svgEl('text', { x: (L + W - R) / 2, y: H - 6, class: 'tw-tick', 'text-anchor': 'middle' }, svg); xt.textContent = 'extra cooling + fan electricity vs 26°C hold (kWh)';
+  svgEl('line', { x1: L, x2: W - R, y1: y(state.limit), y2: y(state.limit), class: 'tw-limit' }, svg);
+  acts.forEach(a => { svgEl('circle', { cx: x(a[5]), cy: y(a[4]), r: 2.2, class: a[4] <= state.limit ? 'tw-pt-safe' : 'tw-pt-unsafe' }, svg); });
+  const cur = current(); if (cur) svgEl('circle', { cx: x(cur.extra), cy: y(cur.upper), r: 6, class: 'tw-pt-cur' }, svg);
+  if (res.decision === 'act') svgEl('circle', { cx: x(res.best.extra), cy: y(res.best.upper), r: 8, class: 'tw-pt-best' }, svg);
+}
+
+function renderReadout() {
+  const cur = current(); const b = table(state.scn).baseline;
+  const safe = cur && cur.upper <= state.limit;
+  $('twPeak').textContent = cur ? `${fmt(cur.peak, 2)}°C` : '—';
+  $('twUpper').textContent = cur ? `${fmt(cur.upper, 2)}°C` : '—';
+  $('twExtra').textContent = cur ? `${cur.extra >= 0 ? '+' : ''}${fmt(cur.extra, 1)} kWh` : '—';
+  const badge = $('twSafe'); badge.textContent = cur ? (safe ? 'SAFE AT THIS LIMIT' : 'NOT SAFE AT THIS LIMIT') : 'OUTSIDE TESTED GRID'; badge.className = `badge ${cur && safe ? '' : 'tw-bad'}`;
+  $('twBase').textContent = `Holding 26°C: predicted peak ${fmt(b.peak_pred, 2)}°C, safe bound ${fmt(b.peak_upper, 2)}°C.`;
+  $('twWindowText').textContent = `${fmt(state.sp, 2)}°C from ${hh(state.h0)} for ${state.dur} h`;
+}
+
+function render() {
+  $('twSpV').textContent = `${fmt(state.sp, 2)}°C`; $('twH0V').textContent = hh(state.h0); $('twDurV').textContent = `${state.dur} h`; $('twLimV').textContent = `${fmt(state.limit)}°C`;
+  const res = search(state.scn, state.limit);
+  renderReadout(); drawProfile(); drawPareto(res);
+  $('twExplain').textContent = explanation(res);
+  $('twDecision').textContent = res.decision === 'act' ? `${fmt(res.best.s, 2)}°C · ${res.best.dur} h from ${hh(res.best.h0)}` : res.decision === 'abstain' ? 'Abstain' : 'No action needed';
+  document.querySelectorAll('[data-scn]').forEach(b => b.classList.toggle('active', b.dataset.scn === state.scn));
+  return res;
+}
+
+function bind() {
+  const link = (id, key, cast) => $(id).addEventListener('input', e => { state[key] = cast(e.target.value); render(); });
+  link('twSp', 'sp', Number); link('twH0', 'h0', Number); link('twDur', 'dur', Number); link('twLimit', 'limit', Number);
+  document.querySelectorAll('[data-scn]').forEach(b => b.addEventListener('click', () => { state.scn = b.dataset.scn; render(); }));
+  $('twFind').addEventListener('click', () => {
+    const r = search(state.scn, state.limit);
+    if (r.decision === 'act') { state.sp = r.best.s; state.h0 = r.best.h0; state.dur = r.best.dur; $('twSp').value = state.sp; $('twH0').value = state.h0; $('twDur').value = state.dur; }
+    render();
+    $('twExplainBox').classList.add('flash'); setTimeout(() => $('twExplainBox').classList.remove('flash'), 700);
+  });
+}
+
+// ---------- causal graph
+const NODES = {
+  Tset: { x: 70, y: 52, c: 'exo', label: 'Setpoint' }, evSet: { x: 70, y: 112, c: 'exo', label: 'Setpoint change (event)' },
+  Tout: { x: 70, y: 172, c: 'exo', label: 'Outdoor temp' }, sol: { x: 70, y: 232, c: 'exo', label: 'Solar' }, gain: { x: 70, y: 292, c: 'exo', label: 'Internal gains' },
+  T: { x: 400, y: 172, c: 'room', label: 'Room temp' }, Pc: { x: 700, y: 92, c: 'plant', label: 'Cooling power' }, Pf: { x: 700, y: 252, c: 'plant', label: 'Fan power' }
+};
+let graphVersion = 1;
+function edgeKey(e) { return `${e.src}|${e.dst}|${e.lag}`; }
+function stable(v) { return (model.graph_versions[`version_${v}`].edges || []).filter(e => e.stability >= 0.6 && e.src !== e.dst); }
+
+function drawGraph() {
+  const svg = $('twGraph'); clear(svg);
+  const defs = svgEl('defs', {}, svg);
+  ['kept', 'removed', 'added'].forEach(k => { const m = svgEl('marker', { id: `ah-${k}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs); svgEl('path', { d: 'M0,0 L10,5 L0,10 z', class: `tw-arrow-${k}` }, m); });
+  const v1 = stable(1), v2 = stable(2);
+  const k1 = new Set(v1.map(edgeKey)), k2 = new Set(v2.map(edgeKey));
+  let edges;
+  if (graphVersion === 1) edges = v1.map(e => ({ ...e, st: 'kept' }));
+  else {
+    edges = v2.map(e => ({ ...e, st: k1.has(edgeKey(e)) ? 'kept' : 'added' }));
+    v1.forEach(e => { if (!k2.has(edgeKey(e))) edges.push({ ...e, st: 'removed' }); });
+  }
+  edges.forEach(e => {
+    const a = NODES[e.src], b = NODES[e.dst]; if (!a || !b) return;
+    const dx = b.x - a.x, dy = b.y - a.y; const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 + (e.lag ? 18 : -18) * (e.src < e.dst ? 1 : -1);
+    const sx = a.x + Math.sign(dx || 1) * 52, ex = b.x - Math.sign(dx || 1) * 56;
+    const p = svgEl('path', { d: `M${sx},${a.y} Q${mx},${my} ${ex},${b.y}`, class: `tw-edge tw-edge-${e.st}`, 'stroke-width': (1 + Math.abs(e.strength) * 7).toFixed(1), opacity: (0.25 + 0.75 * e.stability).toFixed(2), 'marker-end': `url(#ah-${e.st})` }, svg);
+    const tt = svgEl('title', {}, p); tt.textContent = `${NODES[e.src].label} → ${NODES[e.dst].label} · lag ${e.lag * 5} min · strength ${fmt(e.strength, 2)} · stability ${Math.round(e.stability * 100)}% · ${e.st}`;
+  });
+  Object.entries(NODES).forEach(([k, n]) => {
+    const g = svgEl('g', { class: `tw-node tw-node-${n.c}` }, svg);
+    svgEl('rect', { x: n.x - 52, y: n.y - 18, width: 104, height: 36, rx: 10 }, g);
+    const t = svgEl('text', { x: n.x, y: n.y + 4, 'text-anchor': 'middle' }, g); t.textContent = n.label.length > 16 ? n.label.split(' ').slice(0, 2).join(' ') : n.label;
+  });
+  const g = model.results.graph;
+  $('twGraphCaption').textContent = graphVersion === 1
+    ? `Version 1 · healthy plant · ${v1.length} stable edges (stability ≥ 60% over ${g.bootstrap_resamples} episode-bootstrap resamples). Line weight = effect strength, opacity = stability.`
+    : `Version 2 · after the fan is forced to 40% · ${g.removed.length} edge(s) removed (red, dashed), ${g.added.length} added (green). The fan no longer follows the room, so its causal edges disappear.`;
+  document.querySelectorAll('[data-gv]').forEach(b => b.classList.toggle('active', Number(b.dataset.gv) === graphVersion));
+}
+
+// ---------- correlation vs causation
+function drawConfound() {
+  const r = model.results.closed_loop_confound, bl = model.results.baselines_effect_of_lowering_setpoint;
+  $('cfIv').textContent = `${fmt(r.iv_estimate, 2)}`; $('cfIvCi').textContent = `95% CI ${fmt(r.iv_ci95[0], 2)} to ${fmt(r.iv_ci95[1], 2)}`;
+  $('cfOls').textContent = `${fmt(r.ols_estimate, 2)}`; $('cfOlsCi').textContent = `95% CI ${fmt(r.ols_ci95[0], 2)} to ${fmt(r.ols_ci95[1], 2)}`;
+  $('cfRatio').textContent = `${fmt(r.iv_estimate / r.ols_estimate, 1)}×`;
+  $('cfCorr').textContent = `${r.native_day_corr_cooling_kwh_vs_peak >= 0 ? '+' : ''}${fmt(r.native_day_corr_cooling_kwh_vs_peak, 2)}`;
+  $('cfSignTwin').textContent = `${Math.round(bl.sign_accuracy.twin * 100)}%`; $('cfSignCorr').textContent = `${Math.round(bl.sign_accuracy.correlation_only * 100)}%`;
+}
+
+// ---------- court
+function drawCourt() {
+  const host = $('twCourtBody'); if (!host) return;
+  if (!court) { $('twCourt').hidden = true; return; }
+  $('twCourtMeta').textContent = court.protocol_note || '';
+  host.replaceChildren(...court.rows.map(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.scenario}</td><td>${r.arm}</td><td>${r.action}</td><td>${r.predicted_peak == null ? '—' : fmt(r.predicted_peak, 2) + '°C'}</td><td>${fmt(r.measured_peak, 2)}°C</td><td>${Math.round(r.minutes_above_limit)}</td><td>${r.extra_kwh >= 0 ? '+' : ''}${fmt(r.extra_kwh, 1)} kWh</td><td><span class="status-pill ${r.verdict === 'safe' ? '' : 'fail'}">${r.verdict}</span></td>`;
+    return tr;
+  }));
+}
+
+// ---------- boot
+const scnAvail = Object.keys(model.scenarios);
+document.querySelectorAll('[data-scn]').forEach(b => { b.hidden = !scnAvail.includes(b.dataset.scn); });
+document.querySelectorAll('[data-gv]').forEach(b => b.addEventListener('click', () => { graphVersion = Number(b.dataset.gv); drawGraph(); }));
+$('twMargin').textContent = `${fmt(model.margin_C, 2)}°C`;
+bind(); render(); drawGraph(); drawConfound(); drawCourt();
+export { model };

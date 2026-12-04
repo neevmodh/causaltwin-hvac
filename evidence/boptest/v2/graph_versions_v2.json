@@ -1,0 +1,239 @@
+{
+ "version_1": {
+  "label": "healthy plant",
+  "episodes": [
+   "probe_peak_00",
+   "probe_peak_01",
+   "probe_peak_02",
+   "probe_peak_03",
+   "probe_peak_04",
+   "probe_typ_00",
+   "probe_typ_01",
+   "probe_typ_02",
+   "probe_typ_03",
+   "probe_typ_04",
+   "ext_peak_00",
+   "ext_peak_01",
+   "ext_peak_02",
+   "ext_peak_03"
+  ],
+  "edges": [
+   {
+    "src": "T",
+    "dst": "Ec",
+    "lag": 0,
+    "strength": -0.214,
+    "stability": 0.93
+   },
+   {
+    "src": "sol",
+    "dst": "Ec",
+    "lag": 0,
+    "strength": -0.118,
+    "stability": 0.37
+   },
+   {
+    "src": "Ec",
+    "dst": "Ec",
+    "lag": 1,
+    "strength": 0.587,
+    "stability": 1.0
+   },
+   {
+    "src": "sol",
+    "dst": "Ec",
+    "lag": 3,
+    "strength": -0.102,
+    "stability": 0.5
+   },
+   {
+    "src": "Ec",
+    "dst": "Ef",
+    "lag": 0,
+    "strength": 0.246,
+    "stability": 0.97
+   },
+   {
+    "src": "Tset",
+    "dst": "Ef",
+    "lag": 0,
+    "strength": -0.503,
+    "stability": 0.6
+   },
+   {
+    "src": "evSet",
+    "dst": "Ef",
+    "lag": 0,
+    "strength": -0.103,
+    "stability": 0.67
+   },
+   {
+    "src": "Ef",
+    "dst": "Ef",
+    "lag": 1,
+    "strength": 0.704,
+    "stability": 1.0
+   },
+   {
+    "src": "Ef",
+    "dst": "Ef",
+    "lag": 2,
+    "strength": -0.181,
+    "stability": 0.97
+   },
+   {
+    "src": "Tout",
+    "dst": "T",
+    "lag": 0,
+    "strength": 0.116,
+    "stability": 0.3
+   },
+   {
+    "src": "Tset",
+    "dst": "T",
+    "lag": 0,
+    "strength": 0.203,
+    "stability": 0.83
+   },
+   {
+    "src": "evSet",
+    "dst": "T",
+    "lag": 0,
+    "strength": 0.242,
+    "stability": 1.0
+   },
+   {
+    "src": "gain",
+    "dst": "T",
+    "lag": 0,
+    "strength": 0.325,
+    "stability": 1.0
+   },
+   {
+    "src": "sol",
+    "dst": "T",
+    "lag": 0,
+    "strength": 0.121,
+    "stability": 0.87
+   },
+   {
+    "src": "T",
+    "dst": "T",
+    "lag": 1,
+    "strength": 0.543,
+    "stability": 1.0
+   }
+  ]
+ },
+ "version_2": {
+  "label": "after fan fault (fan forced to 40%)",
+  "episodes": [
+   "fault_peak_00",
+   "fault_peak_01",
+   "fault_peak_02",
+   "fault_peak_03",
+   "fault_typ_00",
+   "fault_typ_01"
+  ],
+  "edges": [
+   {
+    "src": "T",
+    "dst": "Ec",
+    "lag": 0,
+    "strength": -0.338,
+    "stability": 1.0
+   },
+   {
+    "src": "gain",
+    "dst": "Ec",
+    "lag": 0,
+    "strength": 0.346,
+    "stability": 0.53
+   },
+   {
+    "src": "sol",
+    "dst": "Ec",
+    "lag": 0,
+    "strength": -0.141,
+    "stability": 0.07
+   },
+   {
+    "src": "Ec",
+    "dst": "Ec",
+    "lag": 1,
+    "strength": 0.765,
+    "stability": 1.0
+   },
+   {
+    "src": "gain",
+    "dst": "Ec",
+    "lag": 1,
+    "strength": -0.137,
+    "stability": 0.67
+   },
+   {
+    "src": "sol",
+    "dst": "Ec",
+    "lag": 1,
+    "strength": 0.277,
+    "stability": 0.37
+   },
+   {
+    "src": "sol",
+    "dst": "Ec",
+    "lag": 3,
+    "strength": -0.191,
+    "stability": 0.23
+   },
+   {
+    "src": "Ef",
+    "dst": "Ef",
+    "lag": 1,
+    "strength": -0.963,
+    "stability": 0.83
+   },
+   {
+    "src": "Ef",
+    "dst": "Ef",
+    "lag": 2,
+    "strength": 0.52,
+    "stability": 0.83
+   },
+   {
+    "src": "Ef",
+    "dst": "Ef",
+    "lag": 4,
+    "strength": 0.2,
+    "stability": 0.73
+   },
+   {
+    "src": "Tout",
+    "dst": "T",
+    "lag": 0,
+    "strength": 0.181,
+    "stability": 0.37
+   },
+   {
+    "src": "T",
+    "dst": "T",
+    "lag": 1,
+    "strength": 0.644,
+    "stability": 1.0
+   },
+   {
+    "src": "gain",
+    "dst": "T",
+    "lag": 1,
+    "strength": 0.191,
+    "stability": 0.83
+   },
+   {
+    "src": "T",
+    "dst": "T",
+    "lag": 2,
+    "strength": -0.105,
+    "stability": 0.33
+   }
+  ]
+ }
+}

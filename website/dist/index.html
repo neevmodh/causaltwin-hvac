@@ -11,12 +11,13 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="twin.js"></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header shell">
     <a class="brand" href="#top" aria-label="CausalTwin home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Causal<span class="brand-light">Twin</span></span></a>
-    <nav aria-label="Main navigation"><a href="#lab">Decision lab</a><a href="#validation">Validation</a><a href="#method">Method</a></nav>
+    <nav aria-label="Main navigation"><a href="#twin">Twin lab</a><a href="#tw-causal">Causal graph</a><a href="#twCourt">Court</a><a href="#lab">v1 evidence</a><a href="#validation">Validation</a><a href="#method">Method</a></nav>
     <a class="header-cta" href="#lab">Explore the model</a>
   </header>
   <main id="top">
@@ -38,6 +39,89 @@
     </section>
     <section class="proof-strip shell" aria-label="Evidence highlights">
       <div><strong>2</strong><span>weather cases</span></div><div><strong>40,320</strong><span>emulator readings</span></div><div><strong>4</strong><span>tested setpoints per case</span></div><div><strong>0.132°C</strong><span>held-out peak error</span></div>
+    </section>
+    <section class="tw-section" id="twin">
+      <div class="shell">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">CAUSAL TWIN LAB · V2</p>
+            <h2>Ask the twin. Then check it against the emulator.</h2>
+            <p>The twin predicts the room's peak temperature and electricity for any <strong>daily setpoint window</strong>, with a calibrated safe bound. Drag the controls over its full action space, or let it search for the cheapest safe action. These are the twin's predictions, not measurements; the measured check is further down.</p>
+          </div>
+          <div class="case-switch" role="group" aria-label="Scenario">
+            <button type="button" data-scn="peak" class="active">Peak day</button>
+            <button type="button" data-scn="typical">Typical day</button>
+            <button type="button" data-scn="peak_fault">Peak + fan fault</button>
+          </div>
+        </div>
+        <div class="tw-grid">
+          <div class="card tw-controls">
+            <p class="kicker">WHAT-IF ACTION</p>
+            <h3 id="twWindowText">—</h3>
+            <label class="field-label" for="twSp">Window setpoint <strong id="twSpV"></strong></label>
+            <input type="range" id="twSp" min="22" max="25.75" step="0.25" value="25">
+            <label class="field-label" for="twH0">Window starts <strong id="twH0V"></strong></label>
+            <input type="range" id="twH0" min="6" max="16" step="1" value="11">
+            <label class="field-label" for="twDur">Window length <strong id="twDurV"></strong></label>
+            <input type="range" id="twDur" min="1" max="12" step="1" value="6">
+            <label class="field-label" for="twLimit">Room temperature limit <strong id="twLimV"></strong></label>
+            <input type="range" id="twLimit" min="24.5" max="27" step="0.1" value="26">
+            <button class="button primary tw-find" id="twFind" type="button">Find the minimum safe action</button>
+            <p class="tw-note">Outside the window the setpoint stays at 26°C. Safe means the predicted peak plus the conformal margin (<strong id="twMargin"></strong>) stays at or below the limit on every scored day.</p>
+          </div>
+          <div class="card tw-chart-card">
+            <div class="card-heading chart-heading"><div><p class="kicker">TWIN PREDICTION · HOTTEST DAY</p><h3>Hourly peak room temperature</h3></div><div class="legend"><span><i class="legend-choice"></i> This action</span><span><i class="legend-baseline"></i> Holding 26°C</span><span><i class="legend-limit"></i> Limit</span></div></div>
+            <div class="chart-wrap"><svg id="twChart" viewBox="0 0 760 290" role="img" aria-label="Predicted hourly peak temperature on the hottest day"></svg></div>
+            <div class="tw-readout">
+              <div><span>Predicted peak</span><strong id="twPeak">—</strong></div>
+              <div><span>Safe bound</span><strong id="twUpper">—</strong></div>
+              <div><span>Extra electricity</span><strong id="twExtra">—</strong></div>
+              <div><span id="twBase"></span><b id="twSafe" class="badge">—</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="tw-grid tw-grid-b">
+          <div class="card tw-pareto-card">
+            <p class="kicker">THE WHOLE ACTION SPACE</p>
+            <h3>Cost vs safety of every tested action</h3>
+            <svg id="twPareto" viewBox="0 0 520 290" role="img" aria-label="Every action by extra electricity and safe bound"></svg>
+            <p class="tw-note"><span class="tw-key safe"></span> safe at this limit <span class="tw-key unsafe"></span> not safe <span class="tw-key best"></span> cheapest safe action</p>
+          </div>
+          <div class="card tw-explain" id="twExplainBox">
+            <p class="kicker">THE TWIN'S RECOMMENDATION</p>
+            <h3 id="twDecision">—</h3>
+            <p id="twExplain" class="tw-explain-text"></p>
+            <p class="tw-note">The explanation is assembled from the twin's own numbers. No language model is involved.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tw-section tw-causal" id="tw-causal">
+      <div class="shell">
+        <div class="section-intro"><div><p class="eyebrow">CAUSAL STRUCTURE</p><h2>A graph that learns, then updates itself.</h2><p>PCMCI+ learns lagged causal links with the setpoint, its change events, the weather and internal gains declared as exogenous. When the fan is degraded, the same pipeline relearns the plant and the fan's edges disappear.</p></div><div class="case-switch" role="group" aria-label="Graph version"><button type="button" data-gv="1" class="active">Healthy plant</button><button type="button" data-gv="2">After fan fault</button></div></div>
+        <div class="tw-grid tw-grid-c">
+          <div class="card"><svg id="twGraph" viewBox="0 0 780 330" role="img" aria-label="Learned causal graph"></svg><p class="tw-note" id="twGraphCaption"></p></div>
+          <div class="card tw-confound">
+            <p class="kicker">WHY CORRELATION GETS IT BACKWARDS</p>
+            <h3>Cooling effect on the next temperature step</h3>
+            <div class="tw-bars">
+              <div><span>Naive regression</span><strong id="cfOls">—</strong><small id="cfOlsCi"></small></div>
+              <div class="iv"><span>Instrumental variable</span><strong id="cfIv">—</strong><small id="cfIvCi"></small></div>
+            </div>
+            <p>K per 5-minute step per kW of cooling electricity. The closed loop attenuates the naive estimate by <strong id="cfRatio"></strong>.</p>
+            <div class="tw-facts">
+              <div><strong id="cfCorr"></strong><span>day-level correlation of cooling energy with peak temperature in the building's own operation: more cooling, hotter room</span></div>
+              <div><strong id="cfSignCorr"></strong><span>effect-sign accuracy of a correlation-only twin on held-out runs, vs <strong id="cfSignTwin"></strong> for this twin</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tw-section" id="twCourt">
+      <div class="shell">
+        <div class="section-intro"><div><p class="eyebrow">THE BOPTEST COURT</p><h2>Frozen first. Then executed in the emulator.</h2><p id="twCourtMeta"></p></div></div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Arm</th><th>Action</th><th>Twin predicted peak</th><th>Measured peak</th><th>Min above limit</th><th>Extra electricity</th><th>Verdict</th></tr></thead><tbody id="twCourtBody"></tbody></table></div></div>
+      </div>
     </section>
     <section class="lab-section" id="lab">
       <div class="shell">

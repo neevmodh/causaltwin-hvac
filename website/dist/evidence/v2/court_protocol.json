@@ -1,0 +1,150 @@
+{
+ "registered_utc": "2026-12-04T09:00:32.236567+00:00",
+ "git_head_when_frozen": "3ed9f69121d9397add7750c684ffa30cdb3a1c92",
+ "frozen_predictions_file": "evidence/boptest/v2/twin_predictions_frozen.json",
+ "frozen_predictions_sha256": "eee6427430d9ba2d39a6c0a0d93a3c3f65b73d066aadc23836e922f044212ba6",
+ "conformal_margin_C": 0.34532009804726016,
+ "confidence": 0.9,
+ "scenarios": {
+  "peak": {
+   "weather": "peak_cool_day",
+   "table": "peak",
+   "limit": 26.0,
+   "seed": 7001,
+   "fault_day": null
+  },
+  "typical": {
+   "weather": "typical_cool_day",
+   "table": "typical",
+   "limit": 26.0,
+   "seed": 7002,
+   "fault_day": null
+  },
+  "peak_fault": {
+   "weather": "peak_cool_day",
+   "table": "peak_fault",
+   "limit": 26.0,
+   "seed": 7003,
+   "fault_day": 3
+  },
+  "peak_tight": {
+   "weather": "peak_cool_day",
+   "table": "peak",
+   "limit": 25.0,
+   "seed": 7004,
+   "fault_day": null
+  }
+ },
+ "fan_fault": {
+  "cap_fraction": 0.4,
+  "from_day": 3
+ },
+ "decision_rule": "least extra cooling+fan kWh among actions with predicted peak + margin <= limit; ties fewer hours; abstain if none",
+ "scoring": "complete calendar days after the first 48 simulated hours; peak = max room temp; extra kWh vs the same scenario reference arm",
+ "arms": {
+  "peak": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "twin": {
+    "s": 25.0,
+    "h0": 8,
+    "dur": 14
+   },
+   "twin_milder": {
+    "s": 25.0,
+    "h0": 4,
+    "dur": 17
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24
+   }
+  },
+  "typical": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "twin": {
+    "s": 25.25,
+    "h0": 8,
+    "dur": 15
+   },
+   "twin_milder": {
+    "s": 25.25,
+    "h0": 3,
+    "dur": 19
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24
+   }
+  },
+  "peak_fault": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "twin_most_protective": {
+    "s": 22.0,
+    "h0": 0,
+    "dur": 19
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24
+   }
+  },
+  "peak_tight": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "twin": {
+    "s": 24.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "twin_milder": {
+    "s": 24.25,
+    "h0": 0,
+    "dur": 24
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24
+   }
+  }
+ },
+ "seeds_note": "verification seeds 7001-7004 were not used by any training, calibration or probe episode"
+}

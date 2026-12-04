@@ -1,0 +1,291 @@
+{
+ "decisions": {
+  "peak": {
+   "decision": "act",
+   "best": {
+    "setpoint_C": 25.0,
+    "start_hour": 8,
+    "duration_h": 14,
+    "peak_pred_C": 25.614,
+    "peak_upper_C": 25.96,
+    "extra_kwh_vs_26C": 12.97
+   },
+   "milder": {
+    "setpoint_C": 25.0,
+    "start_hour": 4,
+    "duration_h": 17,
+    "peak_pred_C": 25.692,
+    "peak_upper_C": 26.038,
+    "extra_kwh_vs_26C": 12.93
+   },
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 24,
+    "peak_pred_C": 24.004,
+    "peak_upper_C": 24.35,
+    "extra_kwh_vs_26C": 73.82
+   },
+   "baseline_prediction": {
+    "peak_pred": 26.464,
+    "peak_upper": 26.81,
+    "kwh": 73.05
+   }
+  },
+  "typical": {
+   "decision": "act",
+   "best": {
+    "setpoint_C": 25.25,
+    "start_hour": 8,
+    "duration_h": 15,
+    "peak_pred_C": 25.604,
+    "peak_upper_C": 25.949,
+    "extra_kwh_vs_26C": 9.99
+   },
+   "milder": {
+    "setpoint_C": 25.25,
+    "start_hour": 3,
+    "duration_h": 19,
+    "peak_pred_C": 25.761,
+    "peak_upper_C": 26.106,
+    "extra_kwh_vs_26C": 9.98
+   },
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 24,
+    "peak_pred_C": 23.795,
+    "peak_upper_C": 24.141,
+    "extra_kwh_vs_26C": 80.18
+   },
+   "baseline_prediction": {
+    "peak_pred": 26.422,
+    "peak_upper": 26.767,
+    "kwh": 30.41
+   }
+  },
+  "peak_fault": {
+   "decision": "abstain",
+   "best": null,
+   "milder": null,
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 19,
+    "peak_pred_C": 26.155,
+    "peak_upper_C": 26.5,
+    "extra_kwh_vs_26C": 35.15
+   },
+   "baseline_prediction": {
+    "peak_pred": 27.393,
+    "peak_upper": 27.739,
+    "kwh": 80.54
+   }
+  },
+  "peak_tight": {
+   "decision": "act",
+   "best": {
+    "setpoint_C": 24.0,
+    "start_hour": 0,
+    "duration_h": 24,
+    "peak_pred_C": 24.553,
+    "peak_upper_C": 24.898,
+    "extra_kwh_vs_26C": 30.77
+   },
+   "milder": {
+    "setpoint_C": 24.25,
+    "start_hour": 0,
+    "duration_h": 24,
+    "peak_pred_C": 24.818,
+    "peak_upper_C": 25.163,
+    "extra_kwh_vs_26C": 25.69
+   },
+   "most_protective": {
+    "setpoint_C": 22.0,
+    "start_hour": 0,
+    "duration_h": 24,
+    "peak_pred_C": 24.004,
+    "peak_upper_C": 24.35,
+    "extra_kwh_vs_26C": 73.82
+   },
+   "baseline_prediction": {
+    "peak_pred": 26.464,
+    "peak_upper": 26.81,
+    "kwh": 73.05
+   }
+  }
+ },
+ "arms": {
+  "peak": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "twin": {
+    "s": 25.0,
+    "h0": 8,
+    "dur": 14,
+    "twin_pred": {
+     "setpoint_C": 25.0,
+     "start_hour": 8,
+     "duration_h": 14,
+     "peak_pred_C": 25.614,
+     "peak_upper_C": 25.96,
+     "extra_kwh_vs_26C": 12.97
+    }
+   },
+   "twin_milder": {
+    "s": 25.0,
+    "h0": 4,
+    "dur": 17,
+    "twin_pred": {
+     "setpoint_C": 25.0,
+     "start_hour": 4,
+     "duration_h": 17,
+     "peak_pred_C": 25.692,
+     "peak_upper_C": 26.038,
+     "extra_kwh_vs_26C": 12.93
+    }
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   }
+  },
+  "typical": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "twin": {
+    "s": 25.25,
+    "h0": 8,
+    "dur": 15,
+    "twin_pred": {
+     "setpoint_C": 25.25,
+     "start_hour": 8,
+     "duration_h": 15,
+     "peak_pred_C": 25.604,
+     "peak_upper_C": 25.949,
+     "extra_kwh_vs_26C": 9.99
+    }
+   },
+   "twin_milder": {
+    "s": 25.25,
+    "h0": 3,
+    "dur": 19,
+    "twin_pred": {
+     "setpoint_C": 25.25,
+     "start_hour": 3,
+     "duration_h": 19,
+     "peak_pred_C": 25.761,
+     "peak_upper_C": 26.106,
+     "extra_kwh_vs_26C": 9.98
+    }
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   }
+  },
+  "peak_fault": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "twin_most_protective": {
+    "s": 22.0,
+    "h0": 0,
+    "dur": 19,
+    "twin_pred": {
+     "setpoint_C": 22.0,
+     "start_hour": 0,
+     "duration_h": 19,
+     "peak_pred_C": 26.155,
+     "peak_upper_C": 26.5,
+     "extra_kwh_vs_26C": 35.15
+    }
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   }
+  },
+  "peak_tight": {
+   "reference_hold26": {
+    "s": 26.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "twin": {
+    "s": 24.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": {
+     "setpoint_C": 24.0,
+     "start_hour": 0,
+     "duration_h": 24,
+     "peak_pred_C": 24.553,
+     "peak_upper_C": 24.898,
+     "extra_kwh_vs_26C": 30.77
+    }
+   },
+   "twin_milder": {
+    "s": 24.25,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": {
+     "setpoint_C": 24.25,
+     "start_hour": 0,
+     "duration_h": 24,
+     "peak_pred_C": 24.818,
+     "peak_upper_C": 25.163,
+     "extra_kwh_vs_26C": 25.69
+    }
+   },
+   "blunt_v1": {
+    "s": 25.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   },
+   "correlation_only": {
+    "s": 27.0,
+    "h0": 0,
+    "dur": 24,
+    "twin_pred": null
+   }
+  }
+ }
+}
