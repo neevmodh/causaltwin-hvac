@@ -245,7 +245,7 @@ function drawConfound() {
 function drawCourt() {
   const host = $('twCourtBody'); if (!host) return;
   if (!court) { $('twCourt').hidden = true; return; }
-  $('twCourtMeta').textContent = court.protocol_note || '';
+  $('twCourtMeta').textContent = 'Decisions frozen before any verification run (twin predictions sha256 eee6427430d9…). Each arm is a new BOPTEST run of an action the twin never saw; BOPTEST ignores the seed, so the weather matches training (see docs/errata.md).';
   const rows = []; let last = null;
   const lim = r => r.limit ?? 26;
   court.rows.forEach(r => {
