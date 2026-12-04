@@ -17,3 +17,7 @@
 .page-hero .lede{max-width:56ch;font-size:1.2rem;color:var(--ink-soft)}
 .section{padding:4rem 0}
 @media (max-width:760px){.site-header .shell{flex-direction:column;align-items:flex-start}.site-footer .cols{grid-template-columns:1fr}}
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--terracotta),var(--mustard));transform-origin:0 50%;transform:scaleX(0);z-index:120}
+.to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:2px solid var(--espresso);background:var(--mustard);box-shadow:3px 3px 0 var(--espresso);font:700 1.2rem var(--font-body);cursor:pointer;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:all .3s var(--ease-spring);z-index:90}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}.to-top:hover{transform:translateY(-3px)}
+.site-header{transition:box-shadow .3s}.site-header.scrolled{box-shadow:0 10px 24px -14px rgba(36,22,16,.5)}
