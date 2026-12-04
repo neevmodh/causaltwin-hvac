@@ -22,6 +22,10 @@
 
 **Six pages, one story:** [Home](https://neevmodh.github.io/causaltwin-hvac/) · [Story](https://neevmodh.github.io/causaltwin-hvac/story.html) · [Twin lab](https://neevmodh.github.io/causaltwin-hvac/lab.html) · [Causal graph](https://neevmodh.github.io/causaltwin-hvac/graph.html) · [Court](https://neevmodh.github.io/causaltwin-hvac/court.html) · [Method](https://neevmodh.github.io/causaltwin-hvac/method.html) · [Evidence](https://neevmodh.github.io/causaltwin-hvac/evidence.html). The original v1 study is kept at [v1.html](https://neevmodh.github.io/causaltwin-hvac/v1.html).
 
+## Track AI-01 mapping
+
+The [track page](https://neevmodh.github.io/causaltwin-hvac/track.html) maps each of the nine required outputs and the judging rubric to evidence, with the caveats stated. The [evidence explorer](https://neevmodh.github.io/causaltwin-hvac/evidence.html) lets you open every BOPTEST trace and re-verify its SHA-256 in your browser.
+
 ## How it works
 
 <p align="center"><img src="docs/img/pipeline.svg" alt="Six-step pipeline" width="100%"></p>
