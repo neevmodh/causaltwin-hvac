@@ -1,0 +1,655 @@
+{
+ "registered": {
+  "registered_utc": "2026-12-04T09:00:32.236567+00:00",
+  "git_head_when_frozen": "3ed9f69121d9397add7750c684ffa30cdb3a1c92",
+  "frozen_predictions_file": "evidence/boptest/v2/twin_predictions_frozen.json",
+  "frozen_predictions_sha256": "eee6427430d9ba2d39a6c0a0d93a3c3f65b73d066aadc23836e922f044212ba6",
+  "conformal_margin_C": 0.34532009804726016,
+  "confidence": 0.9,
+  "scenarios": {
+   "peak": {
+    "weather": "peak_cool_day",
+    "table": "peak",
+    "limit": 26.0,
+    "seed": 7001,
+    "fault_day": null
+   },
+   "typical": {
+    "weather": "typical_cool_day",
+    "table": "typical",
+    "limit": 26.0,
+    "seed": 7002,
+    "fault_day": null
+   },
+   "peak_fault": {
+    "weather": "peak_cool_day",
+    "table": "peak_fault",
+    "limit": 26.0,
+    "seed": 7003,
+    "fault_day": 3
+   },
+   "peak_tight": {
+    "weather": "peak_cool_day",
+    "table": "peak",
+    "limit": 25.0,
+    "seed": 7004,
+    "fault_day": null
+   }
+  },
+  "fan_fault": {
+   "cap_fraction": 0.4,
+   "from_day": 3
+  },
+  "decision_rule": "least extra cooling+fan kWh among actions with predicted peak + margin <= limit; ties fewer hours; abstain if none",
+  "scoring": "complete calendar days after the first 48 simulated hours; peak = max room temp; extra kWh vs the same scenario reference arm",
+  "arms": {
+   "peak": {
+    "reference_hold26": {
+     "s": 26.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "twin": {
+     "s": 25.0,
+     "h0": 8,
+     "dur": 14
+    },
+    "twin_milder": {
+     "s": 25.0,
+     "h0": 4,
+     "dur": 17
+    },
+    "blunt_v1": {
+     "s": 25.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "correlation_only": {
+     "s": 27.0,
+     "h0": 0,
+     "dur": 24
+    }
+   },
+   "typical": {
+    "reference_hold26": {
+     "s": 26.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "twin": {
+     "s": 25.25,
+     "h0": 8,
+     "dur": 15
+    },
+    "twin_milder": {
+     "s": 25.25,
+     "h0": 3,
+     "dur": 19
+    },
+    "blunt_v1": {
+     "s": 25.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "correlation_only": {
+     "s": 27.0,
+     "h0": 0,
+     "dur": 24
+    }
+   },
+   "peak_fault": {
+    "reference_hold26": {
+     "s": 26.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "twin_most_protective": {
+     "s": 22.0,
+     "h0": 0,
+     "dur": 19
+    },
+    "blunt_v1": {
+     "s": 25.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "correlation_only": {
+     "s": 27.0,
+     "h0": 0,
+     "dur": 24
+    }
+   },
+   "peak_tight": {
+    "reference_hold26": {
+     "s": 26.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "twin": {
+     "s": 24.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "twin_milder": {
+     "s": 24.25,
+     "h0": 0,
+     "dur": 24
+    },
+    "blunt_v1": {
+     "s": 25.0,
+     "h0": 0,
+     "dur": 24
+    },
+    "correlation_only": {
+     "s": 27.0,
+     "h0": 0,
+     "dur": 24
+    }
+   }
+  },
+  "seeds_note": "verification seeds 7001-7004 were not used by any training, calibration or probe episode"
+ },
+ "arms": [
+  {
+   "peak": 26.34800986,
+   "kwh": 85.5111900344,
+   "minutes_above_limit": 3635.0,
+   "scored_days": 11,
+   "scenario": "peak",
+   "arm": "reference_hold26",
+   "rows": 4032,
+   "sha256": "99aec2f470591b791b8c6f2dce5b4192097b0bd08c00ec022cc710d2731ccb8e",
+   "extra_kwh": 0.0,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 26.0967446756,
+   "kwh": 93.6636336201,
+   "minutes_above_limit": 35.0,
+   "scored_days": 11,
+   "scenario": "peak",
+   "arm": "twin",
+   "rows": 4032,
+   "sha256": "5a7ea15f1295135833f86ae2752072ced3a8ef40e49d5a2915388173069f1150",
+   "extra_kwh": 8.1524435857,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 26.0901288176,
+   "kwh": 93.3414945054,
+   "minutes_above_limit": 50.0,
+   "scored_days": 11,
+   "scenario": "peak",
+   "arm": "twin_milder",
+   "rows": 4032,
+   "sha256": "f14d64405be39c12e85a97f2d8d4379c9ba53209dd36b0415c4111040c9049df",
+   "extra_kwh": 7.830304471,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 25.5670906756,
+   "kwh": 93.9870575617,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "scenario": "peak",
+   "arm": "blunt_v1",
+   "rows": 4032,
+   "sha256": "94cd3b5ac71a7ac442880ee1900b8b3dda5c2436103def3549e13381dfd58946",
+   "extra_kwh": 8.4758675273,
+   "limit": 26.0,
+   "verdict": "safe"
+  },
+  {
+   "peak": 27.2001228868,
+   "kwh": 77.6590043567,
+   "minutes_above_limit": 9620.0,
+   "scored_days": 11,
+   "scenario": "peak",
+   "arm": "correlation_only",
+   "rows": 4032,
+   "sha256": "ca41073cb1b0e97d5f8a00ef7e2e262ae316367c3b183d24ee4749012d8729f4",
+   "extra_kwh": -7.8521856777,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 26.2833253318,
+   "kwh": 35.1437108021,
+   "minutes_above_limit": 3425.0,
+   "scored_days": 11,
+   "scenario": "typical",
+   "arm": "reference_hold26",
+   "rows": 4032,
+   "sha256": "f7bedd459ad837499939a3dc304d9ebcfad48ec436b7b03d199592c7dab4e380",
+   "extra_kwh": 0.0,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 25.8412428501,
+   "kwh": 40.131268852,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "scenario": "typical",
+   "arm": "twin",
+   "rows": 4032,
+   "sha256": "f9d6a4e5c8b73b22aa0491ec4d0e4ee657078a3ca5d861deddd120dcf6ddcb2e",
+   "extra_kwh": 4.9875580499,
+   "limit": 26.0,
+   "verdict": "safe"
+  },
+  {
+   "peak": 26.09635806,
+   "kwh": 39.9928844518,
+   "minutes_above_limit": 20.0,
+   "scored_days": 11,
+   "scenario": "typical",
+   "arm": "twin_milder",
+   "rows": 4032,
+   "sha256": "a6de25263f035866d3cc5ea1c4324fc83a57909193e76b2171d4428f58a28045",
+   "extra_kwh": 4.8491736497,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 25.3965596433,
+   "kwh": 41.9387396223,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "scenario": "typical",
+   "arm": "blunt_v1",
+   "rows": 4032,
+   "sha256": "d04630935e088ce650ee087e39c59efaab2cad95395d8b18478e3500a23fd1df",
+   "extra_kwh": 6.7950288201,
+   "limit": 26.0,
+   "verdict": "safe"
+  },
+  {
+   "peak": 27.1977617296,
+   "kwh": 28.9227154482,
+   "minutes_above_limit": 9015.0,
+   "scored_days": 11,
+   "scenario": "typical",
+   "arm": "correlation_only",
+   "rows": 4032,
+   "sha256": "875e48f754a7981dd022bba55f36ecd66cd7506db884ab0dcd9e8512065991d4",
+   "extra_kwh": -6.2209953539,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 27.0788764761,
+   "kwh": 93.9136098814,
+   "minutes_above_limit": 3815.0,
+   "scored_days": 11,
+   "scenario": "peak_fault",
+   "arm": "reference_hold26",
+   "rows": 4032,
+   "sha256": "12a3b036564cd9e75d1f4efaf176c3ad59b818b02206577c578177727fd76ee4",
+   "extra_kwh": 0.0,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 26.6789404075,
+   "kwh": 101.9840703127,
+   "minutes_above_limit": 485.0,
+   "scored_days": 11,
+   "scenario": "peak_fault",
+   "arm": "twin_most_protective",
+   "rows": 4032,
+   "sha256": "7a95227c5437df9a211ed4f29b67ff3cc543e7409573df5e28dc792b8c9c4b1e",
+   "extra_kwh": 8.0704604313,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 26.8473449763,
+   "kwh": 97.7005506695,
+   "minutes_above_limit": 715.0,
+   "scored_days": 11,
+   "scenario": "peak_fault",
+   "arm": "blunt_v1",
+   "rows": 4032,
+   "sha256": "6c512f5f35f1efbdd931b788094871405403b7562597c33895fdf2f4c22ea884",
+   "extra_kwh": 3.7869407881,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 27.4473897814,
+   "kwh": 89.8266435533,
+   "minutes_above_limit": 5900.0,
+   "scored_days": 11,
+   "scenario": "peak_fault",
+   "arm": "correlation_only",
+   "rows": 4032,
+   "sha256": "541cd92ebe2433c73a8bfbef3c67defe9ca7c6cfed85ca5e2c8c3f0cdcd762c5",
+   "extra_kwh": -4.0869663281,
+   "limit": 26.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 26.34800986,
+   "kwh": 85.5111900344,
+   "minutes_above_limit": 10130.0,
+   "scored_days": 11,
+   "scenario": "peak_tight",
+   "arm": "reference_hold26",
+   "rows": 4032,
+   "sha256": "dfd09408b1e78b44df97c4d862f1a4cf34a4ac34c4776d8d323aa7eceeb44e18",
+   "extra_kwh": 0.0,
+   "limit": 25.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 24.837794887,
+   "kwh": 103.6325875816,
+   "minutes_above_limit": 0.0,
+   "scored_days": 11,
+   "scenario": "peak_tight",
+   "arm": "twin",
+   "rows": 4032,
+   "sha256": "f5fd1dc690741b41c9cc391e9b33b2f8b12ad10ddd7027968ee7ec6048058351",
+   "extra_kwh": 18.1213975472,
+   "limit": 25.0,
+   "verdict": "safe"
+  },
+  {
+   "peak": 25.0149634318,
+   "kwh": 101.0719084888,
+   "minutes_above_limit": 5.0,
+   "scored_days": 11,
+   "scenario": "peak_tight",
+   "arm": "twin_milder",
+   "rows": 4032,
+   "sha256": "30bb392bc1676ea2410e26ae0249364d28f7e3c6e12e4949751c974e9a7e31ce",
+   "extra_kwh": 15.5607184544,
+   "limit": 25.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 25.5670906756,
+   "kwh": 93.9870575617,
+   "minutes_above_limit": 3850.0,
+   "scored_days": 11,
+   "scenario": "peak_tight",
+   "arm": "blunt_v1",
+   "rows": 4032,
+   "sha256": "adea94b11ea71e31633d895109da02f1ff36980f132d309837103ab5937a7f96",
+   "extra_kwh": 8.4758675273,
+   "limit": 25.0,
+   "verdict": "violates"
+  },
+  {
+   "peak": 27.2001228868,
+   "kwh": 77.6590043567,
+   "minutes_above_limit": 11010.0,
+   "scored_days": 11,
+   "scenario": "peak_tight",
+   "arm": "correlation_only",
+   "rows": 4032,
+   "sha256": "7bb9806f7ab6181962712bda4fce91aa28ebce01e493ae04ec8a7974cfd3cd3b",
+   "extra_kwh": -7.8521856777,
+   "limit": 25.0,
+   "verdict": "violates"
+  }
+ ],
+ "protocol_note": "Decisions frozen before any verification run (twin predictions sha256 eee6427430d9\u2026). Every arm is a fresh BOPTEST execution with seeds 7001\u20137004 that no training episode used.",
+ "summary": {
+  "scenarios": 4,
+  "twin_acted": 3,
+  "twin_acted_and_safe": 2,
+  "twin_abstained": [
+   "peak_fault"
+  ],
+  "abstentions_confirmed_by_measurement": 1,
+  "abstentions": 1,
+  "twin_bound_covers_measured_peak": "4/7",
+  "twin_peak_abs_error_C_mean": 0.351,
+  "twin_milder_unsafe_confirmed": "3/3",
+  "twin_vs_blunt_energy": [
+   {
+    "scenario": "typical",
+    "twin_extra_kwh": 4.99,
+    "blunt_extra_kwh": 6.8,
+    "saving_pct": 26.6
+   }
+  ],
+  "correlation_only_violations": "4/4",
+  "reference_violations": "4/4"
+ },
+ "rows": [
+  {
+   "scenario": "Peak day \u00b7 limit 26\u00b0C",
+   "arm": "Reference: hold 26\u00b0C",
+   "action": "hold 26\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 26.348009860006073,
+   "minutes_above_limit": 3635.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day \u00b7 limit 26\u00b0C",
+   "arm": "Twin: minimum safe action",
+   "action": "25.00\u00b0C for 14 h from 08:00",
+   "predicted_peak": 25.614,
+   "predicted_upper": 25.96,
+   "measured_peak": 26.096744675593982,
+   "minutes_above_limit": 35.0,
+   "extra_kwh": 8.152443585688474,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day \u00b7 limit 26\u00b0C",
+   "arm": "Twin: nearest cheaper action (called unsafe)",
+   "action": "25.00\u00b0C for 17 h from 04:00",
+   "predicted_peak": 25.692,
+   "predicted_upper": 26.038,
+   "measured_peak": 26.090128817593154,
+   "minutes_above_limit": 50.0,
+   "extra_kwh": 7.830304471016902,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day \u00b7 limit 26\u00b0C",
+   "arm": "v1 blunt: 25\u00b0C all day",
+   "action": "25.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 25.567090675556074,
+   "minutes_above_limit": 0.0,
+   "extra_kwh": 8.475867527279448,
+   "verdict": "safe",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day \u00b7 limit 26\u00b0C",
+   "arm": "Correlation-only: 27\u00b0C all day",
+   "action": "27.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 27.200122886822214,
+   "minutes_above_limit": 9620.0,
+   "extra_kwh": -7.852185677683607,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Typical day \u00b7 limit 26\u00b0C",
+   "arm": "Reference: hold 26\u00b0C",
+   "action": "hold 26\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 26.28332533181907,
+   "minutes_above_limit": 3425.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Typical day \u00b7 limit 26\u00b0C",
+   "arm": "Twin: minimum safe action",
+   "action": "25.25\u00b0C for 15 h from 08:00",
+   "predicted_peak": 25.604,
+   "predicted_upper": 25.949,
+   "measured_peak": 25.841242850109268,
+   "minutes_above_limit": 0.0,
+   "extra_kwh": 4.987558049910788,
+   "verdict": "safe",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Typical day \u00b7 limit 26\u00b0C",
+   "arm": "Twin: nearest cheaper action (called unsafe)",
+   "action": "25.25\u00b0C for 19 h from 03:00",
+   "predicted_peak": 25.761,
+   "predicted_upper": 26.106,
+   "measured_peak": 26.09635806003064,
+   "minutes_above_limit": 20.0,
+   "extra_kwh": 4.849173649696141,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Typical day \u00b7 limit 26\u00b0C",
+   "arm": "v1 blunt: 25\u00b0C all day",
+   "action": "25.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 25.39655964326812,
+   "minutes_above_limit": 0.0,
+   "extra_kwh": 6.795028820149923,
+   "verdict": "safe",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Typical day \u00b7 limit 26\u00b0C",
+   "arm": "Correlation-only: 27\u00b0C all day",
+   "action": "27.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 27.197761729649926,
+   "minutes_above_limit": 9015.0,
+   "extra_kwh": -6.22099535393162,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day + fan fault \u00b7 limit 26\u00b0C",
+   "arm": "Reference: hold 26\u00b0C",
+   "action": "hold 26\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 27.07887647606117,
+   "minutes_above_limit": 3815.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day + fan fault \u00b7 limit 26\u00b0C",
+   "arm": "Twin: most protective (abstained)",
+   "action": "22.00\u00b0C for 19 h from 00:00",
+   "predicted_peak": 26.155,
+   "predicted_upper": 26.5,
+   "measured_peak": 26.678940407545213,
+   "minutes_above_limit": 485.0,
+   "extra_kwh": 8.070460431290343,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day + fan fault \u00b7 limit 26\u00b0C",
+   "arm": "v1 blunt: 25\u00b0C all day",
+   "action": "25.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 26.847344976252316,
+   "minutes_above_limit": 715.0,
+   "extra_kwh": 3.7869407880576773,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day + fan fault \u00b7 limit 26\u00b0C",
+   "arm": "Correlation-only: 27\u00b0C all day",
+   "action": "27.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 27.44738978140049,
+   "minutes_above_limit": 5900.0,
+   "extra_kwh": -4.0869663280983985,
+   "verdict": "violates",
+   "limit": 26.0
+  },
+  {
+   "scenario": "Peak day \u00b7 tight limit 25\u00b0C",
+   "arm": "Reference: hold 26\u00b0C",
+   "action": "hold 26\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 26.348009860006073,
+   "minutes_above_limit": 10130.0,
+   "extra_kwh": 0.0,
+   "verdict": "violates",
+   "limit": 25.0
+  },
+  {
+   "scenario": "Peak day \u00b7 tight limit 25\u00b0C",
+   "arm": "Twin: minimum safe action",
+   "action": "24.00\u00b0C all day",
+   "predicted_peak": 24.553,
+   "predicted_upper": 24.898,
+   "measured_peak": 24.837794886957568,
+   "minutes_above_limit": 0.0,
+   "extra_kwh": 18.121397547191165,
+   "verdict": "safe",
+   "limit": 25.0
+  },
+  {
+   "scenario": "Peak day \u00b7 tight limit 25\u00b0C",
+   "arm": "Twin: nearest cheaper action (called unsafe)",
+   "action": "24.25\u00b0C all day",
+   "predicted_peak": 24.818,
+   "predicted_upper": 25.163,
+   "measured_peak": 25.014963431755973,
+   "minutes_above_limit": 5.0,
+   "extra_kwh": 15.560718454412026,
+   "verdict": "violates",
+   "limit": 25.0
+  },
+  {
+   "scenario": "Peak day \u00b7 tight limit 25\u00b0C",
+   "arm": "v1 blunt: 25\u00b0C all day",
+   "action": "25.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 25.567090675556074,
+   "minutes_above_limit": 3850.0,
+   "extra_kwh": 8.475867527279448,
+   "verdict": "violates",
+   "limit": 25.0
+  },
+  {
+   "scenario": "Peak day \u00b7 tight limit 25\u00b0C",
+   "arm": "Correlation-only: 27\u00b0C all day",
+   "action": "27.00\u00b0C all day",
+   "predicted_peak": null,
+   "predicted_upper": null,
+   "measured_peak": 27.200122886822214,
+   "minutes_above_limit": 11010.0,
+   "extra_kwh": -7.852185677683607,
+   "verdict": "violates",
+   "limit": 25.0
+  }
+ ]
+}

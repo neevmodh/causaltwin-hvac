@@ -1,0 +1,193 @@
+{
+ "results": {
+  "events": {
+   "cooling_saturation": 3664,
+   "fan_fault_start": 11,
+   "heatwave_onset": 693,
+   "occupancy_off": 1386,
+   "occupancy_on": 1386,
+   "setpoint_change": 3180
+  },
+  "closed_loop_confound": {
+   "unit": "K per 5-minute step per kW of cooling electricity",
+   "iv_estimate": -0.536,
+   "iv_ci95": [
+    -0.682,
+    -0.436
+   ],
+   "ols_estimate": -0.103,
+   "ols_ci95": [
+    -0.121,
+    -0.086
+   ],
+   "first_stage_r2": 0.53,
+   "episodes_used": 9,
+   "native_corr_cooling_power_vs_room_temp": 0.1,
+   "native_day_corr_cooling_kwh_vs_peak": 0.96
+  },
+  "graph": {
+   "v1_edges_stable": 12,
+   "v2_edges_stable": 8,
+   "kept": 5,
+   "removed": [
+    [
+     "Ec",
+     "Ef",
+     0
+    ],
+    [
+     "Tset",
+     "Ef",
+     0
+    ],
+    [
+     "Tset",
+     "T",
+     0
+    ],
+    [
+     "evSet",
+     "Ef",
+     0
+    ],
+    [
+     "evSet",
+     "T",
+     0
+    ],
+    [
+     "gain",
+     "T",
+     0
+    ],
+    [
+     "sol",
+     "T",
+     0
+    ]
+   ],
+   "added": [
+    [
+     "Ef",
+     "Ef",
+     4
+    ],
+    [
+     "gain",
+     "Ec",
+     1
+    ],
+    [
+     "gain",
+     "T",
+     1
+    ]
+   ],
+   "stability_threshold": 0.6,
+   "bootstrap_resamples": 30
+  },
+  "calibration": {
+   "peak_margin_C": 0.345,
+   "quantile": 0.9,
+   "calibration_days": 176,
+   "daily_peak_bias_cal_C": 0.062,
+   "daily_peak_mae_cal_C": 0.197,
+   "random_schedule_test": {
+    "episodes": 4,
+    "daily_peak_mae_C": 0.234,
+    "day_coverage": 0.795,
+    "episode_peak_coverage": 0.75,
+    "energy_rel_error": 0.052
+   },
+   "window_action_test": {
+    "episodes": 8,
+    "daily_peak_mae_C": 0.219,
+    "day_coverage": 0.841,
+    "episode_peak_coverage": 0.75,
+    "energy_rel_error": 0.092
+   }
+  },
+  "legacy_arm_validation": {
+   "peak_mae_C": 0.142,
+   "kwh_mae": 9.44,
+   "kwh_mean_relative_error": 0.134,
+   "effect_peak_rmse_C": 0.294,
+   "effect_peak_sign_accuracy": 1.0,
+   "effect_kwh_sign_accuracy": 1.0,
+   "peak_bound_coverage": 1.0,
+   "arms": 8
+  },
+  "weather_transfer_leave_one_scenario_out": {
+   "train_peak_test_typical": {
+    "peak_mae_C": 0.038,
+    "kwh_mean_rel_err": 1.875
+   },
+   "train_typical_test_peak": {
+    "peak_mae_C": 0.378,
+    "kwh_mean_rel_err": 0.685
+   }
+  },
+  "baselines_effect_of_lowering_setpoint": {
+   "cases": 4,
+   "correlation_only_slope_C_per_kwh_day": 0.544,
+   "sign_accuracy": {
+    "twin": 1.0,
+    "correlation_only": 0.0,
+    "v1_dose_response": 1.0
+   },
+   "peak_effect_rmse_C": {
+    "twin": 0.219,
+    "correlation_only": 2.872,
+    "v1_dose_response": 0.187
+   },
+   "kwh_effect_rmse": {
+    "twin": 19.223,
+    "v1_dose_response": 8.462
+   }
+  },
+  "drift_detection": {
+   "true_fault_day_index": 3,
+   "cusum_k": 0.5,
+   "cusum_h_chosen_on_calibration": {
+    "total_energy": 10,
+    "fan_energy": 6
+   },
+   "total_energy_signal": {
+    "detected": 2,
+    "of": 11,
+    "median_delay_days_after_fault": 4.0,
+    "false_alarms_on_healthy_episodes": 1,
+    "healthy_episodes_checked": 12
+   },
+   "fan_energy_signal": {
+    "detected": 11,
+    "of": 11,
+    "median_delay_days_after_fault": 2.0,
+    "false_alarms_on_healthy_episodes": 4,
+    "healthy_episodes_checked": 12
+   },
+   "sigma_kwh_per_day": {
+    "total_energy": 0.716,
+    "fan_energy": 0.113
+   }
+  },
+  "relearning_after_fault": {
+   "heldout_fault_episodes": 4,
+   "healthy_model": {
+    "daily_peak_mae_C": 0.533,
+    "energy_rel_error": 0.083
+   },
+   "fault_aware_model": {
+    "daily_peak_mae_C": 0.302,
+    "energy_rel_error": 0.101
+   }
+  }
+ },
+ "timings_s": {
+  "graph_v1_with_bootstrap_s": 142.8,
+  "graph_v2_with_bootstrap_s": 19.8,
+  "response_ensemble_fit_s": 10.9,
+  "search_two_scenarios_s": 64.6
+ },
+ "margin_C": 0.34532009804726016
+}
