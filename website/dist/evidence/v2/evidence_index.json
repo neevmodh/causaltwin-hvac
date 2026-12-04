@@ -8,6 +8,7 @@
   "probe": "Randomized probe schedule (training / calibration / test)",
   "window": "Daily-window action probe (training / calibration / test)",
   "fault": "Fan forced to 40% from day 3 (fault data)",
+  "weather": "New-weather window (transfer test, notebooks 13 and 14)",
   "court": "Pre-registered court run (verification only)"
  },
  "counts": {
@@ -15,6 +16,7 @@
   "probe": 32,
   "window": 52,
   "fault": 12,
+  "weather": 40,
   "court": 19
  },
  "hash_mismatches": 0,
@@ -103,6 +105,15 @@
    "bytes": 7514,
    "sha256": "68f91c0cb09dfa5e2b242f8befc1360c84adbdc3827c5cd285b6c2d3070784db",
    "note": "Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11)."
+  },
+  {
+   "id": "weather_transfer_v2.json",
+   "group": "result",
+   "title": "Weather transfer test",
+   "path": "evidence/boptest/v2/weather_transfer_v2.json",
+   "bytes": 1684,
+   "sha256": "f6d09fe6697e17c508b146525c4cd3f02ad355d9fb046e9af03493c403dcffd7",
+   "note": "Old vs refit twin on eight unseen summer windows: peak, energy, coverage and effect of lowering the setpoint (notebook 14)."
   },
   {
    "id": "stream_replay.json",
@@ -1816,6 +1827,726 @@
    },
    "fan_fault_day": null,
    "note": "Daily-window action probe (training / calibration / test)"
+  },
+  {
+   "id": "wx0_hold26",
+   "group": "weather",
+   "title": "wx0_hold26",
+   "path": "evidence/boptest/v2/weather/wx0_hold26.csv.gz",
+   "bytes": 175069,
+   "rows": 4032,
+   "scenario": "weather_day_164",
+   "manifest_sha256": "1e4e101d53a6f65e00860540f78e90c20f2a7efbc54e27e69470f00d3d5ed209",
+   "sha256": "1e4e101d53a6f65e00860540f78e90c20f2a7efbc54e27e69470f00d3d5ed209",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx0_hold25",
+   "group": "weather",
+   "title": "wx0_hold25",
+   "path": "evidence/boptest/v2/weather/wx0_hold25.csv.gz",
+   "bytes": 178115,
+   "rows": 4032,
+   "scenario": "weather_day_164",
+   "manifest_sha256": "c18a13acd044494280c4e69df2ea38cdc43b0fac170096ef345ea9a891cfa4e4",
+   "sha256": "c18a13acd044494280c4e69df2ea38cdc43b0fac170096ef345ea9a891cfa4e4",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx0_hold24",
+   "group": "weather",
+   "title": "wx0_hold24",
+   "path": "evidence/boptest/v2/weather/wx0_hold24.csv.gz",
+   "bytes": 180354,
+   "rows": 4032,
+   "scenario": "weather_day_164",
+   "manifest_sha256": "14f5f965143307d9f231b35ee48c824af4152aae9de71878d19bbf507209ccb1",
+   "sha256": "14f5f965143307d9f231b35ee48c824af4152aae9de71878d19bbf507209ccb1",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx0_win0",
+   "group": "weather",
+   "title": "wx0_win0",
+   "path": "evidence/boptest/v2/weather/wx0_win0.csv.gz",
+   "bytes": 176482,
+   "rows": 4032,
+   "scenario": "weather_day_164",
+   "manifest_sha256": "d1b9443ae09cc6ce5f3823289f9fdb9ecdb49d89695b6f6c617861246b96e77d",
+   "sha256": "d1b9443ae09cc6ce5f3823289f9fdb9ecdb49d89695b6f6c617861246b96e77d",
+   "window": {
+    "setpoint_c": 24.5,
+    "start_h": 4,
+    "hours": 4
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx0_win1",
+   "group": "weather",
+   "title": "wx0_win1",
+   "path": "evidence/boptest/v2/weather/wx0_win1.csv.gz",
+   "bytes": 169940,
+   "rows": 4032,
+   "scenario": "weather_day_164",
+   "manifest_sha256": "ef087b8479deba17eb26fb13a8bbb624c4b0c137ec00726700211c121e4d37e0",
+   "sha256": "ef087b8479deba17eb26fb13a8bbb624c4b0c137ec00726700211c121e4d37e0",
+   "window": {
+    "setpoint_c": 22.75,
+    "start_h": 10,
+    "hours": 14
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx1_hold26",
+   "group": "weather",
+   "title": "wx1_hold26",
+   "path": "evidence/boptest/v2/weather/wx1_hold26.csv.gz",
+   "bytes": 183417,
+   "rows": 4032,
+   "scenario": "weather_day_178",
+   "manifest_sha256": "bbc34183c95a62919ab648471e6d94a30fd47e5290830970efe2581660d51a76",
+   "sha256": "bbc34183c95a62919ab648471e6d94a30fd47e5290830970efe2581660d51a76",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx1_hold25",
+   "group": "weather",
+   "title": "wx1_hold25",
+   "path": "evidence/boptest/v2/weather/wx1_hold25.csv.gz",
+   "bytes": 186369,
+   "rows": 4032,
+   "scenario": "weather_day_178",
+   "manifest_sha256": "e03d04748d52ef2f6d0e967320911f3a2e0e16ecb875355559a65f9a42b00285",
+   "sha256": "e03d04748d52ef2f6d0e967320911f3a2e0e16ecb875355559a65f9a42b00285",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx1_hold24",
+   "group": "weather",
+   "title": "wx1_hold24",
+   "path": "evidence/boptest/v2/weather/wx1_hold24.csv.gz",
+   "bytes": 189175,
+   "rows": 4032,
+   "scenario": "weather_day_178",
+   "manifest_sha256": "25def358fd3d50b7a7033101f31a4f19ca2a73a9f70800839c82c8a08035b255",
+   "sha256": "25def358fd3d50b7a7033101f31a4f19ca2a73a9f70800839c82c8a08035b255",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx1_win0",
+   "group": "weather",
+   "title": "wx1_win0",
+   "path": "evidence/boptest/v2/weather/wx1_win0.csv.gz",
+   "bytes": 183334,
+   "rows": 4032,
+   "scenario": "weather_day_178",
+   "manifest_sha256": "601e07faf06204bb91a67c55b78a3dfcf63285e28f664b803994be3f9bc3d9b7",
+   "sha256": "601e07faf06204bb91a67c55b78a3dfcf63285e28f664b803994be3f9bc3d9b7",
+   "window": {
+    "setpoint_c": 22.75,
+    "start_h": 5,
+    "hours": 8
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx1_win1",
+   "group": "weather",
+   "title": "wx1_win1",
+   "path": "evidence/boptest/v2/weather/wx1_win1.csv.gz",
+   "bytes": 185966,
+   "rows": 4032,
+   "scenario": "weather_day_178",
+   "manifest_sha256": "60da65b7dbd4d8bebfacea0a761cc1503dd3fdf9da876837cf5c1001ce5291b4",
+   "sha256": "60da65b7dbd4d8bebfacea0a761cc1503dd3fdf9da876837cf5c1001ce5291b4",
+   "window": {
+    "setpoint_c": 23.75,
+    "start_h": 5,
+    "hours": 8
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx2_hold26",
+   "group": "weather",
+   "title": "wx2_hold26",
+   "path": "evidence/boptest/v2/weather/wx2_hold26.csv.gz",
+   "bytes": 186051,
+   "rows": 4032,
+   "scenario": "weather_day_192",
+   "manifest_sha256": "c9ec9112765400b4348914f58e231ae38c013b26052dd496a3484611ee55cbdf",
+   "sha256": "c9ec9112765400b4348914f58e231ae38c013b26052dd496a3484611ee55cbdf",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx2_hold25",
+   "group": "weather",
+   "title": "wx2_hold25",
+   "path": "evidence/boptest/v2/weather/wx2_hold25.csv.gz",
+   "bytes": 189004,
+   "rows": 4032,
+   "scenario": "weather_day_192",
+   "manifest_sha256": "cea5da89b2e9eb1a8edb6467aab57946fd0f20b3b73418d1950048dc1d5dcdab",
+   "sha256": "cea5da89b2e9eb1a8edb6467aab57946fd0f20b3b73418d1950048dc1d5dcdab",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx2_hold24",
+   "group": "weather",
+   "title": "wx2_hold24",
+   "path": "evidence/boptest/v2/weather/wx2_hold24.csv.gz",
+   "bytes": 192296,
+   "rows": 4032,
+   "scenario": "weather_day_192",
+   "manifest_sha256": "32cbf3578f36efa5db35bf21351386276c58a69df44c8111b9264593fa0af7fd",
+   "sha256": "32cbf3578f36efa5db35bf21351386276c58a69df44c8111b9264593fa0af7fd",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx2_win0",
+   "group": "weather",
+   "title": "wx2_win0",
+   "path": "evidence/boptest/v2/weather/wx2_win0.csv.gz",
+   "bytes": 188159,
+   "rows": 4032,
+   "scenario": "weather_day_192",
+   "manifest_sha256": "2232699aaedede198abe803640d84793bc3f1e8fb29eb0393ac1715c794ba798",
+   "sha256": "2232699aaedede198abe803640d84793bc3f1e8fb29eb0393ac1715c794ba798",
+   "window": {
+    "setpoint_c": 24.25,
+    "start_h": 6,
+    "hours": 7
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx2_win1",
+   "group": "weather",
+   "title": "wx2_win1",
+   "path": "evidence/boptest/v2/weather/wx2_win1.csv.gz",
+   "bytes": 184874,
+   "rows": 4032,
+   "scenario": "weather_day_192",
+   "manifest_sha256": "5cf2b1bb6407cb990bd1ea43805d9ac73c08a50f3b6f4a6e37e90b24b556810a",
+   "sha256": "5cf2b1bb6407cb990bd1ea43805d9ac73c08a50f3b6f4a6e37e90b24b556810a",
+   "window": {
+    "setpoint_c": 23.75,
+    "start_h": 15,
+    "hours": 3
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx3_hold26",
+   "group": "weather",
+   "title": "wx3_hold26",
+   "path": "evidence/boptest/v2/weather/wx3_hold26.csv.gz",
+   "bytes": 183340,
+   "rows": 4032,
+   "scenario": "weather_day_206",
+   "manifest_sha256": "57f2bdefb8ffceca5c81ab20ff0dbb8592cfb7c5e0bf48fafa30329fed993311",
+   "sha256": "57f2bdefb8ffceca5c81ab20ff0dbb8592cfb7c5e0bf48fafa30329fed993311",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx3_hold25",
+   "group": "weather",
+   "title": "wx3_hold25",
+   "path": "evidence/boptest/v2/weather/wx3_hold25.csv.gz",
+   "bytes": 186056,
+   "rows": 4032,
+   "scenario": "weather_day_206",
+   "manifest_sha256": "bdbaf01b88fcd87d3755b9ae2866c6f79c85ef2996da070e065b4a36c9af9be7",
+   "sha256": "bdbaf01b88fcd87d3755b9ae2866c6f79c85ef2996da070e065b4a36c9af9be7",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx3_hold24",
+   "group": "weather",
+   "title": "wx3_hold24",
+   "path": "evidence/boptest/v2/weather/wx3_hold24.csv.gz",
+   "bytes": 188724,
+   "rows": 4032,
+   "scenario": "weather_day_206",
+   "manifest_sha256": "770b78486ca35b792da5d3df39851d6c9f5ddaddfe0af2a08e2cd58819c86a64",
+   "sha256": "770b78486ca35b792da5d3df39851d6c9f5ddaddfe0af2a08e2cd58819c86a64",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx3_win0",
+   "group": "weather",
+   "title": "wx3_win0",
+   "path": "evidence/boptest/v2/weather/wx3_win0.csv.gz",
+   "bytes": 179065,
+   "rows": 4032,
+   "scenario": "weather_day_206",
+   "manifest_sha256": "e8bfa4d9a9587792810228775c305bab1b213769bb1356f251c9ddbe4a118572",
+   "sha256": "e8bfa4d9a9587792810228775c305bab1b213769bb1356f251c9ddbe4a118572",
+   "window": {
+    "setpoint_c": 23,
+    "start_h": 7,
+    "hours": 7
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx3_win1",
+   "group": "weather",
+   "title": "wx3_win1",
+   "path": "evidence/boptest/v2/weather/wx3_win1.csv.gz",
+   "bytes": 182333,
+   "rows": 4032,
+   "scenario": "weather_day_206",
+   "manifest_sha256": "f4f707ddbdc9835ea7eebe6ce41a6f60d1fab8979244f6f4f9877dad7650c365",
+   "sha256": "f4f707ddbdc9835ea7eebe6ce41a6f60d1fab8979244f6f4f9877dad7650c365",
+   "window": {
+    "setpoint_c": 23.25,
+    "start_h": 4,
+    "hours": 14
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx4_hold26",
+   "group": "weather",
+   "title": "wx4_hold26",
+   "path": "evidence/boptest/v2/weather/wx4_hold26.csv.gz",
+   "bytes": 176371,
+   "rows": 4032,
+   "scenario": "weather_day_220",
+   "manifest_sha256": "2e5a3b8e27d70a7ad594739aeefb83cd539377da6a031bee702d729a0e4481df",
+   "sha256": "2e5a3b8e27d70a7ad594739aeefb83cd539377da6a031bee702d729a0e4481df",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx4_hold25",
+   "group": "weather",
+   "title": "wx4_hold25",
+   "path": "evidence/boptest/v2/weather/wx4_hold25.csv.gz",
+   "bytes": 178612,
+   "rows": 4032,
+   "scenario": "weather_day_220",
+   "manifest_sha256": "703aae0e1dfbec048fc3e382ecac42ca2e2da15e76de3af09581cde9f013f080",
+   "sha256": "703aae0e1dfbec048fc3e382ecac42ca2e2da15e76de3af09581cde9f013f080",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx4_hold24",
+   "group": "weather",
+   "title": "wx4_hold24",
+   "path": "evidence/boptest/v2/weather/wx4_hold24.csv.gz",
+   "bytes": 181364,
+   "rows": 4032,
+   "scenario": "weather_day_220",
+   "manifest_sha256": "342969d75ec2481a07368843fd44e6016268be90b1cb7ceb66bf07791e4ff4b1",
+   "sha256": "342969d75ec2481a07368843fd44e6016268be90b1cb7ceb66bf07791e4ff4b1",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx4_win0",
+   "group": "weather",
+   "title": "wx4_win0",
+   "path": "evidence/boptest/v2/weather/wx4_win0.csv.gz",
+   "bytes": 177257,
+   "rows": 4032,
+   "scenario": "weather_day_220",
+   "manifest_sha256": "aa1a27936a542f8acb68debe6a222aca0d65ec84fa4fe4cfdcad492777e1ec9e",
+   "sha256": "aa1a27936a542f8acb68debe6a222aca0d65ec84fa4fe4cfdcad492777e1ec9e",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 2,
+    "hours": 1
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx4_win1",
+   "group": "weather",
+   "title": "wx4_win1",
+   "path": "evidence/boptest/v2/weather/wx4_win1.csv.gz",
+   "bytes": 164431,
+   "rows": 4032,
+   "scenario": "weather_day_220",
+   "manifest_sha256": "0b48b38a39861971b8a4e3f633ddde75eb5223ab75c20e11ac777fc31e3abd29",
+   "sha256": "0b48b38a39861971b8a4e3f633ddde75eb5223ab75c20e11ac777fc31e3abd29",
+   "window": {
+    "setpoint_c": 22.25,
+    "start_h": 13,
+    "hours": 11
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx5_hold26",
+   "group": "weather",
+   "title": "wx5_hold26",
+   "path": "evidence/boptest/v2/weather/wx5_hold26.csv.gz",
+   "bytes": 180422,
+   "rows": 4032,
+   "scenario": "weather_day_234",
+   "manifest_sha256": "913c0c6de60ecb5560e6f0f2b4f59ed98a383e2748a3814900b621f1cf03a441",
+   "sha256": "913c0c6de60ecb5560e6f0f2b4f59ed98a383e2748a3814900b621f1cf03a441",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx5_hold25",
+   "group": "weather",
+   "title": "wx5_hold25",
+   "path": "evidence/boptest/v2/weather/wx5_hold25.csv.gz",
+   "bytes": 182961,
+   "rows": 4032,
+   "scenario": "weather_day_234",
+   "manifest_sha256": "1bc1494b0bc5f9072637264928c5efd3a8a9c4c507689042b2b28e8d11326c69",
+   "sha256": "1bc1494b0bc5f9072637264928c5efd3a8a9c4c507689042b2b28e8d11326c69",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx5_hold24",
+   "group": "weather",
+   "title": "wx5_hold24",
+   "path": "evidence/boptest/v2/weather/wx5_hold24.csv.gz",
+   "bytes": 184906,
+   "rows": 4032,
+   "scenario": "weather_day_234",
+   "manifest_sha256": "211fffe9a730bc9dda661d0690accae87eada1ff798a14f51ed8c80c321b6ce9",
+   "sha256": "211fffe9a730bc9dda661d0690accae87eada1ff798a14f51ed8c80c321b6ce9",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx5_win0",
+   "group": "weather",
+   "title": "wx5_win0",
+   "path": "evidence/boptest/v2/weather/wx5_win0.csv.gz",
+   "bytes": 185904,
+   "rows": 4032,
+   "scenario": "weather_day_234",
+   "manifest_sha256": "da1e39f9c7bb937c840ea8df099111e04e078d4431bc8b01529520c81a6d0d7a",
+   "sha256": "da1e39f9c7bb937c840ea8df099111e04e078d4431bc8b01529520c81a6d0d7a",
+   "window": {
+    "setpoint_c": 23.5,
+    "start_h": 4,
+    "hours": 7
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx5_win1",
+   "group": "weather",
+   "title": "wx5_win1",
+   "path": "evidence/boptest/v2/weather/wx5_win1.csv.gz",
+   "bytes": 171810,
+   "rows": 4032,
+   "scenario": "weather_day_234",
+   "manifest_sha256": "d164b094382e9dc7b4b836ac24f7d2d8fc586f869110b710083cd351329759d3",
+   "sha256": "d164b094382e9dc7b4b836ac24f7d2d8fc586f869110b710083cd351329759d3",
+   "window": {
+    "setpoint_c": 23,
+    "start_h": 16,
+    "hours": 7
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx6_hold26",
+   "group": "weather",
+   "title": "wx6_hold26",
+   "path": "evidence/boptest/v2/weather/wx6_hold26.csv.gz",
+   "bytes": 173837,
+   "rows": 4032,
+   "scenario": "weather_day_248",
+   "manifest_sha256": "f8cfcd19ff8c1bbbdf888f083ab4ae7d87d5a401781056684a58b03cea28d12e",
+   "sha256": "f8cfcd19ff8c1bbbdf888f083ab4ae7d87d5a401781056684a58b03cea28d12e",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx6_hold25",
+   "group": "weather",
+   "title": "wx6_hold25",
+   "path": "evidence/boptest/v2/weather/wx6_hold25.csv.gz",
+   "bytes": 176633,
+   "rows": 4032,
+   "scenario": "weather_day_248",
+   "manifest_sha256": "d1a76e4933895eee31b5512bfe1277705f6deb9ce3f891c67c69a1dc1906cbc5",
+   "sha256": "d1a76e4933895eee31b5512bfe1277705f6deb9ce3f891c67c69a1dc1906cbc5",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx6_hold24",
+   "group": "weather",
+   "title": "wx6_hold24",
+   "path": "evidence/boptest/v2/weather/wx6_hold24.csv.gz",
+   "bytes": 179347,
+   "rows": 4032,
+   "scenario": "weather_day_248",
+   "manifest_sha256": "34893a1a6a5caedcb2c0bb94ecd36d3ecd51314ecb6696d17db2028c6468904c",
+   "sha256": "34893a1a6a5caedcb2c0bb94ecd36d3ecd51314ecb6696d17db2028c6468904c",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx6_win0",
+   "group": "weather",
+   "title": "wx6_win0",
+   "path": "evidence/boptest/v2/weather/wx6_win0.csv.gz",
+   "bytes": 182620,
+   "rows": 4032,
+   "scenario": "weather_day_248",
+   "manifest_sha256": "91d3d8bd84bb8608dc719529f236923583a5d9beafdd4c9a9c3f4cb1c08fc472",
+   "sha256": "91d3d8bd84bb8608dc719529f236923583a5d9beafdd4c9a9c3f4cb1c08fc472",
+   "window": {
+    "setpoint_c": 23,
+    "start_h": 1,
+    "hours": 10
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx6_win1",
+   "group": "weather",
+   "title": "wx6_win1",
+   "path": "evidence/boptest/v2/weather/wx6_win1.csv.gz",
+   "bytes": 177272,
+   "rows": 4032,
+   "scenario": "weather_day_248",
+   "manifest_sha256": "aceba30cb8c26d9cddaab4963741aa9bbb739cc7de40266472896a5b9b12caa6",
+   "sha256": "aceba30cb8c26d9cddaab4963741aa9bbb739cc7de40266472896a5b9b12caa6",
+   "window": {
+    "setpoint_c": 23.5,
+    "start_h": 4,
+    "hours": 12
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx7_hold26",
+   "group": "weather",
+   "title": "wx7_hold26",
+   "path": "evidence/boptest/v2/weather/wx7_hold26.csv.gz",
+   "bytes": 168721,
+   "rows": 4032,
+   "scenario": "weather_day_264",
+   "manifest_sha256": "9391cf4ff3e398d85721674c6d35582f8489dd2264a716250c3a2e4ff6471c8d",
+   "sha256": "9391cf4ff3e398d85721674c6d35582f8489dd2264a716250c3a2e4ff6471c8d",
+   "window": {
+    "setpoint_c": 26,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx7_hold25",
+   "group": "weather",
+   "title": "wx7_hold25",
+   "path": "evidence/boptest/v2/weather/wx7_hold25.csv.gz",
+   "bytes": 170831,
+   "rows": 4032,
+   "scenario": "weather_day_264",
+   "manifest_sha256": "44dd50b5e7547bc388be4fe2b1a66e55d1c7745f75b5d703c4148a09487f846e",
+   "sha256": "44dd50b5e7547bc388be4fe2b1a66e55d1c7745f75b5d703c4148a09487f846e",
+   "window": {
+    "setpoint_c": 25,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx7_hold24",
+   "group": "weather",
+   "title": "wx7_hold24",
+   "path": "evidence/boptest/v2/weather/wx7_hold24.csv.gz",
+   "bytes": 172857,
+   "rows": 4032,
+   "scenario": "weather_day_264",
+   "manifest_sha256": "904dcda76d86eccaccdb627d55272143a1e3dc1ddf3b1c54967d8b44168948fc",
+   "sha256": "904dcda76d86eccaccdb627d55272143a1e3dc1ddf3b1c54967d8b44168948fc",
+   "window": {
+    "setpoint_c": 24,
+    "start_h": 0,
+    "hours": 24
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx7_win0",
+   "group": "weather",
+   "title": "wx7_win0",
+   "path": "evidence/boptest/v2/weather/wx7_win0.csv.gz",
+   "bytes": 167839,
+   "rows": 4032,
+   "scenario": "weather_day_264",
+   "manifest_sha256": "3cb1fb7f0b244c5c129fb4e135fd97afe0ebb99a4521c0b35acb08cc7ec3aa0f",
+   "sha256": "3cb1fb7f0b244c5c129fb4e135fd97afe0ebb99a4521c0b35acb08cc7ec3aa0f",
+   "window": {
+    "setpoint_c": 23.5,
+    "start_h": 7,
+    "hours": 14
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
+  },
+  {
+   "id": "wx7_win1",
+   "group": "weather",
+   "title": "wx7_win1",
+   "path": "evidence/boptest/v2/weather/wx7_win1.csv.gz",
+   "bytes": 167607,
+   "rows": 4032,
+   "scenario": "weather_day_264",
+   "manifest_sha256": "5b4eb1032bf6a2ad42960c2e9e52632393b59b0f154e17c7da93e514737cc6f0",
+   "sha256": "5b4eb1032bf6a2ad42960c2e9e52632393b59b0f154e17c7da93e514737cc6f0",
+   "window": {
+    "setpoint_c": 23,
+    "start_h": 8,
+    "hours": 5
+   },
+   "fan_fault_day": null,
+   "note": "New-weather window (transfer test, notebooks 13 and 14)"
   },
   {
    "id": "peak__reference_hold26",

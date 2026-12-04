@@ -2,7 +2,7 @@
 export const idx = await fetch('evidence/v2/evidence_index.json').then(r => r.json());
 export const state = { group: 'all', q: '', sort: 'id', selected: new Set(), open: null };
 export const $ = id => document.getElementById(id);
-export const GROUP_LABEL = { random: 'Random schedule', probe: 'Probe', window: 'Window action', fault: 'Fan fault', court: 'Court run', result: 'Result file' };
+export const GROUP_LABEL = { random: 'Random schedule', probe: 'Probe', window: 'Window action', weather: 'New weather', fault: 'Fan fault', court: 'Court run', result: 'Result file' };
 export const items = [...idx.items, ...idx.files.map(f => ({ ...f, rows: null }))];
 export const byId = Object.fromEntries(items.map(i => [i.id, i]));
 const bus = new EventTarget();
