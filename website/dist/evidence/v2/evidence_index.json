@@ -56,17 +56,17 @@
   },
   {
    "label": "Court 2 protocol committed (twin v2.1)",
-   "hash": "25150f1",
+   "hash": "13a8721",
    "date": "2026-12-04T17:00:49+05:30",
    "subject": "Court 2: freeze twin v2.1 decisions and protocol on fresh seeds 7101-7104 before any run",
-   "url": "https://github.com/neevmodh/causaltwin-hvac/commit/25150f1"
+   "url": "https://github.com/neevmodh/causaltwin-hvac/commit/13a8721"
   },
   {
    "label": "Court 2 results committed",
-   "hash": "15adac1",
+   "hash": "d8794da",
    "date": "2026-12-04T17:07:50+05:30",
    "subject": "Court 2 results: twin v2.1 safe in 3 of 3 actions, abstention confirmed, v2.0 pick 2 of 3",
-   "url": "https://github.com/neevmodh/causaltwin-hvac/commit/15adac1"
+   "url": "https://github.com/neevmodh/causaltwin-hvac/commit/d8794da"
   }
  ],
  "files": [
@@ -132,6 +132,15 @@
    "bytes": 6326,
    "sha256": "b3b60c55b36a5407310c4d17b6b236a82b32b4f45ef2a38d5e2a36b28f92dfeb",
    "note": "Group-conditional margin, cost scale and the stuck-fan detector, each scored on data it never saw (notebook 17)."
+  },
+  {
+   "id": "knob2_results.json",
+   "group": "result",
+   "title": "Second knob and second fault probe",
+   "path": "evidence/boptest/v2/knob2_results.json",
+   "bytes": 4424,
+   "sha256": "10788cee487b121b1b28ecb60eea788c30dddf7fd4dda95feea29910c320e7c5",
+   "note": "Supply-temperature and fan actions and a stuck supply-temperature fault, one run each, with the stuck-fan rule applied (notebook 19)."
   },
   {
    "id": "court2_protocol.json",

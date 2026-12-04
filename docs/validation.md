@@ -45,3 +45,20 @@ Three weaknesses were fixed with rules chosen on part of the data and scored on 
 * **Detector.** Moving the CUSUM threshold using more healthy data only reduced false alarms from 11/32 to 8/32; refitting the fan model on more weather made it worse (15/32). A stuck-fan signature (daily supply-airflow std below half the smallest healthy value, 0.0006) flags 0 of 32 unseen healthy episodes and 0 of 1,664 healthy days, and all 11 fault episodes within 1 day. Caveats: it is specific to a stuck or capped fan, and the nearest healthy day (std 0.0012) is only 2x above the threshold.
 * **Court 2** (decisions and protocol committed 17:00:49, results 17:07:50 on 4 Dec 2026): v2.1 picks peak 24.5 C / 16 h (measured 25.31 C, +13.0 kWh), typical 24.75 C / 17 h (25.21 C, +8.6 kWh), tight limit 23.5 C all day (24.50 C, +28.4 kWh): 3 of 3 safe. Fan-fault abstention confirmed (every tried action violated). All three "nearest cheaper" calls unsafe. The v2.0 picks on the same runs: 2 of 3 safe (peak day 26.10 C). The blunt 25 C all-day fix was safe and cheaper than v2.1 on the peak day (+8.5 vs +13.0 kWh).
 * **Limits of court 2.** BOPTEST ignores the seed (docs/errata.md), so court 2 replays court-1 weather; the v2.1 margin method was chosen after seeing the court-1 miss. It is a pre-registered re-test of new picks, not a blind test and not evidence of new-weather generalization. The weather evidence is the leave-one-group-out result above.
+
+## A second knob and a second fault (notebook 19, measured, one run per arm, peak-day weather)
+
+Reference: 26 C setpoint held, peak 26.35 C, 85.6 kWh (cooling + fan + heating) over complete days.
+
+| Arm | Peak | Extra kWh | Peak change |
+|---|---|---|---|
+| Setpoint 25 C all day | 25.57 | +8.5 | -0.78 |
+| Supply temp 285 K (12 C) | 26.08 | +40.2 | -0.27 |
+| Supply temp 288 K | 26.81 | +3.9 | +0.46 |
+| Supply temp 291 K | 26.29 | +2.3 | -0.06 |
+| Fan capped 0.7 | 26.08 | +31.9 | -0.27 |
+| Fan capped 0.5 | 26.53 | +17.3 | +0.18 |
+| Setpoint 25 C + supply 288 K | 26.02 | +11.5 | -0.33 |
+
+* **No second-knob action tried beat the setpoint alone.** The best supply-temperature or fan action cut the peak by 0.27 C for +32 to +40 kWh; the setpoint cut it by 0.78 C for +8.5 kWh. Supply temperature is non-monotone (288 K made the peak worse), and adding it to the setpoint made things worse than the setpoint alone. So on this plant, one knob is not only a simplification: in this probe it was also the best one. This is seven actions, one run each, one weather. It is not a search of the whole second-knob space, and the twin does not model these knobs.
+* **The stuck-fan rule does not catch a different fault.** Supply temperature stuck at 27 C from day 3 raised the room 1.4 C above the reference on day 3 and 3.4 C by day 7 (peak 31.7 C), yet the airflow rule flagged only days 6, 7 and 12 (the fan still modulates; those are incidental). A capped fan, whose airflow is flat, is flagged every day from day 3, as designed (fan capped from the start, the 0.7 and 0.5 arms, are flagged too, correctly: flat airflow). The rule is a fan-fault detector, not a general one. A general detector needs a signal tied to the room (twin prediction error); a 1.4 C shift on day 3 is well above the twin's typical 0.2 to 0.5 C daily peak error, but we have not tested a threshold on healthy runs, so we make no detection claim for it.

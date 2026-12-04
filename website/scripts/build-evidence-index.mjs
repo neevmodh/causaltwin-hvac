@@ -68,6 +68,7 @@ const FILES = [
   ['graph_versions_v2.json', 'Causal graph versions', 'PCMCI+ edges with strength and bootstrap stability for the healthy and the faulty plant.'],
   ['probability_calibration.json', 'Failure-probability calibration', 'Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11).'],
   ['twin_v21_calibration.json', 'Twin v2.1 calibration', 'Group-conditional margin, cost scale and the stuck-fan detector, each scored on data it never saw (notebook 17).'],
+  ['knob2_results.json', 'Second knob and second fault probe', 'Supply-temperature and fan actions and a stuck supply-temperature fault, one run each, with the stuck-fan rule applied (notebook 19).'],
   ['court2_protocol.json', 'Court 2 protocol', 'Margin, rule, scenarios and the SHA-256 of the frozen v2.1 decisions. Committed before any court-2 run.'],
   ['court2_decisions.json', 'Court 2 frozen decisions', 'What twin v2.1 and v2.0 would each do in every scenario, frozen before the runs.'],
   ['court2_results.json', 'Court 2 results', 'Measured peaks, minutes above limit, energy and verdict for every court-2 arm (notebook 18).'],
