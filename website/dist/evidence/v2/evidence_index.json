@@ -105,6 +105,15 @@
    "note": "Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11)."
   },
   {
+   "id": "stream_replay.json",
+   "group": "result",
+   "title": "Streaming monitor replay",
+   "path": "evidence/boptest/v2/stream_replay.json",
+   "bytes": 42943,
+   "sha256": "8e1387c964e902ae5289a97a0a4bfe91d0f96124e9316f438eb2ed00b791ea8d",
+   "note": "Day-by-day CUSUM, model in use and predicted vs measured peak for 23 streams (notebook 12)."
+  },
+  {
    "id": "twin_predictions_frozen.json",
    "group": "result",
    "title": "Frozen predictions",

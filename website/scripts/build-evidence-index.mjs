@@ -49,6 +49,7 @@ const FILES = [
   ['engine_results.json', 'Engine metrics', 'Closed-loop IV estimate, calibration, held-out arms, baselines, drift detection, re-learning.'],
   ['graph_versions_v2.json', 'Causal graph versions', 'PCMCI+ edges with strength and bootstrap stability for the healthy and the faulty plant.'],
   ['probability_calibration.json', 'Failure-probability calibration', 'Calibration residuals, held-out reliability tables and predicted failure-probability reduction for the court actions (notebook 11).'],
+  ['stream_replay.json', 'Streaming monitor replay', 'Day-by-day CUSUM, model in use and predicted vs measured peak for 23 streams (notebook 12).'],
   ['twin_predictions_frozen.json', 'Frozen predictions', 'The twin\'s full action table, hashed into the protocol.']
 ];
 const files = FILES.map(([f, title, note]) => { const p = resolve(v2, f); return { id: f, group: 'result', title, path: `evidence/boptest/v2/${f}`, bytes: statSync(p).size, sha256: sha(p), note }; });
