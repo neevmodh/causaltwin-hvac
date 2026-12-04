@@ -24,15 +24,18 @@ for (const row of calib.court_actions) {
   const got = Math.round(pExceed(row.predicted_peak_C, row.limit_C) * 1000) / 1000, ok = Math.abs(got - row.P_fail_action) < 0.0006;
   console.log(`${ok ? 'OK  ' : 'FAIL'} P(fail) ${row.scenario}/${row.arm}: notebook=${row.P_fail_action} browser=${got}`); if (!ok) bad++;
 }
-// lab margin switch: with the wide margin the browser must pick what notebook 15 derived
-const mr = JSON.parse(readFileSync(new URL('../dist/evidence/v2/margin_recalibration.json', import.meta.url), 'utf8'));
-const wide = mr.margin_needed_for_exactly_90pct_on_test.original_test;
-for (const [name, [scn, limit]] of Object.entries(cases)) {
+// twin v2.1: with the v2.1 margin the browser search must reproduce the decisions frozen for court 2, and the scaled cost must match
+const v21 = JSON.parse(readFileSync(new URL('../dist/evidence/v2/twin_v21_calibration.json', import.meta.url), 'utf8'));
+const c2 = JSON.parse(readFileSync(new URL('../dist/evidence/v2/court2_decisions.json', import.meta.url), 'utf8'));
+const M21 = v21.margin_group_conditional.summary.final_group_margin_C, K21 = v21.cost_scale.k_fitted_on_windows_0_3;
+const c2cases = { peak: ['peak', 26], typical: ['typical', 26], peak_fault: ['peak_fault', 26], peak_tight: ['peak', 25] };
+for (const [name, [scn, limit]] of Object.entries(c2cases)) {
   const t = model.scenarios[scn]; let best = null;
-  const baseOk = t.baseline.peak_pred + wide <= limit;
-  if (!baseOk) for (const a of t.actions) if (a[3] + wide <= limit && (!best || a[5] < best[5] || (a[5] === best[5] && a[2] < best[2]))) best = a;
-  const got = baseOk ? 'none-needed' : best ? `${best[0]} C / ${best[2]} h @ ${String(best[1]).padStart(2, '0')}:00, +${best[5]} kWh` : 'abstain';
-  const want = mr.recommendations_predicted_not_executed.find(r => r.case === name).margin_for_90pct_decision, ok = got.replace(/(\d)\.0 /g, '$1 ').replace(/^(\d+) C/, '$1 C') === want.replace(/(\d)\.0 /g, '$1 ');
-  console.log(`${ok ? 'OK  ' : 'FAIL'} wide margin ${name}: notebook15="${want}" browser="${got}"`); if (!ok) bad++;
+  const baseOk = t.baseline.peak_pred + M21 <= limit;
+  if (!baseOk) for (const a of t.actions) if (a[3] + M21 <= limit && (!best || a[5] < best[5] || (a[5] === best[5] && a[2] < best[2]))) best = a;
+  const want = c2.decisions[name].twin_v21, got = baseOk ? 'none-needed' : best ? 'act' : 'abstain';
+  let ok = want.decision === got;
+  if (ok && got === 'act') ok = want.best.setpoint_C === best[0] && want.best.start_hour === best[1] && want.best.duration_h === best[2] && Math.abs(want.best.scaled_extra_kwh - K21 * best[5]) < 0.01;
+  console.log(`${ok ? 'OK  ' : 'FAIL'} v2.1 ${name}: frozen=${want.decision}${want.best ? ` ${want.best.setpoint_C}C/${want.best.duration_h}h@${want.best.start_hour}` : ''} browser=${got}${best ? ` ${best[0]}C/${best[2]}h@${best[1]}` : ''}`); if (!ok) bad++;
 }
 process.exit(bad ? 1 : 0);
