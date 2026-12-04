@@ -6,8 +6,8 @@
 <title>CausalTwin · a twin graded by an emulator it did not write</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/effects.css"><link rel="stylesheet" href="assets/home.css">
-<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="assets/effects.js"></script><script type="module" src="assets/home.js"></script>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/effects.css"><link rel="stylesheet" href="assets/tilt.css"><link rel="stylesheet" href="assets/home.css">
+<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="assets/effects.js"></script><script type="module" src="assets/tilt.js"></script><script type="module" src="assets/home.js"></script>
 </head><body>
 <main>
 <section class="hero shell"><div class="hero-grid">
@@ -26,10 +26,10 @@
 </div></section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>frozen first</span><span>★</span><span>executed in BOPTEST</span><span>★</span><span>losses reported</span><span>★</span><span>abstains when unsure</span><span>★</span><span>frozen first</span><span>★</span><span>executed in BOPTEST</span><span>★</span><span>losses reported</span><span>★</span><span>abstains when unsure</span><span>★</span></div></div>
 <section class="shell stats">
-  <div class="stat" data-reveal><div class="stat-num" data-count="99">0</div><span class="l">BOPTEST episodes the twin learned from</span></div>
-  <div class="stat" data-reveal style="--d:.08s"><div class="stat-num" data-count="0.96" data-dec="2" data-prefix="+">0</div><span class="l">day-level correlation of cooling energy with peak temperature: the closed loop lying</span></div>
-  <div class="stat" data-reveal style="--d:.16s"><div class="stat-num" data-count="0.54" data-dec="2" data-prefix="−">0</div><span class="l">corrected cooling effect per kW (naive regression said −0.10)</span></div>
-  <div class="stat" data-reveal style="--d:.24s"><div class="stat-num" data-count="19">0</div><span class="l">fresh emulator runs in the pre-registered court</span></div>
+  <div class="stat" data-tilt data-reveal><div class="stat-num" data-count="99">0</div><span class="l">BOPTEST episodes the twin learned from</span></div>
+  <div class="stat" data-tilt data-reveal style="--d:.08s"><div class="stat-num" data-count="0.96" data-dec="2" data-prefix="+">0</div><span class="l">day-level correlation of cooling energy with peak temperature: the closed loop lying</span></div>
+  <div class="stat" data-tilt data-reveal style="--d:.16s"><div class="stat-num" data-count="0.54" data-dec="2" data-prefix="−">0</div><span class="l">corrected cooling effect per kW (naive regression said −0.10)</span></div>
+  <div class="stat" data-tilt data-reveal style="--d:.24s"><div class="stat-num" data-count="19">0</div><span class="l">fresh emulator runs in the pre-registered court</span></div>
 </section>
 <section class="shell flow">
   <p class="eyebrow" data-reveal>How a decision is made</p><h2 data-reveal>Four steps, no hand-waving.</h2>
@@ -46,9 +46,9 @@
 <div class="card" data-reveal style="--d:.2s"><span class="sticker green">Win</span><h3 style="margin-top:.8rem">Abstention</h3><p>Under a fan fault the twin declined to act, and the emulator confirmed that every action it could pick was unsafe.</p></div>
 </div></div></section>
 <section class="shell ctas">
-<a class="cta" href="lab.html" data-reveal><p class="kicker">Hands on</p><h3>Twin lab →</h3><p>Move sliders over the full action space and let the twin search.</p></a>
-<a class="cta" href="graph.html" data-reveal style="--d:.1s"><p class="kicker">Causal structure</p><h3>Causal graph →</h3><p>See the learned graph rewire after a fan fault.</p></a>
-<a class="cta" href="court.html" data-reveal style="--d:.2s"><p class="kicker">Verification</p><h3>BOPTEST court →</h3><p>Frozen predictions against measured emulator outcomes.</p></a>
+<a class="cta" data-tilt href="lab.html" data-reveal><p class="kicker">Hands on</p><h3>Twin lab →</h3><p>Move sliders over the full action space and let the twin search.</p></a>
+<a class="cta" data-tilt href="graph.html" data-reveal style="--d:.1s"><p class="kicker">Causal structure</p><h3>Causal graph →</h3><p>See the learned graph rewire after a fan fault.</p></a>
+<a class="cta" data-tilt href="court.html" data-reveal style="--d:.2s"><p class="kicker">Verification</p><h3>BOPTEST court →</h3><p>Frozen predictions against measured emulator outcomes.</p></a>
 </section>
 </main>
 </body></html>
