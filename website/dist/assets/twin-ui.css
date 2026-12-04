@@ -72,3 +72,4 @@ body.loading .card::after{content:"";position:absolute;inset:0;background:linear
 .load-error{margin:1.5rem auto;max-width:900px;padding:1rem 1.4rem;border:2px solid var(--bad);border-radius:var(--radius-sm);background:#f0b4a4}
 
 .tw-readout small{display:block;font:.7rem var(--font-mono);color:var(--ink-soft);margin-top:.15rem}
+.tw-margin-sel{display:block;margin-top:.7rem;font:600 .82rem var(--font-body)}.tw-margin-sel select{margin-left:.4rem;padding:.35rem .6rem;border:2px solid var(--espresso);border-radius:8px;background:var(--paper);font:600 .8rem var(--font-body);max-width:100%}
