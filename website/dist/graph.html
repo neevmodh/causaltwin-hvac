@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2b705">
+<meta name="description" content="The causal graph learned by PCMCI+ from randomized BOPTEST experiments, before and after a fan fault.">
+<title>Causal graph · CausalTwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/texture.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/twin-ui.css">
+<script type="module" src="assets/shell.js"></script><script type="module" src="assets/motion.js"></script><script type="module" src="twin.js"></script>
+</head><body>
+<main>
+<section class="page-hero shell"><p class="eyebrow" data-reveal>Causal structure</p><h1 data-reveal>A graph that rewires itself.</h1><p class="lede" data-reveal>PCMCI+ finds lagged causal links among the setpoint, its change events, weather, gains and plant response. When the fan is degraded, the same pipeline relearns the plant.</p>
+<div class="case-switch" role="group" aria-label="Graph version" data-reveal><button type="button" data-gv="1" class="active">Healthy plant</button><button type="button" data-gv="2">After fan fault</button></div></section>
+<section class="shell"><div class="tw-grid tw-grid-c">
+<div class="card" data-reveal="left"><svg id="twGraph" viewBox="0 0 780 330" role="img" aria-label="Learned causal graph"></svg><p class="tw-note" id="twGraphCaption"></p></div>
+<div class="card tw-confound" data-reveal="right"><p class="kicker">Why correlation gets it backwards</p><h3>Cooling effect on the next temperature step</h3>
+<div class="tw-bars"><div><span>Naive regression</span><strong id="cfOls">—</strong><small id="cfOlsCi"></small></div><div class="iv"><span>Instrumental variable</span><strong id="cfIv">—</strong><small id="cfIvCi"></small></div></div>
+<p>K per 5-minute step per kW of cooling electricity. The closed loop attenuates the naive estimate by <strong id="cfRatio"></strong>.</p>
+<div class="tw-facts"><div><strong id="cfCorr"></strong><span>day-level correlation of cooling energy with peak temperature in the building's own operation: more cooling, hotter room</span></div><div><strong id="cfSignCorr"></strong><span>effect-sign accuracy of a correlation-only twin on held-out runs, vs <strong id="cfSignTwin" style="font-size:inherit"></strong> for this twin</span></div></div></div>
+</div></section>
+</main></body></html>
