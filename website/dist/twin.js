@@ -135,7 +135,21 @@ function drawPareto(res) {
   if (res.decision === 'act') svgEl('circle', { cx: x(res.best.extra), cy: y(res.best.upper), r: 8, class: 'tw-pt-best' }, svg);
 }
 
+function renderLevers() {
+  const cur = current(), box = $('twLeverRows'); if (!cur) { box.innerHTML = '<p class="tw-note">Pick an action on the grid to compare levers.</p>'; return; }
+  const get = (s, h0, dur) => { const i = lookup(state.scn).get(keyOf(s, h0, dur)); return i === undefined ? null : table(state.scn).actions[i]; };
+  const base = pExceed(cur.peak, state.limit);
+  const tries = [['Setpoint 0.5°C lower', get(cur.s - 0.5, cur.h0, cur.dur)], ['Run 2 hours longer', get(cur.s, cur.h0, cur.dur + 2)], ['Start 2 hours earlier', get(cur.s, cur.h0 - 2, cur.dur)]];
+  box.innerHTML = tries.map(([label, a]) => {
+    if (!a) return `<div class="lv"><span>${label}</span><em>not in the tested grid</em></div>`;
+    const dp = a[3] - cur.peak, dk = a[5] - cur.extra, pp = pExceed(a[3], state.limit);
+    const verdict = Math.abs(dp) < 0.1 ? 'negligible' : dp < 0 ? 'helps' : 'hurts';
+    return `<div class="lv lv-${verdict}"><span>${label}</span><b>${dp >= 0 ? '+' : ''}${fmt(dp, 2)}°C peak</b><b>${dk >= 0 ? '+' : ''}${fmt(dk, 1)} kWh</b><b>${base == null ? '' : `${pct(base)} → ${pct(pp)} fail`}</b><i>${verdict}</i></div>`;
+  }).join('');
+}
+
 function renderReadout() {
+  renderLevers();
   const cur = current(); const b = table(state.scn).baseline;
   const safe = cur && cur.upper <= state.limit;
   $('twPeak').textContent = cur ? `${fmt(cur.peak, 2)}°C` : '—';

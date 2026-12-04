@@ -73,3 +73,8 @@ body.loading .card::after{content:"";position:absolute;inset:0;background:linear
 
 .tw-readout small{display:block;font:.7rem var(--font-mono);color:var(--ink-soft);margin-top:.15rem}
 .tw-margin-sel{display:block;margin-top:.7rem;font:600 .82rem var(--font-body)}.tw-margin-sel select{margin-left:.4rem;padding:.35rem .6rem;border:2px solid var(--espresso);border-radius:8px;background:var(--paper);font:600 .8rem var(--font-body);max-width:100%}
+
+.tw-levers{margin-top:1.2rem}.lv{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr auto;gap:.6rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line);font-size:.85rem}
+.lv span{font-weight:600}.lv b{font:700 .85rem var(--font-mono)}.lv i{font:600 .68rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;padding:.2rem .6rem;border:2px solid var(--espresso);border-radius:999px;font-style:normal}
+.lv-helps i{background:#cfe0a8}.lv-negligible i{background:var(--butter)}.lv-hurts i{background:#f0b4a4}.lv em{grid-column:2/-1;color:var(--ink-soft)}
+@media (max-width:700px){.lv{grid-template-columns:1fr 1fr}.lv span{grid-column:1/-1}}
