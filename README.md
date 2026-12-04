@@ -277,7 +277,8 @@ Run the explained notebooks in order:
 13. [`12_streaming_monitor.ipynb`](notebooks/12_streaming_monitor.ipynb) — online drift monitor and model switch.
 14. [`15_margin_recalibration.ipynb`](notebooks/15_margin_recalibration.ipynb), [`16_posthoc_wider_margin.ipynb`](notebooks/16_posthoc_wider_margin.ipynb) — the margin needed for 90% coverage and a post-hoc BOPTEST rerun of the picks it implies.
 15. [`17_twin_v21_calibration.ipynb`](notebooks/17_twin_v21_calibration.ipynb), [`18_court2_v21.ipynb`](notebooks/18_court2_v21.ipynb) — twin v2.1 calibration (margin, cost scale, stuck-fan detector) and its pre-registered court.
-16. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
+16. [`19_second_knob_probe.ipynb`](notebooks/19_second_knob_probe.ipynb) — measures supply-temperature and fan actions and a second fault type: no second knob beat the setpoint; the stuck-fan rule does not catch a stuck supply temperature.
+17. [`13_weather_windows.ipynb`](notebooks/13_weather_windows.ipynb), [`14_weather_transfer.ipynb`](notebooks/14_weather_transfer.ipynb) — new-weather runs and the transfer test.
 
 New emulator output goes to `.local/data/`, which is Git-ignored. Notebooks 02 and 03 can replay committed evidence without a running emulator. See [`docs/data-and-setup.md`](docs/data-and-setup.md) before launching BOPTEST.
 
