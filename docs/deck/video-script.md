@@ -1,11 +1,12 @@
-# Video script (target 4:00, limit 4:30)
-Record the live site (neevmodh.github.io/causaltwin-hvac) with voice-over.
+# Video script (target 4:15, limit 4:30)
+Record the live site (neevmodh.github.io/causaltwin-hvac) with voice-over. Numbers below are all on the site; do not add others.
 
-1. 0:00 Hook. "A room runs hot. A dashboard says more cooling goes with hotter rooms: correlation +0.96. That is the closed loop lying."
-2. 0:25 Show the Twin Lab. Pick Peak day; the 26 °C hold peaks at 26.46 °C, over the 26 °C limit.
-3. 0:55 Click "Find the minimum safe action": 25 °C for 14 h from 08:00, +13 kWh predicted, with the safe bound.
-4. 1:30 Cost-vs-safety scatter: the whole action space; the nearest cheaper action is not safe.
-5. 2:00 Causal graph: naive −0.10 vs IV −0.54; toggle "After fan fault" and show the fan edges disappear.
-6. 2:40 BOPTEST Court: decisions frozen first. Walk the table honestly: typical and tight limit safe; peak day missed by 0.10 °C; fault scenario abstained.
-7. 3:30 Limits: over-predicts energy, v1 dose-response sometimes better, coverage 80–84% vs 90%.
-8. 3:55 Close: third-party emulator, pre-registered, every number traceable.
+1. 0:00 Hook. "A room runs hot. The dashboard says more cooling goes with hotter rooms: correlation +0.96. That is the closed loop lying." (Home page counters)
+2. 0:20 Track page. "AI-01 asks for nine things. Four are met cleanly and five with a caveat. We list the caveats." Expand one card.
+3. 0:40 Twin lab, Peak day. Holding 26 °C peaks at 26.46 °C and has a 95% chance of exceeding the limit. Click the recommendation: 25 °C for 14 h from 08:00, +13 kWh, chance down to 8%.
+4. 1:15 "Which lever matters": 0.5 °C lower helps, two hours longer is negligible, starting two hours earlier hurts (8% → 42%). Then the cost-vs-safety scatter: the nearest cheaper action is not safe.
+5. 1:50 Causal graph: naive −0.10 vs IV −0.54. Press play on the streaming monitor for a fault run: the CUSUM crosses the threshold, the pill switches to the fault-aware model, the graph flips to v2.
+6. 2:35 BOPTEST Court: decisions frozen first. Typical and tight limit safe; fault scenario abstained; peak day missed by 0.10 °C.
+7. 3:05 "After the court" section, said plainly: the margin covered 80 to 86% of days, not 90. The margin for 90% is 0.57 °C; those picks were all safe on the same seeds, but chosen after the fact, so it is plausible, not validated.
+8. 3:30 Evidence explorer: open a trace, click "Verify SHA-256 in my browser", show the match. Show the git timeline: protocol 9 minutes before results.
+9. 3:55 Limits in one breath: one room, one knob, over-predicts energy cost, 4 of 12 false alarms. Close: third-party emulator, pre-registered, every number traceable.
