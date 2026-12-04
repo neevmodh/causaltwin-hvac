@@ -1,0 +1,17 @@
+name: Check site
+
+on:
+  pull_request:
+    paths: ['website/**', 'evidence/boptest/**', '.github/workflows/check.yml']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax checks and browser-vs-frozen parity
+        run: npm run check
+        working-directory: website
