@@ -25,5 +25,19 @@
   </div>
 </div></section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>frozen first</span><span>★</span><span>executed in BOPTEST</span><span>★</span><span>losses reported</span><span>★</span><span>abstains when unsure</span><span>★</span><span>frozen first</span><span>★</span><span>executed in BOPTEST</span><span>★</span><span>losses reported</span><span>★</span><span>abstains when unsure</span><span>★</span></div></div>
+<section class="shell stats">
+  <div class="stat" data-reveal><div class="stat-num" data-count="99">0</div><span class="l">BOPTEST episodes the twin learned from</span></div>
+  <div class="stat" data-reveal style="--d:.08s"><div class="stat-num" data-count="0.96" data-dec="2" data-prefix="+">0</div><span class="l">day-level correlation of cooling energy with peak temperature: the closed loop lying</span></div>
+  <div class="stat" data-reveal style="--d:.16s"><div class="stat-num" data-count="0.54" data-dec="2" data-prefix="−">0</div><span class="l">corrected cooling effect per kW (naive regression said −0.10)</span></div>
+  <div class="stat" data-reveal style="--d:.24s"><div class="stat-num" data-count="19">0</div><span class="l">fresh emulator runs in the pre-registered court</span></div>
+</section>
+<section class="shell flow">
+  <p class="eyebrow" data-reveal>How a decision is made</p><h2 data-reveal>Four steps, no hand-waving.</h2>
+  <div class="flow-line" aria-hidden="true"></div>
+  <div class="step" data-reveal="left"><div class="step-n">1</div><div class="card"><h3>Learn from experiments, not dashboards</h3><p>Randomized setpoint schedules and daily-window probes break the thermostat's feedback, so cause and effect can be separated.</p></div></div>
+  <div class="step" data-reveal="left"><div class="step-n">2</div><div class="card"><h3>Predict every action, with a safety margin</h3><p>An ensemble predicts the hourly peak and electricity for each setpoint, start hour and length, then adds a conformal margin.</p></div></div>
+  <div class="step" data-reveal="left"><div class="step-n">3</div><div class="card"><h3>Pick the cheapest safe one, or abstain</h3><p>The least extra electricity whose safe bound meets the limit. If nothing qualifies, the twin says so.</p></div></div>
+  <div class="step" data-reveal="left"><div class="step-n">4</div><div class="card"><h3>Freeze it, then run it in BOPTEST</h3><p>The decisions are hashed and committed before any verification run. The emulator has the final word.</p></div></div>
+</section>
 </main>
 </body></html>
