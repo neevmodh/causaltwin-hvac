@@ -5,7 +5,7 @@ const e = eng.results, s = court.summary, pct = v => `${Math.round(v * 100)}%`, 
 const CLAIMS = [
   ['Closed loop biases naive regression', `${f(e.closed_loop_confound.ols_estimate)} naive vs ${f(e.closed_loop_confound.iv_estimate)} IV`, 'engine_results.json', 'results.closed_loop_confound', 'engine_results.json'],
   ['Cooling energy correlates with peak on the native controller', `+${f(e.closed_loop_confound.native_day_corr_cooling_kwh_vs_peak)}`, 'engine_results.json', 'results.closed_loop_confound.native_day_corr_cooling_kwh_vs_peak', 'engine_results.json'],
-  ['Conformal safety margin', `${f(e.calibration.peak_margin_C)} °C`, 'engine_results.json', 'calibration.peak_margin_C', 'engine_results.json'],
+  ['Conformal safety margin', `${f(e.calibration.peak_margin_C)} °C`, 'engine_results.json', 'results.calibration.peak_margin_C', 'engine_results.json'],
   ['Day coverage, window-action test (target 90%)', pct(e.calibration.window_action_test.day_coverage), 'engine_results.json', 'results.calibration.window_action_test.day_coverage', 'engine_results.json'],
   ['Held-out v1 arms: peak error / sign accuracy', `${f(e.legacy_arm_validation.peak_mae_C)} °C / ${pct(e.legacy_arm_validation.effect_peak_sign_accuracy)}`, 'engine_results.json', 'results.legacy_arm_validation', 'engine_results.json'],
   ['Effect sign accuracy: twin vs correlation-only', `${pct(e.baselines_effect_of_lowering_setpoint.sign_accuracy.twin)} vs ${pct(e.baselines_effect_of_lowering_setpoint.sign_accuracy.correlation_only)}`, 'engine_results.json', 'results.baselines_effect_of_lowering_setpoint.sign_accuracy', 'engine_results.json'],
