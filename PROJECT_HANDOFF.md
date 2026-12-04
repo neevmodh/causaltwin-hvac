@@ -1,26 +1,26 @@
 # CausalTwin HVAC: project status
 
-**Entry:** SNH'26 · AI track · **SNH-AI-01 CausalTwin** · one-room HVAC on BOPTEST v0.9.0 `bestest_air`.
-**Submit by:** 5 Dec 2026 IST (internal target; portal says 6 Dec, Terms say "before 6 Dec").
+**Entry:** SNH'26 · AI track · **SNH-AI-01 CausalTwin** · one simulated room on BOPTEST v0.9.0 `bestest_air`.
+**Live site:** https://neevmodh.github.io/causaltwin-hvac/ · **Repo:** https://github.com/neevmodh/causaltwin-hvac (public, MIT)
+**Submit by:** 5 Dec 2026 IST (portal says 6 Dec).
 
-## Done (v1)
-- Real BOPTEST runs: peak (seed 2026) and typical (seed 2027) weather, 5 matched arms each, SHA-256 manifests (`evidence/boptest/`).
-- PCMCI/ParCorr candidate graph with two versions, one-step Ridge diagnostic, fixed-grid recommender.
-- Freeze-then-reveal transfer check (`prospective_*.json`, `typical_validation.json`).
-- Static decision lab on GitHub Pages (`website/dist`).
+## Status: code complete
+Notebooks 00-19, evidence under `evidence/boptest/v2/`, nine-page site, deck (`docs/deck/`), video script. CI (`npm run check`) re-hashes every evidence file and checks the browser against the frozen decisions.
 
-## In progress (v2, branch `claude/causal-twin-v2`)
-Plan: events + excitation data, two-stage physics-structured SCM, drift detection and re-learning, minimum-intervention search with abstention, correlation-only baseline, pre-registered "BOPTEST Court" verification, live what-if site, deck.
+## Headline results (all measured; see docs/validation.md)
+- Closed-loop confound: naive -0.10 vs instrumental-variable -0.54 K per kW.
+- Court 1 (v2.0, 19 runs): 2 of 3 picks safe, abstention confirmed; peak-day pick missed by 0.10 C.
+- Court 2 (v2.1, 18 runs): 3 of 3 safe, abstention confirmed, higher electricity.
+- Weather transfer (8 unseen windows): peak error 0.18 C, effect sign 8 of 8.
+- Stuck-fan detector: 11/11 faults, 0/32 healthy false switches.
 
-| Step | Notebook / path | Status |
-|---|---|---|
-| W2 data | `notebooks/08_event_experiments.ipynb` | todo |
-| W3 engine | `notebooks/09_causal_twin_engine.ipynb` | todo |
-| W4 court | `notebooks/10_boptest_court.ipynb`, `evidence/boptest/v2/` | todo |
-| W5 site | `website/` | todo |
-| W6 deck | `docs/deck/` | todo |
+## Known limits (stated everywhere)
+One room, one control knob (no second knob beat the setpoint in notebook 19); BOPTEST ignores the seed so courts test unseen actions, not unseen weather (docs/errata.md); v2.1 margin chosen after the court-1 miss; stuck-fan rule misses a stuck supply temperature; one weather group at 82% coverage.
 
-## Rules
-- Python lives in `.ipynb` notebooks.
-- Every reported number must trace to a committed evidence file. No invented results; losses are reported.
-- Keep model predictions and simulator measurements clearly separate.
+## Your steps (only you can do these)
+1. Put the Registration ID and Project ID on slide 1 of `docs/deck/deck.html`, regenerate the PDF:
+   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=docs/deck/CausalTwin_deck.pdf file://$PWD/docs/deck/deck.html`
+2. Upload the PDF to Google Drive, share "anyone with the link".
+3. Record the video (at most 4:30) from `docs/deck/video-script.md`.
+4. Submit on the portal with the repo URL, live URL, Drive link and video.
+See `docs/submission.md`.
