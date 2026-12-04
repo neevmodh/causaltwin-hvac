@@ -1,0 +1,71 @@
+{
+ "design": "shipped ensemble unchanged; only the safety margin is recalibrated; test = windows 4-7 and the original held-out episodes",
+ "quantile": 0.9,
+ "calibration_days": {
+  "original": 176,
+  "new_weather": 220
+ },
+ "test_days": {
+  "new_weather": 220,
+  "original": 132
+ },
+ "margins_and_coverage": [
+  {
+   "margin": "shipped (original 176 days)",
+   "value_C": 0.345,
+   "coverage_new_weather_test": 0.859,
+   "coverage_original_test": 0.826
+  },
+  {
+   "margin": "new-weather calibration only",
+   "value_C": 0.257,
+   "coverage_new_weather_test": 0.8,
+   "coverage_original_test": 0.75
+  },
+  {
+   "margin": "pooled original + new weather",
+   "value_C": 0.288,
+   "coverage_new_weather_test": 0.827,
+   "coverage_original_test": 0.765
+  }
+ ],
+ "margin_needed_for_exactly_90pct_on_test": {
+  "new_weather_test": 0.421,
+  "original_test": 0.571
+ },
+ "recommendations_predicted_not_executed": [
+  {
+   "case": "peak",
+   "limit_C": 26.0,
+   "margin_for_90pct_decision": "24.5 C / 15 h @ 08:00, +22.53 kWh",
+   "shipped_margin_decision": "25.0 C / 14 h @ 08:00, +12.97 kWh",
+   "pooled_margin_decision": "25.0 C / 13 h @ 08:00, +12.63 kWh",
+   "court_measured_peak_of_shipped_pick": 26.1
+  },
+  {
+   "case": "typical",
+   "limit_C": 26.0,
+   "margin_for_90pct_decision": "25.0 C / 17 h @ 07:00, +12.75 kWh",
+   "shipped_margin_decision": "25.25 C / 15 h @ 08:00, +9.99 kWh",
+   "pooled_margin_decision": "25.25 C / 15 h @ 08:00, +9.99 kWh",
+   "court_measured_peak_of_shipped_pick": 25.84
+  },
+  {
+   "case": "peak_fault",
+   "limit_C": 26.0,
+   "margin_for_90pct_decision": "abstain",
+   "shipped_margin_decision": "abstain",
+   "pooled_margin_decision": "abstain",
+   "court_measured_peak_of_shipped_pick": null
+  },
+  {
+   "case": "peak_tight",
+   "limit_C": 25.0,
+   "margin_for_90pct_decision": "23.5 C / 24 h @ 00:00, +49.58 kWh",
+   "shipped_margin_decision": "24.0 C / 24 h @ 00:00, +30.77 kWh",
+   "pooled_margin_decision": "24.0 C / 24 h @ 00:00, +30.77 kWh",
+   "court_measured_peak_of_shipped_pick": 24.84
+  }
+ ],
+ "pooled_margin_C": 0.288
+}
