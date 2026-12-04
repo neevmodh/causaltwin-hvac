@@ -1,0 +1,61 @@
+{
+  "source": "BOPTEST v0.9.0 bestest_air REST API",
+  "step_seconds": 300,
+  "days": 14,
+  "purpose": "training/excitation only; never used for pre-registered verification",
+  "temperature_unit": "K",
+  "power_unit": "W",
+  "episodes": [
+    {
+      "episode_id": "exc_peak_a",
+      "scenario": "peak_cool_day",
+      "seed": 3001,
+      "schedule_seed": 11,
+      "fan_fault_day": null,
+      "rows": 4032,
+      "file": "evidence/boptest/v2/exc_peak_a.csv",
+      "sha256": "f196243017fba1d6dee06b8898330d41edf90ffe1c7ddd80cba20f91b8c4957a"
+    },
+    {
+      "episode_id": "exc_peak_b",
+      "scenario": "peak_cool_day",
+      "seed": 3002,
+      "schedule_seed": 12,
+      "fan_fault_day": null,
+      "rows": 4032,
+      "file": "evidence/boptest/v2/exc_peak_b.csv",
+      "sha256": "889deffb20b22fb2cc38f226d3b44e01d0d86ca31ba80b5623546361b03c83c3"
+    },
+    {
+      "episode_id": "exc_typ_a",
+      "scenario": "typical_cool_day",
+      "seed": 3003,
+      "schedule_seed": 13,
+      "fan_fault_day": null,
+      "rows": 4032,
+      "file": "evidence/boptest/v2/exc_typ_a.csv",
+      "sha256": "ca839cd1625f05304d796af6d7b28c2483a12e1e500e576443e90df1165f16a7"
+    },
+    {
+      "episode_id": "exc_fault_ctl",
+      "scenario": "peak_cool_day",
+      "seed": 3004,
+      "schedule_seed": 14,
+      "fan_fault_day": null,
+      "rows": 4032,
+      "file": "evidence/boptest/v2/exc_fault_ctl.csv",
+      "sha256": "a09e93dc2c37f2db6c2811064cb6b40aefb4b0119049d3b741145d3b09b49c14"
+    },
+    {
+      "episode_id": "exc_fault",
+      "scenario": "peak_cool_day",
+      "seed": 3004,
+      "schedule_seed": 14,
+      "fan_fault_day": 3,
+      "rows": 4032,
+      "file": "evidence/boptest/v2/exc_fault.csv",
+      "sha256": "45c8af54e9b4618f53a5f749727a336f3968f324df0bca1a4197bc8c26ecf14b"
+    }
+  ],
+  "created_utc": "2026-12-04T07:23:47.653097+00:00"
+}
